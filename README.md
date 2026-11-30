@@ -1,21 +1,21 @@
-# 🎄 Terminal Navideña 2026 ✨
+# 🎄 Terminal Navideña 2027 ✨
 
-Una terminal interactiva con temática navideña y estilo cyberpunk que te guía a través de una historia interactiva para dar la bienvenida al año nuevo 2026.
+Una terminal interactiva (y bastante sarcástica) con aspecto de monitor CRT de los 80 en Nochebuena, que te guía por una historia llena de bromas y sustos falsos para desplegar el año nuevo 2027.
+
+**▶️ Demo:** https://beatriz-ortiz.github.io/newyear-terminal.github.io/
 
 ## 🌟 Características
 
-- 🖥️ **Interfaz de terminal realista** con efectos de escritura carácter por carácter
-- 🎨 **Estilo tecnológico/navideño** con efectos de luces, grid digital y animaciones cyberpunk
-- 🎭 **Historia interactiva** basada en máquina de estados con múltiples decisiones
-- ⚡ **Efectos visuales avanzados**:
-  - Líneas de escaneo tecnológico
-  - Luces navideñas animadas en colores festivos
-  - Grid digital pulsante
-  - Resplandores y brillos dinámicos
-  - Estrellas parpadeantes
-  - Efectos de "nieve" digital
-- 🎮 **Sistema de elecciones** con transiciones suaves
-- 🎯 **Tipografía monoespacio** para experiencia auténtica de terminal
+- 🖥️ **Monitor CRT vintage**: carcasa beige, cristal curvo, líneas de escaneo, fósforo verde (terminal) y ámbar (tú), y encendido/apagado con el efecto del tubo
+- 🎄 **Ambiente navideño**: guirnalda de bombillas, nieve cayendo y una ramita de acebo
+- 💬 **Ritmo de conversación**: la terminal "piensa", teclea a velocidad humana y te deja leer
+- 🎭 **Historia con decisiones** basada en una máquina de estados; tu actitud cambia el análisis y el final
+- 🗺️ **Aventura gráfica**: cada sala es una escena ilustrada en pixel art con objetos que se pueden pulsar (Mirar, Coger, Hablar…). Para usar algo del inventario, elígelo y pulsa dónde usarlo. Recupera las tres piezas de 2027 (con pistas si te atascas)
+- 🖼️ **Ilustraciones en pixel art animadas** en los momentos clave (el bug, el regalo, el horno, el gato, el candado…)
+- 💥 **Sustos falsos**: alarmas, glitches, temblores, apagones y una explosión a pantalla completa
+- 🔊 **Sonido sintetizado** (Web Audio, sin archivos): teclas, pitidos, explosión y *Jingle Bells*
+- ⌨️ **Teclado**: 1–9 para elegir, Enter/Espacio para saltar, M para silenciar
+- 🔘 **Mandos físicos**: RESET, POWER y SONIDO en la carcasa
 
 ## 🚀 Tecnologías
 
@@ -28,10 +28,10 @@ Una terminal interactiva con temática navideña y estilo cyberpunk que te guía
 
 ```bash
 # Clonar el repositorio
-git clone https://github.com/Beatriz-Ortiz/newyear-terminal.git
+git clone https://github.com/Beatriz-Ortiz/newyear-terminal.github.io.git
 
 # Navegar al directorio
-cd newyear-terminal
+cd newyear-terminal.github.io
 
 # Instalar dependencias
 npm install
@@ -45,11 +45,11 @@ npm run build
 
 ## 🎮 Uso
 
-1. Abre el proyecto en tu navegador (por defecto en `http://localhost:5173`)
+1. Abre el proyecto en tu navegador (en desarrollo, `npm run dev` indica la URL)
 2. La historia comenzará automáticamente con efecto de escritura
-3. Lee las opciones presentadas
-4. Haz clic en los botones o usa los números para seleccionar tu respuesta
-5. Disfruta de las animaciones y efectos visuales
+3. Haz clic o pulsa **Enter**/**Espacio** para saltar la línea que se está escribiendo
+4. Haz clic en una opción o pulsa su número (**1–9**) para elegir
+5. Tu actitud inicial cambia el final. Algo de consecuencias tenía que tener.
 
 ## 🎨 Personalización
 
@@ -78,14 +78,21 @@ src/
 
 - **Sistema de promesas** para control asíncrono de la escritura
 - **Cola de impresión** para serializar la salida de texto
-- **Animaciones CSS** optimizadas con `will-change` y `transform`
+- **Escritura basada en tiempo** (no en frames): sigue al mismo ritmo aunque el navegador vaya a pocos fps
 - **Efectos de transición** con Vue `<transition-group>`
-- **Diseño responsive** que se adapta a diferentes tamaños de pantalla
+- **Accesible**: manejable con teclado, anuncia cada línea completa a lectores de pantalla y respeta `prefers-reduced-motion`
 - **Tema navideño personalizado** con paleta de colores festivos
+
+## 🚢 Despliegue
+
+Cada push a `main` compila y publica en GitHub Pages mediante [el workflow](.github/workflows/deploy.yml). Requisitos:
+
+- En **Settings → Pages → Build and deployment → Source** debe estar seleccionado **GitHub Actions** (no "Deploy from a branch").
+- `base` en [`vite.config.ts`](vite.config.ts) debe coincidir con el nombre del repositorio (`/newyear-terminal.github.io/`), porque GitHub lo sirve como *project page* en un subdirectorio.
 
 ## 📝 Licencia
 
-Este proyecto es de código abierto y está disponible bajo la licencia MIT.
+Este proyecto es de código abierto y está disponible bajo la [licencia MIT](LICENSE).
 
 ## 👤 Autor
 
@@ -99,4 +106,4 @@ Este proyecto es de código abierto y está disponible bajo la licencia MIT.
 
 ---
 
-_¡Feliz Año Nuevo 2026! 🎊_
+_¡Feliz Año Nuevo 2027! 🎊_

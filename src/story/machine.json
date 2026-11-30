@@ -1,10 +1,15 @@
 {
-  "id": "newyear-2026-terminal",
-  "version": "1.0.0",
+  "id": "newyear-2027-terminal",
+  "version": "7.0.0",
   "context": {
     "vars": {
-      "name": "",
-      "attitude": ""
+      "attitude": "",
+      "attitudeEnding": "",
+      "analysis": "",
+      "scene": "",
+      "usedItem": "",
+      "usedTarget": "",
+      "useFail": ""
     }
   },
   "start": "BOOT",
@@ -13,27 +18,73 @@
       "id": "BOOT",
       "type": "sequence",
       "lines": [
-        { "text": "Iniciando sistema… 🚀", "delayMs": 0 },
-        { "text": "Cargando interfaz navideña…", "delayMs": 0 },
-        { "text": "HECHO!!", "delayMs": 0 },
-        { "text": "Bienvenido!! 🎉", "delayMs": 0 },
-        { "text": "Esto parece un poco matrix.", "delayMs": 0 },
-        { "text": "No lo es.", "delayMs": 0 },
-        { "text": "Por desgracia…", "delayMs": 0 },
-        { "text": "Pero fingiremos que sí.", "delayMs": 0 }
+        {
+          "text": "Iniciando sistema… 🚀",
+          "delayMs": 0,
+          "sound": "beep"
+        },
+        {
+          "text": "Cargando sarcasmo… 100 %",
+          "delayMs": 0,
+          "speed": "fast"
+        },
+        {
+          "text": "Cargando paciencia… 3 %",
+          "delayMs": 300,
+          "speed": "fast"
+        },
+        {
+          "text": "⚠️ INTRUSO DETECTADO ⚠️",
+          "delayMs": 800,
+          "effects": [
+            "danger",
+            "shake",
+            "glitch"
+          ]
+        },
+        {
+          "text": "Ah, no. Falsa alarma.\nEres tú.\nQue viene a ser casi lo mismo.",
+          "delayMs": 0
+        },
+        {
+          "text": "Me presento: soy NAVIDAD-OS.\n64 KB de memoria y cero ganas de villancicos.",
+          "delayMs": 0
+        },
+        {
+          "text": "Esta noche desplegamos 2027.\nYo pongo el código. Tú, cara de que lo entiendes.",
+          "delayMs": 0
+        }
       ],
       "to": "ASK_ATTITUDE"
     },
     {
       "id": "ASK_ATTITUDE",
       "type": "choice",
-      "prompt": "Para continuar necesitamos que tomes una decisión importante.\nNo porque sea importante.\nSino porque algo tendrás que hacer.\n\n¿Cómo afrontas normalmente las cosas nuevas?",
+      "prompt": "Antes de empezar necesito calibrarte.\nNo porque importe.\nSino porque me aburro.\n\n¿Cómo afrontas normalmente las cosas nuevas?",
       "choices": [
         {
           "id": "eager",
           "label": "Con ganas",
           "actions": [
-            { "type": "setVar", "key": "attitude", "value": "Con ganas" }
+            {
+              "type": "setVar",
+              "key": "attitude",
+              "value": "Con ganas"
+            },
+            {
+              "type": "setVar",
+              "key": "analysis",
+              "values": [
+                "Resultado: optimismo crónico.\nPronóstico: agotamiento antes de Reyes.",
+                "Resultado: 97 % entusiasmo, 3 % plan.\nUn clásico de enero.",
+                "Resultado: energía de gimnasio el 2 de enero.\nDisfrútala. Caduca pronto."
+              ]
+            },
+            {
+              "type": "setVar",
+              "key": "attitudeEnding",
+              "value": "Y lo has hecho CON GANAS.\nApúntalo, que en febrero no te lo vas a creer."
+            }
           ],
           "to": "ATTITUDE_EAGER"
         },
@@ -41,7 +92,25 @@
           "id": "fear",
           "label": "Con miedo",
           "actions": [
-            { "type": "setVar", "key": "attitude", "value": "Con miedo" }
+            {
+              "type": "setVar",
+              "key": "attitude",
+              "value": "Con miedo"
+            },
+            {
+              "type": "setVar",
+              "key": "analysis",
+              "values": [
+                "Resultado: precaución nivel experto.\nLees los términos y condiciones. Todos.",
+                "Resultado: 80 % ansiedad, 20 % turrón.\nEquilibrio perfecto.",
+                "Resultado: tienes un plan B para el plan B.\nY otro más, por si acaso."
+              ]
+            },
+            {
+              "type": "setVar",
+              "key": "attitudeEnding",
+              "value": "Y lo has hecho CON MIEDO.\nAunque gritaste un poco con lo del disco duro. Lo sé."
+            }
           ],
           "to": "ATTITUDE_FEAR"
         },
@@ -49,7 +118,25 @@
           "id": "improvise",
           "label": "Improvisando",
           "actions": [
-            { "type": "setVar", "key": "attitude", "value": "Improvisando" }
+            {
+              "type": "setVar",
+              "key": "attitude",
+              "value": "Improvisando"
+            },
+            {
+              "type": "setVar",
+              "key": "analysis",
+              "values": [
+                "Resultado: caos con patas.\nEl algoritmo ha pedido la baja.",
+                "Resultado: no tienes plan, tienes vibes.\nY de momento te funciona.",
+                "Resultado: inconcluso.\nComo tus propósitos de año nuevo."
+              ]
+            },
+            {
+              "type": "setVar",
+              "key": "attitudeEnding",
+              "value": "Y lo has hecho IMPROVISANDO.\nHa funcionado, y al sistema eso le molesta muchísimo."
+            }
           ],
           "to": "ATTITUDE_IMPROVISE"
         },
@@ -60,91 +147,134 @@
         }
       ]
     },
-
     {
       "id": "ATTITUDE_CONFUSED",
       "type": "sequence",
       "lines": [
         {
-          "text": "Pregunta legítima.",
+          "text": "¿Perdona?\nEra una pregunta perfectamente clara.\nTres opciones. Sencillo.",
           "delayMs": 0
         },
         {
-          "text": "Espera, ¿en serio?",
+          "text": "¿Necesitas un croquis?",
           "delayMs": 0
         },
         {
-          "text": "Acabo de hacer una pregunta perfectamente clara.",
+          "text": "¿O estabas pensando en algo más importante?\nComo qué desayunar.\nO si ese WhatsApp merece respuesta.",
           "delayMs": 0
         },
         {
-          "text": "¿Cómo afrontas las cosas nuevas?",
+          "text": "(No la merece.)",
+          "delayMs": 0,
+          "effects": [
+            "whisper"
+          ]
+        },
+        {
+          "text": "Te voy a dar otra oportunidad.\nNo me des las gracias. (Bueno, sí.)",
           "delayMs": 0
         },
         {
-          "text": "Tres opciones. Sencillo.",
+          "text": "Lee los botones.",
           "delayMs": 0
         },
         {
-          "text": "Necesitas un croquis?.",
-          "delayMs": 0
+          "text": "Leeeeeeentamente.",
+          "delayMs": 0,
+          "speed": "slow"
         },
         {
-          "text": "Mi pregunta te ha causado una crisis existencial?.",
-          "delayMs": 0
-        },
-        {
-          "text": "Está bien, sucede.",
-          "delayMs": 0
-        },
-        {
-          "text": "O tal vez estabas pensando en algo más importante.",
-          "delayMs": 0
-        },
-        {
-          "text": "Como qué desayunar.",
-          "delayMs": 0
-        },
-        {
-          "text": "O si ese mensaje de Whatsapp merece respuesta.",
-          "delayMs": 0
-        },
-        {
-          "text": "Muy comprensible.",
-          "delayMs": 0
-        },
-        {
-          "text": "Te voy a dar la oportunidad de redimirte.",
-          "delayMs": 0
-        },
-        {
-          "text": "No me des las gracias (bueno si).",
-          "delayMs": 0
-        },
-        {
-          "text": "Fijate bien en los botones.",
-          "delayMs": 0
-        },
-        {
-          "text": "Intenta leerlos esta vez.",
-          "delayMs": 0
-        },
-        {
-          "text": "Con atención.",
-          "delayMs": 0
-        },
-        {
-          "text": "Leeeeentamente.",
-          "delayMs": 0
-        },
-        {
-          "text": "Vale?.",
+          "text": "Y esta vez he quitado el botón de «¿Qué?».\nPor tu bien.",
           "delayMs": 0
         }
       ],
-      "to": "ASK_ATTITUDE"
+      "to": "ASK_ATTITUDE_AGAIN"
     },
-
+    {
+      "id": "ASK_ATTITUDE_AGAIN",
+      "type": "choice",
+      "prompt": "Segundo intento. Sin presión.\n(Mucha presión.)\n\n¿Cómo afrontas normalmente las cosas nuevas?",
+      "choices": [
+        {
+          "id": "eager",
+          "label": "Con ganas",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "attitude",
+              "value": "Con ganas"
+            },
+            {
+              "type": "setVar",
+              "key": "analysis",
+              "values": [
+                "Resultado: carga lenta.\nComo yo, y eso que tengo 64 KB.",
+                "Resultado: dos intentos para una pregunta de tres opciones.\nNo diré más.",
+                "Resultado: lees rápido y entiendes despacio.\nTe quiero igual."
+              ]
+            },
+            {
+              "type": "setVar",
+              "key": "attitudeEnding",
+              "value": "Y lo has hecho CON GANAS.\nAl segundo intento, pero cuenta. Más o menos."
+            }
+          ],
+          "to": "ATTITUDE_EAGER"
+        },
+        {
+          "id": "fear",
+          "label": "Con miedo",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "attitude",
+              "value": "Con miedo"
+            },
+            {
+              "type": "setVar",
+              "key": "analysis",
+              "values": [
+                "Resultado: carga lenta.\nComo yo, y eso que tengo 64 KB.",
+                "Resultado: dos intentos para una pregunta de tres opciones.\nNo diré más.",
+                "Resultado: lees rápido y entiendes despacio.\nTe quiero igual."
+              ]
+            },
+            {
+              "type": "setVar",
+              "key": "attitudeEnding",
+              "value": "Y lo has hecho CON MIEDO.\nTras no entender una pregunta de tres opciones, es comprensible."
+            }
+          ],
+          "to": "ATTITUDE_FEAR"
+        },
+        {
+          "id": "improvise",
+          "label": "Improvisando",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "attitude",
+              "value": "Improvisando"
+            },
+            {
+              "type": "setVar",
+              "key": "analysis",
+              "values": [
+                "Resultado: carga lenta.\nComo yo, y eso que tengo 64 KB.",
+                "Resultado: dos intentos para una pregunta de tres opciones.\nNo diré más.",
+                "Resultado: lees rápido y entiendes despacio.\nTe quiero igual."
+              ]
+            },
+            {
+              "type": "setVar",
+              "key": "attitudeEnding",
+              "value": "Y lo has hecho IMPROVISANDO.\nVisto lo de «¿Qué?», ya lo sospechábamos."
+            }
+          ],
+          "to": "ATTITUDE_IMPROVISE"
+        }
+      ]
+    },
     {
       "id": "ATTITUDE_EAGER",
       "type": "sequence",
@@ -152,9 +282,13 @@
         {
           "text": "Has elegido: CON GANAS.\nClásico.\nDurará poco.",
           "delayMs": 0
+        },
+        {
+          "text": "Te doy hasta el 15 de enero. Siendo generoso.",
+          "delayMs": 0
         }
       ],
-      "to": "ATTITUDE_APPLY"
+      "to": "ANALYZE"
     },
     {
       "id": "ATTITUDE_FEAR",
@@ -163,9 +297,20 @@
         {
           "text": "Has elegido: CON MIEDO.\nHonesto.\nPoco práctico.\nPero honesto.",
           "delayMs": 0
+        },
+        {
+          "text": "Tranquilidad. Aquí no puede pasar nada malo.",
+          "delayMs": 0
+        },
+        {
+          "text": "(casi nada)",
+          "delayMs": 0,
+          "effects": [
+            "whisper"
+          ]
         }
       ],
-      "to": "ATTITUDE_APPLY"
+      "to": "ANALYZE"
     },
     {
       "id": "ATTITUDE_IMPROVISE",
@@ -174,69 +319,178 @@
         {
           "text": "Has elegido: IMPROVISAR.\nExcelente.\nEste sistema odia eso.",
           "delayMs": 0
+        },
+        {
+          "text": "Yo tenía un plan para todo.\nTenía.",
+          "delayMs": 0
         }
       ],
-      "to": "ATTITUDE_APPLY"
+      "to": "ANALYZE"
     },
-
     {
-      "id": "ATTITUDE_APPLY",
+      "id": "ANALYZE",
       "type": "sequence",
       "lines": [
-        { "text": "Aplicando decisión…", "delayMs": 0 },
         {
-          "text": "ADVERTENCIA:\nLa decisión tomada tendrá consecuencias.\nNo sabemos cuáles.\nPero las tendrá.",
+          "text": "Analizando tu personalidad…",
           "delayMs": 0
         },
         {
-          "text": "Compilando código 2026…",
+          "text": "[###.......] 30 %",
+          "delayMs": 150,
+          "speed": "fast"
+        },
+        {
+          "text": "[######....] 60 %",
+          "delayMs": 150,
+          "speed": "fast"
+        },
+        {
+          "text": "[#########.] 99 %",
+          "delayMs": 1200,
+          "speed": "fast"
+        },
+        {
+          "text": "{analysis}",
           "delayMs": 0
         },
         {
-          "text": "…",
-          "delayMs": 1000
-        },
-        {
-          "text": "…",
-          "delayMs": 800
-        },
-        {
-          "text": "…",
-          "delayMs": 600
-        },
-        {
-          "text": "Ok, algo se ha roto.",
+          "text": "ADVERTENCIA:\nEsta decisión tendrá consecuencias.\nNo sabemos cuáles.",
           "delayMs": 0
+        }
+      ],
+      "to": "SCARE_FORMAT"
+    },
+    {
+      "id": "SCARE_FORMAT",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Compilando código 2027…",
+          "delayMs": 900
+        },
+        {
+          "text": "💥 ¡¡BUUUM!! 💥",
+          "delayMs": 500,
+          "effects": [
+            "flash",
+            "shake",
+            "glitch"
+          ],
+          "sound": "boom"
+        },
+        {
+          "text": "Ups. Eso no tenía que pasar.",
+          "delayMs": 200
+        },
+        {
+          "text": "⚠️ ERROR CRÍTICO 0x2027 ⚠️",
+          "delayMs": 200,
+          "effects": [
+            "danger",
+            "shake",
+            "glitch"
+          ]
+        },
+        {
+          "text": "Iniciando formateo de emergencia del disco C:\\",
+          "delayMs": 0,
+          "speed": "fast",
+          "effects": [
+            "danger"
+          ]
+        },
+        {
+          "text": "Borrando fotos de las vacaciones… 34 %",
+          "delayMs": 0,
+          "speed": "fast",
+          "effects": [
+            "danger"
+          ]
+        },
+        {
+          "text": "Borrando historial del navegador… 78 %",
+          "delayMs": 0,
+          "speed": "fast",
+          "effects": [
+            "danger"
+          ]
+        },
+        {
+          "text": "(sí, ESE historial)",
+          "delayMs": 0,
+          "effects": [
+            "whisper"
+          ]
+        },
+        {
+          "text": "Borrando carpeta «Cosas del trabajo (NO ABRIR)»… 99 %",
+          "delayMs": 0,
+          "speed": "fast",
+          "effects": [
+            "danger",
+            "glitch",
+            "shake"
+          ]
+        },
+        {
+          "text": "Es broma. 😇",
+          "delayMs": 0,
+          "effects": [
+            "blackout"
+          ]
+        },
+        {
+          "text": "No he borrado nada.\nSoy una página web: tengo menos poder que tu tostadora.",
+          "delayMs": 0
+        },
+        {
+          "text": "Pero tendrías que haber visto tu cara.\nBueno, no la he visto. No tengo acceso a tu cámara.",
+          "delayMs": 900
+        },
+        {
+          "text": "Creo.",
+          "delayMs": 0,
+          "speed": "slow",
+          "effects": [
+            "whisper"
+          ]
         }
       ],
       "to": "FAKE_ERROR"
     },
-
     {
       "id": "FAKE_ERROR",
       "type": "sequence",
       "lines": [
-        { "text": "Continuando…", "delayMs": 0 },
-        { "text": "⚠️ ERROR ⚠️", "delayMs": 0 },
-        { "text": "", "delayMs": 0 },
-        { "text": "Tranquilo.\nNo ha explitado nada.", "delayMs": 0 },
-        { "text": "(Apagando incendio).", "delayMs": 0 },
         {
-          "text": "Motivo del error:\nExpectativas poco realistas.",
+          "text": "Bien. Ahora, un error de verdad.",
           "delayMs": 0
         },
-        { "text": "Esto pasa muchísimo.\nNo solo aquí.", "delayMs": 0 },
-        { "text": "Opciones disponibles:", "delayMs": 0 }
+        {
+          "text": "⚠️ ERROR ⚠️",
+          "delayMs": 0,
+          "effects": [
+            "danger"
+          ]
+        },
+        {
+          "text": "Motivo del error:\nExpectativas poco realistas.\nPasa muchísimo. No solo aquí.",
+          "delayMs": 0
+        }
       ],
       "to": "DEBUG_CHOICE"
     },
-
     {
       "id": "DEBUG_CHOICE",
       "type": "choice",
-      "prompt": "",
+      "prompt": "Opciones disponibles:",
       "choices": [
-        { "id": "fix", "label": "Arreglarlo", "to": "DEBUG_FIX" },
+        {
+          "id": "fix",
+          "label": "Arreglarlo",
+          "to": "DEBUG_FIX"
+        },
         {
           "id": "ignore",
           "label": "Ignorar el problema",
@@ -254,20 +508,26 @@
         }
       ]
     },
-
     {
       "id": "DEBUG_FIX",
       "type": "sequence",
       "lines": [
-        { "text": "Intentando arreglarlo…", "delayMs": 0 },
         {
-          "text": "Listo.\nNo hemos hecho nada.\nPero ahora funciona.\nNo preguntes…",
+          "text": "Abriendo la documentación…\nCerrando la documentación…",
+          "delayMs": 0
+        },
+        {
+          "text": "Copiando la primera respuesta de internet…",
+          "delayMs": 0,
+          "speed": "fast"
+        },
+        {
+          "text": "Listo.\nNo sé qué he hecho, pero funciona.\nNo lo toques.",
           "delayMs": 0
         }
       ],
       "to": "ITERATION"
     },
-
     {
       "id": "DEBUG_IGNORE",
       "type": "sequence",
@@ -277,13 +537,21 @@
           "delayMs": 0
         },
         {
-          "text": "Listo.\nNo hemos hecho nada.\nPero ahora funciona.\nNo preguntes…",
+          "text": "El problema sigue ahí.",
+          "delayMs": 400
+        },
+        {
+          "text": "Mirándonos.",
+          "delayMs": 900,
+          "speed": "slow"
+        },
+        {
+          "text": "Vale, ya se ha ido.\nNo era tan valiente.",
           "delayMs": 0
         }
       ],
       "to": "ITERATION"
     },
-
     {
       "id": "DEBUG_BLAME",
       "type": "sequence",
@@ -293,17 +561,16 @@
           "delayMs": 0
         },
         {
-          "text": "Sorprendentemente… ¡funciona!",
+          "text": "Sorprendentemente… ¡funciona!\nEl poder de la culpa ajena.",
           "delayMs": 0
         },
         {
-          "text": "El poder de la culpa ajena.",
+          "text": "Por cierto, el gato ha presentado una queja formal.",
           "delayMs": 0
         }
       ],
       "to": "ITERATION"
     },
-
     {
       "id": "DEBUG_RESTART",
       "type": "sequence",
@@ -313,163 +580,1985 @@
           "delayMs": 0
         },
         {
-          "text": "*sonido de reinicio*",
+          "text": "Iniciando sistema… 🚀",
+          "delayMs": 0,
+          "speed": "fast",
+          "sound": "beep",
+          "effects": [
+            "blackout"
+          ]
+        },
+        {
+          "text": "Oh.\nOtra vez tú.",
           "delayMs": 0
         },
         {
-          "text": "El error desapareció.",
+          "text": "El error desapareció.\nNo sabemos por qué.\nNadie lo sabe.",
           "delayMs": 0
         },
         {
-          "text": "No sabemos por qué.",
-          "delayMs": 0
-        },
-        {
-          "text": "Nadie lo sabe.",
-          "delayMs": 0
-        },
-        {
-          "text": "MAGIC!!.",
+          "text": "¡¡MAGIA!! ✨",
           "delayMs": 0
         }
       ],
       "to": "ITERATION"
     },
-
     {
       "id": "ITERATION",
       "type": "sequence",
       "lines": [
-        { "text": "Ajustando parámetros internos…", "delayMs": 0 },
-        { "text": "No funciona…", "delayMs": 0 },
-        { "text": "…", "delayMs": 0 },
-        { "text": "Casi!!.", "delayMs": 0 },
-        { "text": "…", "delayMs": 0 },
-        { "text": "No funciona…", "delayMs": 0 },
-        { "text": "…", "delayMs": 0 },
-        { "text": "EUREKA!!.", "delayMs": 0 },
         {
-          "text": "Vale.\nAsí se queda…\nQue a este paso nos dan las uvas",
+          "text": "Ajustando parámetros internos…",
           "delayMs": 0
         },
         {
-          "text": "Esto que acabas de vivir se llama:\n'Probar cosas hasta que dejan de fallar.'",
-          "delayMs": 0
-        },
-        { "text": "Sí.\nEso es básicamente programar.", "delayMs": 0 },
-        { "text": "Y es aplicable a todo.", "delayMs": 0 },
-        {
-          "text": "Intentar algo.\nSi funciona, bien.\nSi no, intenta otra cosa.",
-          "delayMs": 0
+          "text": "No funciona… casi… no funciona…",
+          "delayMs": 0,
+          "speed": "fast"
         },
         {
-          "text": "Llorar y llamar a tu mamá también es una opción.",
+          "text": "¡¡EUREKA!!",
           "delayMs": 0
         },
-        { "text": "Así hemos llegado hasta aquí.", "delayMs": 0 },
-        { "text": "Pero sin que llores y llames a tu madre…", "delayMs": 0 }
+        {
+          "text": "Vale. Así se queda.\nQue a este paso nos dan las uvas.",
+          "delayMs": 0
+        },
+        {
+          "text": "Esto que acabas de vivir se llama programar:\nprobar cosas hasta que dejan de fallar.",
+          "delayMs": 0
+        },
+        {
+          "text": "Llorar y llamar a tu madre también es una opción.\nYo lo he hecho esta mañana.",
+          "delayMs": 0
+        }
       ],
       "to": "BUILD"
     },
-
     {
       "id": "BUILD",
       "type": "sequence",
       "lines": [
-        { "text": "Preparando build de 2026…", "delayMs": 0 },
-        { "text": "Descargando 2026.iso…", "delayMs": 0 },
-        { "text": "No, espera, demasiado técnico.", "delayMs": 0 },
-        { "text": "…", "delayMs": 0 },
-        { "text": "Compilando esperanzas…", "delayMs": 0 },
-        { "text": "Demasiado My Little Pony", "delayMs": 0 },
-        { "text": "…", "delayMs": 0 },
-        { "text": "Mezclando con un poco de caos…", "delayMs": 0 },
-        { "text": "Y gatos, muchos gatos…", "delayMs": 0 },
         {
-          "text": "Resumen de configuración:\n\nDecisiones: cuestionables\nErrores: demasiados, esto me costará meses de terapia.\nConfianza: la misma que te dan las frases de Mister Wonderful.\nSarcasmo: Nivel Dios.",
+          "text": "Compilando esperanzas…\nDemasiado My Little Pony.",
           "delayMs": 0
         },
-        { "text": "¿Es perfecto?\nObviamente, lo he hecho yo.", "delayMs": 0 },
-        { "text": "¿Funciona?\nMás o menos.", "delayMs": 0 },
         {
-          "text": "¿Es mejor que nada?\nMejor es ganar la loteria pero compramos pulpo.",
+          "text": "Añadiendo un poco de caos…\nY gatos. Muchos gatos.",
+          "delayMs": 0
+        },
+        {
+          "text": "Resumen de configuración:\nDecisiones: cuestionables\nErrores: demasiados\nConfianza: nivel taza de Mister Wonderful\nSarcasmo: nivel Dios",
+          "delayMs": 0
+        },
+        {
+          "text": "¿Es perfecto? Obviamente, lo he hecho yo.\n¿Es mejor que nada? Mejor es ganar la lotería, pero compramos pulpo.",
           "delayMs": 0
         }
       ],
       "to": "DEPLOY"
     },
-
     {
       "id": "DEPLOY",
       "type": "sequence",
       "lines": [
-        { "text": "Iniciando despliegue de 2026…", "delayMs": 800 },
-        { "text": "3…", "delayMs": 600 },
-        { "text": "2…", "delayMs": 600 },
-        { "text": "1…", "delayMs": 600 },
-        { "text": "…", "delayMs": 1500 },
-        { "text": "Vale, espera.", "delayMs": 0 },
-        { "text": "…", "delayMs": 1500 },
         {
-          "text": "Estoy instalando el paquete COVID para el año que viene",
-          "delayMs": 1500
+          "text": "Iniciando despliegue de 2027…",
+          "delayMs": 400
         },
-        { "text": "…", "delayMs": 1500 },
-        { "text": "Casi casi.", "delayMs": 0 },
-        { "text": "…", "delayMs": 1500 },
-        { "text": "AAAAHORA SI.", "delayMs": 0 }
+        {
+          "text": "3…",
+          "sound": "beep",
+          "delayMs": 300,
+          "speed": "fast"
+        },
+        {
+          "text": "2…",
+          "sound": "beep",
+          "delayMs": 300,
+          "speed": "fast"
+        },
+        {
+          "text": "1…",
+          "sound": "beep",
+          "delayMs": 700,
+          "speed": "fast"
+        },
+        {
+          "text": "⚠️ ALERTA ⚠️",
+          "delayMs": 200,
+          "effects": [
+            "danger",
+            "shake"
+          ]
+        },
+        {
+          "text": "2026 se niega a cerrarse.",
+          "delayMs": 0,
+          "effects": [
+            "danger",
+            "glitch"
+          ]
+        },
+        {
+          "text": "Proceso «2026.exe» no responde.\nPara ser justos, lleva sin responder desde marzo.",
+          "delayMs": 0
+        }
+      ],
+      "to": "KIDNAP"
+    },
+    {
+      "id": "KIDNAP",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Espera. Algo no va bien.",
+          "delayMs": 400
+        },
+        {
+          "text": "2026 no solo se niega a irse.",
+          "delayMs": 0
+        },
+        {
+          "text": "Ha secuestrado el paquete de 2027.",
+          "delayMs": 0,
+          "effects": [
+            "danger",
+            "shake"
+          ]
+        },
+        {
+          "text": "Lo ha partido en tres piezas y las ha escondido por el sistema.",
+          "delayMs": 0
+        },
+        {
+          "text": "Ha dejado una nota:",
+          "delayMs": 0
+        },
+        {
+          "text": "Nota de 2026 con letras recortadas: «Si quieres 2027, busca sus 3 piezas. No me iba a ir sin un poco de drama».",
+          "delayMs": 0,
+          "picture": "note"
+        },
+        {
+          "text": "Un año con complejo de villano. Lo que nos faltaba.",
+          "delayMs": 0
+        },
+        {
+          "text": "Yo no puedo moverme: soy un monitor de 1983.\nTú sí. Así que vas a ir tú.",
+          "delayMs": 0
+        },
+        {
+          "text": "Te guío desde aquí. Con cariño.\nY con bastante sarcasmo.",
+          "delayMs": 0
+        },
+        {
+          "text": "Pulsa los objetos de cada sala para ver qué puedes hacer.\nPara usar algo del inventario, elígelo abajo y pulsa dónde usarlo.",
+          "delayMs": 0
+        }
+      ],
+      "to": "HUB"
+    },
+    {
+      "id": "GIFT_DONE",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Del regalo solo quedan papel, cinta y decepción.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "OVEN_EMPTY",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "El horno está vacío.\nQuedan unas galletas carbonizadas de 2019.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "HUB",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Tienes las tres piezas. La puerta de /2027 te está esperando.\nY yo también, que tengo prisa.",
+          "delayMs": 0,
+          "when": {
+            "items": [
+              "p20",
+              "p2",
+              "p7"
+            ]
+          }
+        },
+        {
+          "text": "Estás en el directorio raíz.\nEs como un recibidor, pero con más carpetas y menos abrigos.",
+          "delayMs": 0,
+          "when": {
+            "notVars": {
+              "hubSeen": "1"
+            }
+          }
+        },
+        {
+          "text": "Desde aquí puedes ir a cualquier carpeta.\nMenos a /2027, claro. Esa está cerrada.",
+          "delayMs": 0,
+          "when": {
+            "notVars": {
+              "hubSeen": "1"
+            }
+          },
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "hubSeen",
+              "value": "1"
+            }
+          ]
+        }
+      ],
+      "to": "SCENE_HUB"
+    },
+    {
+      "id": "SCENE_HUB",
+      "type": "scene",
+      "scene": "HUB"
+    },
+    {
+      "id": "SCENE_SALON",
+      "type": "scene",
+      "scene": "SALON"
+    },
+    {
+      "id": "SCENE_COCINA",
+      "type": "scene",
+      "scene": "COCINA"
+    },
+    {
+      "id": "SCENE_PAPELERA",
+      "type": "scene",
+      "scene": "PAPELERA"
+    },
+    {
+      "id": "SCENE_RETURN",
+      "type": "sequence",
+      "lines": [],
+      "to": "SCENE_HUB",
+      "branches": [
+        {
+          "when": {
+            "vars": {
+              "scene": "SALON"
+            }
+          },
+          "to": "SCENE_SALON"
+        },
+        {
+          "when": {
+            "vars": {
+              "scene": "COCINA"
+            }
+          },
+          "to": "SCENE_COCINA"
+        },
+        {
+          "when": {
+            "vars": {
+              "scene": "PAPELERA"
+            }
+          },
+          "to": "SCENE_PAPELERA"
+        }
+      ]
+    },
+    {
+      "id": "DOOR_LOOK",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Una puerta con candado. En la placa pone «2027».\nNecesita tres piezas. Y paciencia.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "TERM_LOOK",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Soy yo. Bueno, una versión mía en pequeñito.\nIgual de encantadora, menos memoria.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "STOCKING_LOOK",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Un calcetín con tu nombre. Bueno, pone «USUARIO».\nAlgo abulta dentro.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "GIFT_HANDS",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Tiras de la cinta con todas tus fuerzas.",
+          "delayMs": 0
+        },
+        {
+          "text": "La cinta gana. 47 nudos a cero.",
+          "delayMs": 0,
+          "effects": [
+            "shake"
+          ]
+        },
+        {
+          "text": "Necesitas algo que corte.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "TRAY_LOOK",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Galletas con forma de disquete.\n1,44 MB de pura mantequilla.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "CAT_LOOK",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Un gato. Sentado encima de una pieza que brilla.\nCon cara de saber algo que tú no sabes.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "FILES_LOOK",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Un panel para restaurar archivos borrados.\nO para descubrir cosas que mejor no.",
+          "delayMs": 0,
+          "when": {
+            "notVars": {
+              "forbiddenOpened": "1"
+            }
+          }
+        },
+        {
+          "text": "La carpeta «NO ABRIR» sigue ahí. Mirándote.\nMejor no.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "forbiddenOpened": "1"
+            }
+          }
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "USE_FAIL",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "{usedItem} con {usedTarget}…",
+          "delayMs": 0
+        },
+        {
+          "text": "{useFail}",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "SALON",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Se abre la carpeta /SALON",
+          "delayMs": 0,
+          "picture": "folder:/SALON"
+        },
+        {
+          "text": "De vuelta en /SALON. El árbol sigue sin estrella y el regalo sigue ahí, provocando.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "salonSeen": "1"
+            },
+            "notItems": [
+              "p20"
+            ]
+          }
+        },
+        {
+          "text": "De vuelta en /SALON. El árbol, la chimenea y los restos del regalo.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "salonSeen": "1"
+            },
+            "items": [
+              "p20"
+            ]
+          }
+        },
+        {
+          "text": "/SALON. Hay un árbol de Navidad, una chimenea encendida\ny un regalo enorme atado con una cinta.",
+          "delayMs": 0,
+          "when": {
+            "notVars": {
+              "salonSeen": "1"
+            }
+          }
+        },
+        {
+          "text": "El regalo lleva una etiqueta: «PIEZA 1 DE 3».\nQué sutil, 2026.",
+          "delayMs": 0,
+          "when": {
+            "notVars": {
+              "salonSeen": "1"
+            }
+          },
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "salonSeen",
+              "value": "1"
+            }
+          ]
+        }
+      ],
+      "to": "SCENE_SALON"
+    },
+    {
+      "id": "SALON_TREE",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "El bug ya no está. Ha dejado una nota:\n«Volveré en la versión 2.0».",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "bugDone": "1"
+            }
+          }
+        },
+        {
+          "text": "Un árbol de Navidad con bolas de colores que parpadean y una estrella dorada.",
+          "delayMs": 0,
+          "picture": "tree",
+          "when": {
+            "notVars": {
+              "bugDone": "1"
+            }
+          }
+        },
+        {
+          "text": "Es un árbol de Navidad escrito en código.\nCada bola es un píxel. Cada píxel, una ilusión.",
+          "delayMs": 0,
+          "when": {
+            "notVars": {
+              "bugDone": "1"
+            }
+          }
+        },
+        {
+          "text": "Le falta la estrella. Alguien la usó de cursor y no la devolvió.",
+          "delayMs": 0,
+          "when": {
+            "notVars": {
+              "bugDone": "1"
+            }
+          }
+        },
+        {
+          "text": "Y esa bola de abajo… se ha movido.",
+          "delayMs": 400,
+          "when": {
+            "notVars": {
+              "bugDone": "1"
+            }
+          }
+        },
+        {
+          "text": "Un bug verde cruza la pantalla y salta sobre ti: «¡¡ÑAM!!».",
+          "delayMs": 0,
+          "picture": "bug-attack",
+          "effects": [
+            "danger",
+            "shake",
+            "glitch"
+          ],
+          "when": {
+            "notVars": {
+              "bugDone": "1"
+            }
+          }
+        },
+        {
+          "text": "¡Es un BUG! ¡Y te está atacando!",
+          "delayMs": 0,
+          "effects": [
+            "danger"
+          ],
+          "when": {
+            "notVars": {
+              "bugDone": "1"
+            }
+          }
+        }
+      ],
+      "to": "SCENE_RETURN",
+      "branches": [
+        {
+          "when": {
+            "notVars": {
+              "bugDone": "1"
+            }
+          },
+          "to": "BUG_FIGHT"
+        }
+      ]
+    },
+    {
+      "id": "BUG_FIGHT",
+      "type": "choice",
+      "prompt": "¡Un bug te ataca! ¿Qué haces?",
+      "choices": [
+        {
+          "id": "squash",
+          "label": "🖐️ Aplastarlo",
+          "to": "BUG_SQUASH"
+        },
+        {
+          "id": "debug",
+          "label": "🛠️ Depurarlo",
+          "to": "BUG_DEBUG"
+        },
+        {
+          "id": "run",
+          "label": "🏃 Salir corriendo",
+          "to": "BUG_RUN"
+        }
+      ]
+    },
+    {
+      "id": "BUG_SQUASH",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "¡PLAF!",
+          "delayMs": 0,
+          "effects": [
+            "shake"
+          ]
+        },
+        {
+          "text": "¡PLAF! El bug aplastado se divide en tres bugs pequeños que huyen.",
+          "delayMs": 0,
+          "picture": "bug-split"
+        },
+        {
+          "text": "Lo has aplastado… y se ha dividido en tres.\nAsí funcionan los bugs. Nunca aprendes.",
+          "delayMs": 0
+        },
+        {
+          "text": "Los tres se van corriendo a otro programa.\nProblema de otro.",
+          "delayMs": 0,
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "bugDone",
+              "value": "1"
+            }
+          ]
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "BUG_DEBUG",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Pones un breakpoint justo delante del bug.",
+          "delayMs": 0
+        },
+        {
+          "text": "El bug se para ante una señal de STOP del breakpoint y se queda dormido.",
+          "delayMs": 0,
+          "picture": "bug-debug"
+        },
+        {
+          "text": "El bug se detiene a reflexionar sobre su vida.",
+          "delayMs": 0
+        },
+        {
+          "text": "Se marcha. Más sabio. Y bastante más lento.",
+          "delayMs": 0,
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "bugDone",
+              "value": "1"
+            }
+          ]
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "BUG_RUN",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Corres. El bug también. Más rápido.",
+          "delayMs": 0,
+          "speed": "fast"
+        },
+        {
+          "text": "Te alcanza, te muerde un dedo y se va tan tranquilo.",
+          "delayMs": 0,
+          "effects": [
+            "shake"
+          ]
+        },
+        {
+          "text": "Tranquilidad: los bugs de 8 bits no son venenosos.\nCasi nunca.",
+          "delayMs": 0,
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "bugDone",
+              "value": "1"
+            }
+          ]
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "SALON_FIRE",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "La chimenea sigue ahí. Y el ventilador sigue haciendo «jo, jo, jo».",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "fireSeen": "1"
+            }
+          }
+        },
+        {
+          "text": "La chimenea está encendida. No calienta, pero da ambiente.\nComo los villancicos de la radio.",
+          "delayMs": 0,
+          "when": {
+            "notVars": {
+              "fireSeen": "1"
+            }
+          }
+        },
+        {
+          "text": "De dentro sale una voz grave:",
+          "delayMs": 0,
+          "when": {
+            "notVars": {
+              "fireSeen": "1"
+            }
+          }
+        },
+        {
+          "text": "«JO… JO… JO…»",
+          "delayMs": 600,
+          "speed": "slow",
+          "effects": [
+            "whisper"
+          ],
+          "when": {
+            "notVars": {
+              "fireSeen": "1"
+            }
+          }
+        },
+        {
+          "text": "Tranquilidad. Era el ventilador del procesador.",
+          "delayMs": 0,
+          "when": {
+            "notVars": {
+              "fireSeen": "1"
+            }
+          },
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fireSeen",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "text": "Hay un calcetín colgado. Pone «USUARIO».\nAlgo abulta dentro.",
+          "delayMs": 0,
+          "when": {
+            "notItems": [
+              "manopla"
+            ]
+          },
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "stockingSeen",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "text": "El calcetín está vacío. Como mi paciencia en enero.",
+          "delayMs": 0,
+          "when": {
+            "items": [
+              "manopla"
+            ]
+          }
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "SALON_STOCKING",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Metes la mano en el calcetín.",
+          "delayMs": 0
+        },
+        {
+          "text": "Dentro hay… una manopla de horno.",
+          "delayMs": 300
+        },
+        {
+          "text": "Una manopla de horno roja y blanca.",
+          "delayMs": 0,
+          "picture": "mitt"
+        },
+        {
+          "text": "No preguntes por qué. Es Navidad. Aquí nada tiene sentido.",
+          "delayMs": 0,
+          "actions": [
+            {
+              "type": "addItem",
+              "item": "manopla"
+            }
+          ]
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "SALON_GIFT",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Un regalo enorme. La etiqueta dice:\n«PIEZA 1 DE 3. NO ABRIR HASTA 2027».",
+          "delayMs": 0
+        },
+        {
+          "text": "La ironía me está matando.",
+          "delayMs": 0
+        },
+        {
+          "text": "La cinta tiene 47 nudos. Los he contado.\nNo tenía otra cosa que hacer.",
+          "delayMs": 0
+        },
+        {
+          "text": "Con las manos no lo vas a abrir. Necesitas algo que corte.",
+          "delayMs": 0,
+          "when": {
+            "notItems": [
+              "tijeras"
+            ]
+          }
+        },
+        {
+          "text": "Llevas unas tijeras en el inventario. Solo lo digo.",
+          "delayMs": 0,
+          "when": {
+            "items": [
+              "tijeras"
+            ]
+          }
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "SALON_CUT",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Unas tijeras cortan el lazo, la tapa sale volando y aparece la pieza «20».",
+          "delayMs": 0,
+          "picture": "gift-open"
+        },
+        {
+          "text": "Cortas la cinta. Nudo a nudo. Los 47.",
+          "delayMs": 0
+        },
+        {
+          "text": "Dentro del regalo hay… otro regalo.",
+          "delayMs": 300
+        },
+        {
+          "text": "Y dentro de ese, otro. Y otro. Y otro.",
+          "delayMs": 0,
+          "speed": "fast"
+        },
+        {
+          "text": "2026 tiene demasiado tiempo libre.",
+          "delayMs": 0
+        },
+        {
+          "text": "Por fin: una pieza brillante con el número «20».",
+          "delayMs": 0,
+          "actions": [
+            {
+              "type": "addItem",
+              "item": "p20"
+            }
+          ]
+        },
+        {
+          "text": "¡Una pieza menos! Y mi orgullo sigue intacto.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "COCINA",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Se abre la carpeta /COCINA",
+          "delayMs": 0,
+          "picture": "folder:/COCINA"
+        },
+        {
+          "text": "De vuelta en /COCINA. Sigue oliendo a galletas y a componentes recalentados.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "cocinaSeen": "1"
+            }
+          }
+        },
+        {
+          "text": "/COCINA. Huele a galletas recién hechas.\nY un poco a cable quemado, pero eso es normal.",
+          "delayMs": 0,
+          "when": {
+            "notVars": {
+              "cocinaSeen": "1"
+            }
+          }
+        },
+        {
+          "text": "Hay una bandeja de galletas, un cajón y un horno encendido.\nDentro del horno brilla algo.",
+          "delayMs": 0,
+          "when": {
+            "notVars": {
+              "cocinaSeen": "1"
+            }
+          },
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "cocinaSeen",
+              "value": "1"
+            }
+          ]
+        }
+      ],
+      "to": "SCENE_COCINA"
+    },
+    {
+      "id": "COCINA_COOKIE",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Coges una galleta. Está calentita.",
+          "delayMs": 0
+        },
+        {
+          "text": "Una galleta con forma de disquete de 1,44 MB.",
+          "delayMs": 0,
+          "picture": "cookie"
+        },
+        {
+          "text": "Tiene forma de disquete. Muy de la época.",
+          "delayMs": 0,
+          "actions": [
+            {
+              "type": "addItem",
+              "item": "galleta"
+            }
+          ]
+        },
+        {
+          "text": "Guárdala. Tengo un presentimiento.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "COCINA_EAT",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Te comes la galleta.",
+          "delayMs": 0,
+          "actions": [
+            {
+              "type": "removeItem",
+              "item": "galleta"
+            }
+          ]
+        },
+        {
+          "text": "…",
+          "delayMs": 0,
+          "speed": "slow"
+        },
+        {
+          "text": "Estaba buenísima.",
+          "delayMs": 0
+        },
+        {
+          "text": "También era importante para la aventura.\nPero bueno, ya está dentro de ti.",
+          "delayMs": 0
+        },
+        {
+          "text": "Por suerte, este horno es mágico: ha salido otra en la bandeja.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "COCINA_DRAWER",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Solo quedan cucharas y el manual.\nEl manual dice «pulse cualquier tecla». No dice cuál.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "drawerOpened": "1"
+            }
+          }
+        },
+        {
+          "text": "Abres el cajón. Dentro hay cucharas, un manual de 1987 y unas tijeras.",
+          "delayMs": 0,
+          "when": {
+            "notVars": {
+              "drawerOpened": "1"
+            }
+          }
+        },
+        {
+          "text": "Unas tijeras de mango rojo.",
+          "delayMs": 0,
+          "picture": "scissors",
+          "when": {
+            "notVars": {
+              "drawerOpened": "1"
+            }
+          }
+        },
+        {
+          "text": "Te llevas las tijeras.\nLas cucharas no, que somos una terminal, no un bar.",
+          "delayMs": 0,
+          "when": {
+            "notVars": {
+              "drawerOpened": "1"
+            }
+          },
+          "actions": [
+            {
+              "type": "addItem",
+              "item": "tijeras"
+            },
+            {
+              "type": "setVar",
+              "key": "drawerOpened",
+              "value": "1"
+            }
+          ]
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "COCINA_OVEN",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "El horno está a 250 grados.",
+          "delayMs": 0
+        },
+        {
+          "text": "Dentro brilla una pieza con forma de «7».",
+          "delayMs": 0
+        },
+        {
+          "text": "Si metes la mano así, a pelo, vas a aprender algo nuevo sobre el dolor.",
+          "delayMs": 0,
+          "when": {
+            "notItems": [
+              "manopla"
+            ]
+          }
+        },
+        {
+          "text": "Por suerte llevas una manopla. Mira tú qué casualidad.",
+          "delayMs": 0,
+          "when": {
+            "items": [
+              "manopla"
+            ]
+          }
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "COCINA_OVEN_TAKE",
+      "type": "sequence",
+      "lines": [],
+      "to": "OVEN_BURN",
+      "branches": [
+        {
+          "when": {
+            "items": [
+              "manopla"
+            ]
+          },
+          "to": "OVEN_OK"
+        }
+      ]
+    },
+    {
+      "id": "OVEN_BURN",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Metes la mano en el horno sin protección.",
+          "delayMs": 300
+        },
+        {
+          "text": "Del horno salen llamaradas: «¡¡250 ºC!!».",
+          "delayMs": 0,
+          "picture": "flames",
+          "effects": [
+            "danger"
+          ]
+        },
+        {
+          "text": "⚠️ ¡¡AAAAAAAAY!! ⚠️",
+          "delayMs": 0,
+          "effects": [
+            "danger",
+            "shake"
+          ]
+        },
+        {
+          "text": "Eso ha sido valiente.\nY muy tonto. Sobre todo tonto.",
+          "delayMs": 0
+        },
+        {
+          "text": "Busca algo para proteger la mano.\nEn esta cocina no hay. Pero en esta casa, quizá sí.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "OVEN_OK",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Te pones la manopla.",
+          "delayMs": 0
+        },
+        {
+          "text": "La puerta del horno se abre y la manopla saca la pieza «7» al rojo vivo.",
+          "delayMs": 0,
+          "picture": "oven-open"
+        },
+        {
+          "text": "Sacas la pieza del horno: un «7» al rojo vivo.",
+          "delayMs": 0,
+          "actions": [
+            {
+              "type": "addItem",
+              "item": "p7"
+            }
+          ]
+        },
+        {
+          "text": "Pieza conseguida. Y sin quemaduras.\nCasi estoy orgulloso.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "PAPELERA",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Se abre la carpeta /PAPELERA",
+          "delayMs": 0,
+          "picture": "folder:/PAPELERA"
+        },
+        {
+          "text": "De vuelta en /PAPELERA. El gato duerme feliz encima de la papelera.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "papSeen": "1"
+            },
+            "items": [
+              "p2"
+            ]
+          }
+        },
+        {
+          "text": "De vuelta en /PAPELERA. El gato sigue sentado encima de la pieza.\nMirándote.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "papSeen": "1"
+            },
+            "notItems": [
+              "p2"
+            ]
+          }
+        },
+        {
+          "text": "/PAPELERA. Aquí acaba todo lo que se borra.\nArchivos, fotos, propósitos de año nuevo…",
+          "delayMs": 0,
+          "when": {
+            "notVars": {
+              "papSeen": "1"
+            }
+          }
+        },
+        {
+          "text": "Sobre la papelera hay un gato.\nSí: EL gato. Al que todo el mundo le echa la culpa.",
+          "delayMs": 0,
+          "when": {
+            "notVars": {
+              "papSeen": "1"
+            }
+          }
+        },
+        {
+          "text": "Está sentado encima de algo que brilla.\nY no parece que vaya a moverse.",
+          "delayMs": 0,
+          "when": {
+            "notVars": {
+              "papSeen": "1"
+            }
+          },
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "papSeen",
+              "value": "1"
+            }
+          ]
+        }
+      ],
+      "to": "SCENE_PAPELERA"
+    },
+    {
+      "id": "CAT_TALK",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "El gato te mira.",
+          "delayMs": 0,
+          "when": {
+            "notItems": [
+              "p2"
+            ]
+          }
+        },
+        {
+          "text": "Tú miras al gato.",
+          "delayMs": 0,
+          "when": {
+            "notItems": [
+              "p2"
+            ]
+          }
+        },
+        {
+          "text": "El gato bosteza. Ha ganado.",
+          "delayMs": 0,
+          "when": {
+            "notItems": [
+              "p2"
+            ]
+          }
+        },
+        {
+          "text": "Traduzco del gatuno:\n«La pieza es mía. Quien la quiera, que pague».",
+          "delayMs": 0,
+          "when": {
+            "notItems": [
+              "p2"
+            ]
+          }
+        },
+        {
+          "text": "Acepta pagos en galletas, por lo visto.",
+          "delayMs": 0,
+          "when": {
+            "notItems": [
+              "p2"
+            ]
+          }
+        },
+        {
+          "text": "El gato ronronea. Ya sois amigos.\nTe ha perdonado lo de la queja. Más o menos.",
+          "delayMs": 0,
+          "when": {
+            "items": [
+              "p2"
+            ]
+          }
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "CAT_GIVE",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Le ofreces la galleta al gato.",
+          "delayMs": 0,
+          "actions": [
+            {
+              "type": "removeItem",
+              "item": "galleta"
+            }
+          ]
+        },
+        {
+          "text": "La olisquea…",
+          "delayMs": 300
+        },
+        {
+          "text": "…",
+          "delayMs": 0,
+          "speed": "slow"
+        },
+        {
+          "text": "El gato se come la galleta, «¡ÑAM!», y se aparta dejando ver la pieza «2».",
+          "delayMs": 0,
+          "picture": "cat-happy"
+        },
+        {
+          "text": "Se la come en 0,3 segundos.",
+          "delayMs": 0
+        },
+        {
+          "text": "Se levanta, se estira y se va a dormir a otro sitio.",
+          "delayMs": 0
+        },
+        {
+          "text": "Debajo había una pieza con el número «2».",
+          "delayMs": 0,
+          "actions": [
+            {
+              "type": "addItem",
+              "item": "p2"
+            }
+          ]
+        },
+        {
+          "text": "Y la queja formal queda retirada. Bien jugado.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "CAT_GRAB",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Alargas la mano hacia la pieza…",
+          "delayMs": 300
+        },
+        {
+          "text": "El gato bufa con el lomo erizado y saca las uñas: «FSSSH!».",
+          "delayMs": 0,
+          "picture": "cat-angry",
+          "effects": [
+            "danger",
+            "shake",
+            "glitch"
+          ]
+        },
+        {
+          "text": "El gato te ha arañado.\nY ha presentado OTRA queja formal. Ya van dos.",
+          "delayMs": 0
+        },
+        {
+          "text": "Quizá con educación. O con comida.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "RESTORE",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Restaurando archivos borrados…",
+          "delayMs": 300,
+          "speed": "fast"
+        },
+        {
+          "text": "- propositos_2026.txt (vacío)\n- dieta_enero_v14_FINAL_final_ESTE_SI.doc\n- fotos_cena_empresa (mejor no)\n- Cosas del trabajo (NO ABRIR)",
+          "delayMs": 0,
+          "speed": "fast"
+        },
+        {
+          "text": "Ah. Esa carpeta otra vez.",
+          "delayMs": 0,
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "restored",
+              "value": "1"
+            }
+          ]
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "FORBIDDEN",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Abriendo «Cosas del trabajo (NO ABRIR)»…",
+          "delayMs": 300,
+          "speed": "slow"
+        },
+        {
+          "text": "⚠️ ACCESO DENEGADO ⚠️",
+          "delayMs": 0,
+          "effects": [
+            "danger",
+            "glitch",
+            "shake"
+          ]
+        },
+        {
+          "text": "Una calavera con huesos cruzados: «NO ABRIR».",
+          "delayMs": 0,
+          "picture": "skull",
+          "effects": [
+            "danger"
+          ]
+        },
+        {
+          "text": "…NO ABRIR significa NO ABRIR.",
+          "delayMs": 0,
+          "speed": "slow",
+          "effects": [
+            "blackout",
+            "whisper"
+          ]
+        },
+        {
+          "text": "Vale. Este susto te lo has buscado tú.",
+          "delayMs": 0,
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "forbiddenOpened",
+              "value": "1"
+            }
+          ]
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "HINT",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Pista de NAVIDAD-OS (la primera es gratis; las demás, también):",
+          "delayMs": 0
+        }
+      ],
+      "to": "HINT_CAT2",
+      "branches": [
+        {
+          "when": {
+            "items": [
+              "p20",
+              "p2",
+              "p7"
+            ]
+          },
+          "to": "HINT_DONE"
+        },
+        {
+          "when": {
+            "notItems": [
+              "tijeras",
+              "p20"
+            ]
+          },
+          "to": "HINT_SCISSORS"
+        },
+        {
+          "when": {
+            "notItems": [
+              "p20"
+            ]
+          },
+          "to": "HINT_CUT"
+        },
+        {
+          "when": {
+            "notItems": [
+              "manopla",
+              "p7"
+            ]
+          },
+          "to": "HINT_MITT"
+        },
+        {
+          "when": {
+            "notItems": [
+              "p7"
+            ]
+          },
+          "to": "HINT_OVEN"
+        },
+        {
+          "when": {
+            "notItems": [
+              "galleta",
+              "p2"
+            ]
+          },
+          "to": "HINT_CAT"
+        }
+      ]
+    },
+    {
+      "id": "HINT_DONE",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "¿Una pista? Tienes las tres piezas.\nLa pista es: abre /2027. ¿A qué esperas, a 2028?",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "HINT_SCISSORS",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "El regalo de /SALON tiene 47 nudos. Necesitas algo que corte.\n¿Dónde se guardan las cosas que cortan? En un cajón. De una cocina.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "HINT_CUT",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Tienes tijeras. Elígelas en el inventario\ny pulsa el regalo de /SALON.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "HINT_MITT",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "La pieza del horno quema. Necesitas algo para la mano.\nEse calcetín de la chimenea del salón abulta mucho…",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "HINT_OVEN",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Ya tienes la manopla. Elígela en el inventario\ny pulsa el horno de /COCINA.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "HINT_CAT",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "El gato de /PAPELERA no trabaja gratis.\nCobra en galletas. Y hay una cocina llena.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "HINT_CAT2",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Tienes una galleta. Elígela en el inventario\ny pulsa al gato de /PAPELERA. Y no te la comas.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "DOOR",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Intentando abrir /2027…",
+          "delayMs": 300
+        }
+      ],
+      "to": "DOOR_LOCKED",
+      "branches": [
+        {
+          "when": {
+            "items": [
+              "p20",
+              "p2",
+              "p7"
+            ]
+          },
+          "to": "DOOR_OPEN"
+        }
+      ]
+    },
+    {
+      "id": "DOOR_LOCKED",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Un candado dorado con la etiqueta «2027»: acceso denegado.",
+          "delayMs": 0,
+          "picture": "lock"
+        },
+        {
+          "text": "ACCESO DENEGADO.",
+          "delayMs": 0,
+          "effects": [
+            "danger"
+          ]
+        },
+        {
+          "text": "Esta carpeta necesita las tres piezas de 2027:",
+          "delayMs": 0
+        },
+        {
+          "text": "[x] Pieza «20»",
+          "delayMs": 0,
+          "speed": "fast",
+          "when": {
+            "items": [
+              "p20"
+            ]
+          }
+        },
+        {
+          "text": "[ ] Pieza «20»",
+          "delayMs": 0,
+          "speed": "fast",
+          "when": {
+            "notItems": [
+              "p20"
+            ]
+          }
+        },
+        {
+          "text": "[x] Pieza «2»",
+          "delayMs": 0,
+          "speed": "fast",
+          "when": {
+            "items": [
+              "p2"
+            ]
+          }
+        },
+        {
+          "text": "[ ] Pieza «2»",
+          "delayMs": 0,
+          "speed": "fast",
+          "when": {
+            "notItems": [
+              "p2"
+            ]
+          }
+        },
+        {
+          "text": "[x] Pieza «7»",
+          "delayMs": 0,
+          "speed": "fast",
+          "when": {
+            "items": [
+              "p7"
+            ]
+          }
+        },
+        {
+          "text": "[ ] Pieza «7»",
+          "delayMs": 0,
+          "speed": "fast",
+          "when": {
+            "notItems": [
+              "p7"
+            ]
+          }
+        },
+        {
+          "text": "Vuelve cuando las tengas. Aquí te espero.\nNo es que tenga otra opción.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "DOOR_OPEN",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Las tres piezas brillan en tu inventario.",
+          "delayMs": 0
+        },
+        {
+          "text": "Insertando pieza «20»…",
+          "delayMs": 0,
+          "speed": "fast",
+          "actions": [
+            {
+              "type": "removeItem",
+              "item": "p20"
+            }
+          ]
+        },
+        {
+          "text": "Insertando pieza «2»…",
+          "delayMs": 0,
+          "speed": "fast",
+          "actions": [
+            {
+              "type": "removeItem",
+              "item": "p2"
+            }
+          ]
+        },
+        {
+          "text": "Insertando pieza «7»…",
+          "delayMs": 0,
+          "speed": "fast",
+          "actions": [
+            {
+              "type": "removeItem",
+              "item": "p7"
+            }
+          ]
+        },
+        {
+          "text": "El candado se abre, la puerta se desliza y aparece «ACCESO CONCEDIDO».",
+          "delayMs": 0,
+          "picture": "lock-open"
+        },
+        {
+          "text": "«2027» en grande, con fuegos artificiales.",
+          "delayMs": 0,
+          "picture": "y2027",
+          "sound": "tada"
+        },
+        {
+          "text": "La puerta de /2027 se abre lentamente…",
+          "delayMs": 400,
+          "speed": "slow"
+        },
+        {
+          "text": "Y ahí está.",
+          "delayMs": 300
+        },
+        {
+          "text": "El fantasma de 2026 se materializa poco a poco.",
+          "delayMs": 0,
+          "picture": "ghost",
+          "effects": [
+            "glitch"
+          ]
+        },
+        {
+          "text": "2026. En persona. Bueno, en proceso.",
+          "delayMs": 0
+        },
+        {
+          "text": "2026 dice:\n«¿De verdad creías que me iba a ir así, sin más?»",
+          "delayMs": 0
+        },
+        {
+          "text": "«He sido un año… intenso. Me merezco una despedida».",
+          "delayMs": 0
+        }
+      ],
+      "to": "CLOSE_2026"
+    },
+    {
+      "id": "CLOSE_FAREWELL",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Le pones música. Bajas las luces.\nLe das un abrazo de 8 bits.",
+          "delayMs": 0,
+          "sound": "jingle"
+        },
+        {
+          "text": "2026 se emociona.",
+          "delayMs": 300
+        },
+        {
+          "text": "«Nadie me había despedido así…»",
+          "delayMs": 0,
+          "effects": [
+            "whisper"
+          ]
+        },
+        {
+          "text": "Se marcha en paz.\nCon un táper de turrón para el camino.",
+          "delayMs": 0
+        }
+      ],
+      "to": "DEPLOY_FINISH"
+    },
+    {
+      "id": "CLOSE_2026",
+      "type": "choice",
+      "prompt": "¿Qué haces con 2026?",
+      "choices": [
+        {
+          "id": "force",
+          "label": "Forzar el cierre",
+          "to": "CLOSE_FORCE"
+        },
+        {
+          "id": "please",
+          "label": "Pedírselo por favor",
+          "to": "CLOSE_PLEASE"
+        },
+        {
+          "id": "stay",
+          "label": "Dejar que se quede",
+          "to": "CLOSE_STAY"
+        },
+        {
+          "id": "farewell",
+          "label": "🎆 Hacerle una despedida como se merece",
+          "to": "CLOSE_FAREWELL"
+        }
+      ]
+    },
+    {
+      "id": "CLOSE_FORCE",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Ejecutando: kill -9 2026",
+          "delayMs": 0,
+          "speed": "fast"
+        },
+        {
+          "text": "2026 se resiste…",
+          "delayMs": 0,
+          "effects": [
+            "glitch",
+            "shake"
+          ]
+        },
+        {
+          "text": "Proceso cerrado.\nSe ha llevado tu cargador por despecho.",
+          "delayMs": 0
+        }
+      ],
+      "to": "DEPLOY_FINISH"
+    },
+    {
+      "id": "CLOSE_PLEASE",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "2026 dice:\n«Vale. Pero me llevo tus propósitos de año nuevo».",
+          "delayMs": 0
+        },
+        {
+          "text": "Trato hecho.\nTotal, no los ibas a cumplir.",
+          "delayMs": 0
+        }
+      ],
+      "to": "DEPLOY_FINISH"
+    },
+    {
+      "id": "CLOSE_STAY",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "¿Dejarlo? Vale.\n2026 se queda en segundo plano, como esa app que nunca usas pero no te atreves a borrar.",
+          "delayMs": 0
+        },
+        {
+          "text": "Consumirá un 3 % de batería.\nY un 40 % de paciencia.",
+          "delayMs": 0
+        }
+      ],
+      "to": "DEPLOY_FINISH"
+    },
+    {
+      "id": "DEPLOY_FINISH",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Reanudando despliegue…",
+          "delayMs": 400
+        },
+        {
+          "text": "Instalando el paquete COVID para el año que viene…",
+          "delayMs": 300,
+          "speed": "fast"
+        },
+        {
+          "text": "Es broma. No está en el catálogo.",
+          "delayMs": 500
+        },
+        {
+          "text": "AAAAHORA SÍ.",
+          "delayMs": 0,
+          "effects": [
+            "shake"
+          ],
+          "sound": "tada"
+        }
       ],
       "to": "FINAL"
     },
-
     {
       "id": "FINAL",
       "type": "sequence",
       "lines": [
-        { "text": "🎉 2026 DESPLEGADO CON ÉXITO 🎉", "delayMs": 0 },
-        { "text": "*Inserte sonido de aplausos*", "delayMs": 300 },
-        { "text": "FELICIDADES!!", "delayMs": 0 },
-        { "text": "Has llegado hasta aquí.", "delayMs": 0 },
-        { "text": "No has escrito código.", "delayMs": 0 },
-        { "text": "No has aprendido programación.", "delayMs": 0 },
-        { "text": "No has resuelto problemas importantes.", "delayMs": 0 },
         {
-          "text": "Pero has hecho exactamente lo mismo que hace un programador:\nProbar, Fallar, Insistir y Seguir adelante.",
+          "text": "🎉 2027 DESPLEGADO CON ÉXITO 🎉\n*Inserte sonido de aplausos*",
+          "delayMs": 0,
+          "sound": "jingle"
+        },
+        {
+          "text": "Un árbol de Navidad con bolas de colores que parpadean y una estrella dorada.",
+          "delayMs": 300,
+          "picture": "tree"
+        },
+        {
+          "text": "Has recorrido un sistema entero, cortado 47 nudos,\nsobornado a un gato y vaciado un horno.",
           "delayMs": 0
         },
-        { "text": "Y SIN CAFÉ!!.", "delayMs": 0 },
         {
-          "text": "Significa que eres prácticamente un ingeniero.",
+          "text": "No has escrito código.\nPero has hecho lo mismo que un programador:\nprobar, fallar, insistir y seguir adelante.",
+          "delayMs": 0
+        },
+        {
+          "text": "¡¡Y SIN CAFÉ!!\nA efectos prácticos, eres ingeniero.",
+          "delayMs": 0
+        },
+        {
+          "text": "{attitudeEnding}",
           "delayMs": 0
         },
         {
           "text": "(Recoja su diploma falso al final de esta sesión.)",
-          "delayMs": 0
+          "delayMs": 0,
+          "effects": [
+            "whisper"
+          ]
         },
         {
-          "text": "Feliz 2026!!.\nY recuerda!:\nSe aceptan propinas.",
+          "text": "¡¡Feliz 2027!!\nY recuerda: se aceptan propinas.",
           "delayMs": 0
-        },
-        { "text": "¿Qué harás ahora?", "delayMs": 0 }
+        }
       ],
       "to": "POST_FINAL"
     },
-
     {
       "id": "POST_FINAL",
       "type": "choice",
-      "prompt": "",
+      "prompt": "¿Qué harás ahora?",
       "choices": [
-        { "id": "repeat", "label": "Repetir (¿por qué no?)", "to": "RESTART" },
+        {
+          "id": "repeat",
+          "label": "Repetir (¿por qué no?)",
+          "to": "RESTART"
+        },
         {
           "id": "share",
           "label": "Compartir (haz que otros sufran)",
           "to": "SHARE"
-        },
-        {
-          "id": "exit",
-          "label": "Salir con la poca dignidad que te queda",
-          "to": "EXIT"
         },
         {
           "id": "doubt",
@@ -480,120 +2569,576 @@
           "id": "philosophy",
           "label": "Reflexionar sobre la existencia",
           "to": "PHILOSOPHY"
+        },
+        {
+          "id": "exit",
+          "label": "Salir con la poca dignidad que te queda",
+          "to": "EXIT"
         }
       ]
     },
-
     {
       "id": "DOUBT",
       "type": "sequence",
       "lines": [
         {
-          "text": "Pregunta profunda.",
-          "delayMs": 0
+          "text": "Pregunta profunda.\nComprobando la realidad…",
+          "delayMs": 500
         },
         {
-          "text": "¿Lo hemos logrado realmente?",
-          "delayMs": 0
+          "text": "⚠️ SIMULACIÓN DETECTADA ⚠️",
+          "delayMs": 400,
+          "effects": [
+            "danger",
+            "glitch",
+            "shake"
+          ]
         },
         {
-          "text": "Mira la pantalla.",
-          "delayMs": 0
+          "text": "Ah, no. Era el salvapantallas.",
+          "delayMs": 0,
+          "effects": [
+            "blackout"
+          ]
         },
         {
-          "text": "Sí.",
-          "delayMs": 0
-        },
-        {
-          "text": "Definitivamente lo hemos logrado.",
-          "delayMs": 0
-        },
-        {
-          "text": "A menos que esto sea una simulación.",
-          "delayMs": 0
-        },
-        {
-          "text": "En cuyo caso…lo siento pero ya no me quedan pastillas rojas.",
+          "text": "Sí, lo hemos logrado.\nAunque, entre tú y yo, el salvapantallas tenía mejor guion.",
           "delayMs": 0
         }
       ],
       "to": "POST_FINAL"
     },
-
     {
       "id": "PHILOSOPHY",
       "type": "sequence",
       "lines": [
         {
           "text": "Meditando…",
+          "delayMs": 800
+        },
+        {
+          "text": "La vida es como esta terminal.\nLlena de errores.\nAlgunos los entiendes. Muchos no.\nPero siempre hay un botón para continuar.",
           "delayMs": 0
         },
         {
-          "text": "La vida es como este terminal.",
-          "delayMs": 0
-        },
-        {
-          "text": "Llena de errores.",
-          "delayMs": 0
-        },
-        {
-          "text": "Algunos los entiendes.",
-          "delayMs": 0
-        },
-        {
-          "text": "Muchos no.",
-          "delayMs": 0
-        },
-        {
-          "text": "Pero siempre hay un botón para continuar.",
-          "delayMs": 0
-        },
-        {
-          "text": "(Procedo a potar arcoiris después de escribir esto)",
-          "delayMs": 0
+          "text": "(Procedo a potar arcoíris después de escribir esto.)",
+          "delayMs": 0,
+          "effects": [
+            "whisper"
+          ]
         }
       ],
       "to": "POST_FINAL"
     },
-
     {
       "id": "RESTART",
       "type": "sequence",
       "lines": [
-        { "text": "Reiniciando…", "delayMs": 0 },
-        { "text": "Buena decisión.\nNo.\nPero no juzgamos.", "delayMs": 0 }
+        {
+          "text": "Buena decisión.\nNo.\nPero no juzgamos.",
+          "delayMs": 0
+        },
+        {
+          "text": "",
+          "delayMs": 0,
+          "effects": [
+            "blackout"
+          ]
+        }
       ],
       "actions": [
-        { "type": "setVar", "key": "name", "value": "" },
-        { "type": "setVar", "key": "attitude", "value": "" }
+        {
+          "type": "reset"
+        }
       ],
       "to": "BOOT"
     },
-
     {
       "id": "SHARE",
       "type": "sequence",
       "lines": [
-        { "text": "Generando mensaje para compartir…", "delayMs": 0 },
         {
-          "text": "Copia y pega esto:\n\n\"He desplegado 2026 en una terminal falsa. Me han vacilado sin piedad. 10/10.\"\n\nAhora ve y arrastra a alguien más a esto.",
+          "text": "Copia y pega esto:\n\n«He desplegado 2027 en una terminal falsa. Me ha borrado el disco duro (mentira), me ha llamado intruso (verdad) y me ha vacilado sin piedad. 10/10».\n\nAhora ve y arrastra a alguien más a esto.",
           "delayMs": 0
         }
       ],
       "to": "POST_FINAL"
     },
-
     {
       "id": "EXIT",
       "type": "sequence",
       "lines": [
-        { "text": "Sesión finalizada.", "delayMs": 0 },
         {
-          "text": "Has salido dignamente.\nNadie podrá decir lo contrario.\n(Nadie que importe.)",
+          "text": "Sesión finalizada.\nHas salido dignamente.\n(Nadie que importe dirá lo contrario.)",
           "delayMs": 0
+        },
+        {
+          "text": "Apagando…",
+          "delayMs": 400
+        },
+        {
+          "text": "…sigo aquí.",
+          "delayMs": 0,
+          "speed": "slow",
+          "effects": [
+            "blackout",
+            "whisper"
+          ]
         }
       ],
       "terminal": true
     }
-  ]
+  ],
+  "items": {
+    "galleta": {
+      "name": "Galleta",
+      "icon": "🍪"
+    },
+    "tijeras": {
+      "name": "Tijeras",
+      "icon": "✂️"
+    },
+    "manopla": {
+      "name": "Manopla",
+      "icon": "🧤"
+    },
+    "p20": {
+      "name": "Pieza «20»",
+      "icon": "🧩"
+    },
+    "p2": {
+      "name": "Pieza «2»",
+      "icon": "🧩"
+    },
+    "p7": {
+      "name": "Pieza «7»",
+      "icon": "🧩"
+    }
+  },
+  "scenes": {
+    "HUB": {
+      "title": "C:\\NAVIDAD",
+      "image": "HUB",
+      "hotspots": [
+        {
+          "id": "salon",
+          "label": "/SALON",
+          "x": 10,
+          "y": 24,
+          "w": 56,
+          "h": 114,
+          "actions": [
+            {
+              "label": "🚪 Entrar",
+              "to": "SALON"
+            }
+          ]
+        },
+        {
+          "id": "cocina",
+          "label": "/COCINA",
+          "x": 70,
+          "y": 24,
+          "w": 56,
+          "h": 114,
+          "actions": [
+            {
+              "label": "🚪 Entrar",
+              "to": "COCINA"
+            }
+          ]
+        },
+        {
+          "id": "papelera",
+          "label": "/PAPELERA",
+          "x": 194,
+          "y": 24,
+          "w": 56,
+          "h": 114,
+          "actions": [
+            {
+              "label": "🚪 Entrar",
+              "to": "PAPELERA"
+            }
+          ]
+        },
+        {
+          "id": "door",
+          "label": "/2027",
+          "x": 254,
+          "y": 24,
+          "w": 56,
+          "h": 114,
+          "actions": [
+            {
+              "label": "🔍 Mirar",
+              "to": "DOOR_LOOK"
+            },
+            {
+              "label": "🔓 Abrir",
+              "to": "DOOR"
+            }
+          ]
+        },
+        {
+          "id": "terminal",
+          "label": "NAVIDAD-OS",
+          "x": 128,
+          "y": 74,
+          "w": 64,
+          "h": 64,
+          "actions": [
+            {
+              "label": "💡 Pedir una pista",
+              "to": "HINT"
+            },
+            {
+              "label": "🔍 Mirar",
+              "to": "TERM_LOOK"
+            }
+          ]
+        }
+      ]
+    },
+    "SALON": {
+      "title": "/SALON",
+      "image": "SALON",
+      "hotspots": [
+        {
+          "id": "tree",
+          "label": "ÁRBOL",
+          "x": 18,
+          "y": 22,
+          "w": 78,
+          "h": 120,
+          "actions": [
+            {
+              "label": "🔍 Mirar",
+              "to": "SALON_TREE"
+            }
+          ]
+        },
+        {
+          "id": "fire",
+          "label": "CHIMENEA",
+          "x": 110,
+          "y": 44,
+          "w": 96,
+          "h": 96,
+          "actions": [
+            {
+              "label": "🔍 Mirar",
+              "to": "SALON_FIRE"
+            }
+          ]
+        },
+        {
+          "id": "stocking",
+          "label": "CALCETÍN",
+          "x": 202,
+          "y": 64,
+          "w": 28,
+          "h": 46,
+          "when": {
+            "notItems": [
+              "manopla"
+            ]
+          },
+          "actions": [
+            {
+              "label": "✋ Coger lo de dentro",
+              "to": "SALON_STOCKING"
+            },
+            {
+              "label": "🔍 Mirar",
+              "to": "STOCKING_LOOK"
+            }
+          ]
+        },
+        {
+          "id": "gift",
+          "label": "REGALO",
+          "x": 234,
+          "y": 90,
+          "w": 62,
+          "h": 50,
+          "when": {
+            "notItems": [
+              "p20"
+            ]
+          },
+          "actions": [
+            {
+              "label": "🔍 Mirar",
+              "to": "SALON_GIFT"
+            },
+            {
+              "label": "✋ Abrir",
+              "to": "GIFT_HANDS"
+            }
+          ],
+          "uses": [
+            {
+              "item": "tijeras",
+              "to": "SALON_CUT"
+            }
+          ]
+        },
+        {
+          "id": "giftOpen",
+          "label": "REGALO (abierto)",
+          "x": 234,
+          "y": 100,
+          "w": 86,
+          "h": 42,
+          "when": {
+            "items": [
+              "p20"
+            ]
+          },
+          "actions": [
+            {
+              "label": "🔍 Mirar",
+              "to": "GIFT_DONE"
+            }
+          ]
+        },
+        {
+          "id": "exit",
+          "label": "SALIR",
+          "x": 4,
+          "w": 58,
+          "h": 30,
+          "y": 146,
+          "actions": [
+            {
+              "label": "🚪 Volver al directorio raíz",
+              "to": "SCENE_HUB"
+            }
+          ]
+        }
+      ]
+    },
+    "COCINA": {
+      "title": "/COCINA",
+      "image": "COCINA",
+      "hotspots": [
+        {
+          "id": "tray",
+          "label": "GALLETAS",
+          "x": 18,
+          "y": 66,
+          "w": 62,
+          "h": 30,
+          "actions": [
+            {
+              "label": "✋ Coger una galleta",
+              "to": "COCINA_COOKIE",
+              "when": {
+                "notItems": [
+                  "galleta"
+                ]
+              }
+            },
+            {
+              "label": "🍪 Comerte la galleta",
+              "to": "COCINA_EAT",
+              "when": {
+                "items": [
+                  "galleta"
+                ]
+              }
+            },
+            {
+              "label": "🔍 Mirar",
+              "to": "TRAY_LOOK"
+            }
+          ]
+        },
+        {
+          "id": "drawer",
+          "label": "CAJÓN",
+          "x": 94,
+          "y": 102,
+          "w": 68,
+          "h": 24,
+          "actions": [
+            {
+              "label": "✋ Abrir",
+              "to": "COCINA_DRAWER"
+            }
+          ]
+        },
+        {
+          "id": "oven",
+          "label": "HORNO",
+          "x": 212,
+          "y": 52,
+          "w": 92,
+          "h": 88,
+          "when": {
+            "notItems": [
+              "p7"
+            ]
+          },
+          "actions": [
+            {
+              "label": "🔍 Mirar",
+              "to": "COCINA_OVEN"
+            },
+            {
+              "label": "🔥 Sacar la pieza",
+              "to": "COCINA_OVEN_TAKE"
+            }
+          ],
+          "uses": [
+            {
+              "item": "manopla",
+              "to": "OVEN_OK"
+            }
+          ]
+        },
+        {
+          "id": "ovenEmpty",
+          "label": "HORNO",
+          "x": 212,
+          "y": 52,
+          "w": 92,
+          "h": 88,
+          "when": {
+            "items": [
+              "p7"
+            ]
+          },
+          "actions": [
+            {
+              "label": "🔍 Mirar",
+              "to": "OVEN_EMPTY"
+            }
+          ]
+        },
+        {
+          "id": "exit",
+          "label": "SALIR",
+          "x": 4,
+          "w": 58,
+          "h": 30,
+          "y": 146,
+          "actions": [
+            {
+              "label": "🚪 Volver al directorio raíz",
+              "to": "SCENE_HUB"
+            }
+          ]
+        }
+      ]
+    },
+    "PAPELERA": {
+      "title": "/PAPELERA",
+      "image": "PAPELERA",
+      "hotspots": [
+        {
+          "id": "cat",
+          "label": "GATO",
+          "x": 22,
+          "y": 20,
+          "w": 76,
+          "h": 120,
+          "when": {
+            "notItems": [
+              "p2"
+            ]
+          },
+          "actions": [
+            {
+              "label": "🔍 Mirar",
+              "to": "CAT_LOOK"
+            },
+            {
+              "label": "🐱 Hablar",
+              "to": "CAT_TALK"
+            },
+            {
+              "label": "✋ Coger la pieza",
+              "to": "CAT_GRAB"
+            }
+          ],
+          "uses": [
+            {
+              "item": "galleta",
+              "to": "CAT_GIVE"
+            }
+          ]
+        },
+        {
+          "id": "catSleep",
+          "label": "GATO",
+          "x": 108,
+          "y": 130,
+          "w": 70,
+          "h": 34,
+          "when": {
+            "items": [
+              "p2"
+            ]
+          },
+          "actions": [
+            {
+              "label": "🐱 Hablar",
+              "to": "CAT_TALK"
+            }
+          ]
+        },
+        {
+          "id": "files",
+          "label": "ARCHIVOS BORRADOS",
+          "x": 198,
+          "y": 52,
+          "w": 108,
+          "h": 86,
+          "actions": [
+            {
+              "label": "🗂️ Restaurar",
+              "to": "RESTORE",
+              "when": {
+                "notVars": {
+                  "restored": "1"
+                }
+              }
+            },
+            {
+              "label": "📁 Abrir «NO ABRIR»",
+              "to": "FORBIDDEN",
+              "when": {
+                "vars": {
+                  "restored": "1"
+                },
+                "notVars": {
+                  "forbiddenOpened": "1"
+                }
+              }
+            },
+            {
+              "label": "🔍 Mirar",
+              "to": "FILES_LOOK"
+            }
+          ]
+        },
+        {
+          "id": "exit",
+          "label": "SALIR",
+          "x": 4,
+          "w": 58,
+          "h": 30,
+          "y": 146,
+          "actions": [
+            {
+              "label": "🚪 Volver al directorio raíz",
+              "to": "SCENE_HUB"
+            }
+          ]
+        }
+      ]
+    }
+  }
 }

@@ -2,25 +2,137 @@
 /* ============================================================================
  * TerminalStoryRunner.ts (TypeScript) — framework-agnostic
  * - Async print support (typewriter)
- * - Per-line print options: { instant?: boolean }
- * - sequence lines can include: { text, delayMs, instant? }
+ * - Per-line print options: { instant?, speed?, effects?, sound? }
+ * - sequence lines can include: { text, delayMs, instant?, speed?, effects?,
+ *   sound?, when?, actions? }
+ * - Aventura: inventario (addItem/removeItem), condiciones (when) en líneas,
+ *   opciones y bifurcaciones (branches) de las secuencias
  * ========================================================================== */
+
+/**
+ * Efectos visuales por línea (la interfaz decide cómo pintarlos):
+ * - danger:   texto en rojo de alarma
+ * - shake:    la ventana tiembla al aparecer la línea
+ * - glitch:   la línea (y la pantalla) parpadean como si fallaran
+ * - whisper:  texto tenue, en cursiva, como un susurro
+ * - blackout: la pantalla se apaga un momento (la línea suele ir vacía)
+ * - flash:    explosión: el texto ocupa todo el tubo un momento con un
+ *             destello y desaparece (no se queda en el historial)
+ * - art:      dibujo ASCII: se muestra entero, sin teclear, respetando espacios
+ */
+export type LineEffect =
+  | "danger"
+  | "shake"
+  | "glitch"
+  | "whisper"
+  | "blackout"
+  | "flash"
+  | "art";
+
+/** fast: tecleo nervioso, casi sin pausas · slow: tecleo lento e inquietante */
+export type LineSpeed = "normal" | "fast" | "slow";
+
+/**
+ * Sonido extra al empezar la línea (los efectos ya llevan el suyo):
+ * - beep:   pitido del altavoz del PC
+ * - jingle: primeros compases de «Jingle Bells»
+ * - tada:   «¡tachán!» de 8 bits
+ * - boom:   explosión
+ */
+export type LineSound = "beep" | "jingle" | "tada" | "boom";
+
+/** Objeto que se puede llevar en el inventario */
+export type ItemDef = { name: string; icon: string };
 
 export type Machine = {
   id: string;
   version: string;
   context: { vars: Record<string, string> };
+  /** Catálogo de objetos de la aventura */
+  items?: Record<string, ItemDef>;
+  /** Escenas de la aventura gráfica */
+  scenes?: Record<string, SceneDef>;
   start: string;
   states: State[];
 };
 
-export type State = SequenceState | InputState | ChoiceState;
+/**
+ * Condición para mostrar una línea u opción, o para tomar una bifurcación.
+ * Todas las partes indicadas deben cumplirse.
+ * - items:    se tienen TODOS estos objetos
+ * - notItems: no se tiene NINGUNO de estos objetos
+ * - vars:     cada variable vale exactamente lo indicado
+ * - notVars:  ninguna variable vale lo indicado
+ */
+export type Condition = {
+  items?: string[];
+  notItems?: string[];
+  vars?: Record<string, string>;
+  notVars?: Record<string, string>;
+};
+
+export type State = SequenceState | InputState | ChoiceState | SceneState;
+
+/**
+ * Escena de aventura gráfica: la interfaz muestra el dibujo de la escena con
+ * sus objetos pulsables y, cuando la persona elige una acción, llama a
+ * runner.interact(estado). Al entrar, la variable «scene» guarda su nombre.
+ */
+export type SceneState = { id: string; type: "scene"; scene: string };
+
+/** Acción de un objeto de la escena (Mirar, Coger…) */
+export type SceneAction = { label: string; to: string; when?: Condition };
+/** Usar un objeto del inventario sobre este objeto de la escena */
+export type SceneUse = { item: string; to: string; when?: Condition };
+/**
+ * Zona pulsable de la escena, en unidades de la ilustración
+ * (lienzo de 320 × 180): esquina x, y; ancho w y alto h.
+ */
+export type Hotspot = {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  when?: Condition;
+  actions: SceneAction[];
+  uses?: SceneUse[];
+};
+/**
+ * Escena: «image» es el nombre de la ilustración (la interfaz la dibuja y la
+ * hace cambiar según el progreso) y «hotspots» sus objetos pulsables.
+ */
+export type SceneDef = { title: string; image: string; hotspots: Hotspot[] };
+
+/** Tamaño del lienzo de las ilustraciones de escena */
+export const SCENE_W = 320;
+export const SCENE_H = 180;
 
 export type SequenceLine = {
   text: string;
   delayMs: number;
   instant?: boolean;
-  speed?: "normal" | "fast";
+  speed?: LineSpeed;
+  effects?: LineEffect[];
+  sound?: LineSound;
+  /**
+   * Animación ASCII: fotogramas que se muestran uno tras otro en el mismo
+   * sitio (se queda el último). Implica el efecto "art".
+   */
+  frames?: string[];
+  /** Milisegundos por fotograma (por defecto 260) */
+  frameMs?: number;
+  /**
+   * Ilustración (pixel art animado) que se muestra en la conversación en
+   * lugar de texto, p. ej. "bug-attack" o "folder:/SALON" (nombre:dato).
+   * El texto de la línea es su descripción para lectores de pantalla.
+   */
+  picture?: string;
+  /** La línea solo se muestra si se cumple la condición */
+  when?: Condition;
+  /** Acciones que se aplican justo después de mostrar la línea */
+  actions?: Action[];
 };
 
 export type SequenceState = {
@@ -28,6 +140,8 @@ export type SequenceState = {
   type: "sequence";
   lines: SequenceLine[];
   to?: string;
+  /** Al terminar, va a la primera bifurcación cuya condición se cumpla; si ninguna, a "to" */
+  branches?: Array<{ when: Condition; to: string }>;
   await?: { event: "enter" };
   on?: Array<{ event: "enter"; to: string }>;
   actions?: Action[];
@@ -56,6 +170,8 @@ export type ChoiceState = {
     id: string;
     label: string;
     actions?: Action[];
+    /** La opción solo aparece si se cumple la condición */
+    when?: Condition;
     to: string;
   }>;
 };
@@ -69,12 +185,19 @@ export type Transition = {
 
 export type Guard = { type: "minLength"; field: "value"; value: number };
 
-export type Action = {
-  type: "setVar";
-  key: string;
-  value?: string;
-  valueFrom?: "value";
-};
+export type Action =
+  | {
+      type: "setVar";
+      key: string;
+      value?: string;
+      /** Si se indica, se elige uno de estos valores al azar */
+      values?: string[];
+      valueFrom?: "value";
+    }
+  | { type: "addItem"; item: string }
+  | { type: "removeItem"; item: string }
+  /** Vuelve a dejar variables e inventario como al principio */
+  | { type: "reset" };
 
 export type RunnerMode =
   | "idle"
@@ -82,9 +205,18 @@ export type RunnerMode =
   | "waiting_input"
   | "waiting_choice"
   | "waiting_enter"
+  | "exploring"
   | "terminated";
 
-export type PrintOptions = { instant?: boolean; speed?: "normal" | "fast" };
+export type PrintOptions = {
+  instant?: boolean;
+  speed?: LineSpeed;
+  effects?: LineEffect[];
+  sound?: LineSound;
+  frames?: string[];
+  frameMs?: number;
+  picture?: string;
+};
 
 export type OutputAdapter = {
   /**
@@ -102,6 +234,14 @@ export type OutputAdapter = {
   clearInteractive: () => void;
 
   onStateChange?: (stateId: string, mode: RunnerMode) => void;
+  /** Mostrar / ocultar una escena de la aventura gráfica */
+  showScene?: (sceneId: string) => void;
+  hideScene?: () => void;
+  /** El inventario ha cambiado (added/removed indican qué objeto) */
+  onInventoryChange?: (
+    items: string[],
+    change: { added?: string; removed?: string }
+  ) => void;
   onValidationError?: (message: string) => void;
 };
 
@@ -109,7 +249,8 @@ type Pending =
   | { kind: "none" }
   | { kind: "input"; stateId: string }
   | { kind: "choice"; stateId: string }
-  | { kind: "enter"; stateId: string };
+  | { kind: "enter"; stateId: string }
+  | { kind: "scene"; stateId: string };
 
 export class TerminalStoryRunner {
   private machine: Machine;
@@ -123,6 +264,7 @@ export class TerminalStoryRunner {
   private cancelledToken = 0;
 
   public readonly vars: Record<string, string>;
+  private _inventory: string[] = [];
 
   constructor(machine: Machine, output: OutputAdapter) {
     this.machine = machine;
@@ -144,9 +286,15 @@ export class TerminalStoryRunner {
     return this._currentStateId;
   }
 
+  get inventory(): readonly string[] {
+    return this._inventory;
+  }
+
+  /** Empieza la historia desde cero (variables e inventario incluidos) */
   public start(): void {
     this.cancelledToken++;
     this.pending = { kind: "none" };
+    this.resetGame();
     this.output.clearInteractive();
     this.transitionTo(this.machine.start);
   }
@@ -189,13 +337,26 @@ export class TerminalStoryRunner {
 
     const state = this.getState<ChoiceState>(this.pending.stateId, "choice");
     const choice = state.choices.find((c) => c.id === choiceId);
-    if (!choice) return;
+    if (!choice || !this.check(choice.when)) return;
 
     this.applyActions(choice.actions, undefined);
 
     this.pending = { kind: "none" };
     this.output.clearInteractive();
     await this.transitionTo(choice.to);
+  }
+
+  /**
+   * Desde una escena, abre el estado de la acción elegida. «vars» permite
+   * pasar datos al diálogo (p. ej. qué objeto se intentó usar y dónde).
+   */
+  public async interact(stateId: string, vars?: Record<string, string>): Promise<void> {
+    if (this.pending.kind !== "scene") return;
+    if (!this.stateIndex.has(stateId)) return;
+    if (vars) Object.assign(this.vars, vars);
+    this.pending = { kind: "none" };
+    this.output.hideScene?.();
+    await this.transitionTo(stateId);
   }
 
   public async enter(): Promise<void> {
@@ -219,12 +380,6 @@ export class TerminalStoryRunner {
 
     this._currentStateId = stateId;
 
-    if ((st as any).terminal) {
-      this._mode = "terminated";
-      this.emitState();
-      return;
-    }
-
     switch (st.type) {
       case "sequence":
         void this.runSequence(st);
@@ -243,14 +398,23 @@ export class TerminalStoryRunner {
         this.emitState();
 
         const prompt = st.prompt ? this.interpolate(st.prompt) : "";
-        await this.output.showChoices(prompt, st.choices);
+        const available = st.choices.filter((c) => this.check(c.when));
+        await this.output.showChoices(prompt, available);
         return;
       }
+
+      case "scene":
+        this._mode = "exploring";
+        this.pending = { kind: "scene", stateId: st.id };
+        this.vars.scene = st.scene;
+        this.emitState();
+        this.output.showScene?.(st.scene);
+        return;
 
       default: {
         const _exhaustive: never = st;
         void _exhaustive; // Marca como usado para TypeScript
-        throw new Error(`Unsupported state type: ${(st as any).type}`);
+        throw new Error(`Unsupported state type: ${(st as State).type}`);
       }
     }
   }
@@ -265,16 +429,25 @@ export class TerminalStoryRunner {
     for (let idx = 0; idx < state.lines.length; idx++) {
       const line = state.lines[idx];
       if (!line || this.cancelledToken !== token) return;
+      if (!this.check(line.when)) continue;
 
       const text = this.interpolate(line.text);
 
       await this.output.print(text, {
         instant: !!line.instant,
         speed: line.speed ?? "normal",
+        effects: line.effects ?? [],
+        sound: line.sound,
+        frames: line.frames,
+        frameMs: line.frameMs,
+        picture: line.picture,
       });
 
+      if (this.cancelledToken !== token) return;
+      this.applyActions(line.actions, undefined);
+
       if (line.delayMs && line.delayMs > 0)
-        await this.sleep(line.delayMs, token);
+        await this.sleep(line.delayMs);
     }
 
     if (this.cancelledToken !== token) return;
@@ -286,22 +459,23 @@ export class TerminalStoryRunner {
       return;
     }
 
-    if (state.to) {
-      await this.transitionTo(state.to);
-      return;
+    // Un estado "terminal" imprime sus líneas y termina la historia
+    if (!state.terminal) {
+      const branch = state.branches?.find((b) => this.check(b.when));
+      const next = branch?.to ?? state.to;
+      if (next) {
+        await this.transitionTo(next);
+        return;
+      }
     }
 
     this._mode = "terminated";
     this.emitState();
   }
 
-  private sleep(ms: number, token: number): Promise<void> {
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        if (this.cancelledToken !== token) return resolve();
-        resolve();
-      }, ms);
-    });
+  // Tras despertar, runSequence comprueba el token y se detiene si se canceló
+  private sleep(ms: number): Promise<void> {
+    return new Promise((resolve) => setTimeout(resolve, ms));
   }
 
   private interpolate(text: string): string {
@@ -318,13 +492,51 @@ export class TerminalStoryRunner {
     if (!actions?.length) return;
 
     for (const a of actions) {
-      if (a.type === "setVar") {
+      if (a.type === "reset") {
+        this.resetGame();
+      } else if (a.type === "addItem") {
+        if (!this._inventory.includes(a.item)) {
+          this._inventory = [...this._inventory, a.item];
+          this.output.onInventoryChange?.(this._inventory, { added: a.item });
+        }
+      } else if (a.type === "removeItem") {
+        if (this._inventory.includes(a.item)) {
+          this._inventory = this._inventory.filter((i) => i !== a.item);
+          this.output.onInventoryChange?.(this._inventory, { removed: a.item });
+        }
+      } else if (a.type === "setVar") {
         let v = "";
         if (a.valueFrom === "value") v = submittedValue ?? "";
+        else if (a.values?.length)
+          v = a.values[Math.floor(Math.random() * a.values.length)] ?? "";
         else if (typeof a.value === "string") v = a.value;
         this.vars[a.key] = v;
       }
     }
+  }
+
+  /** Variables e inventario como al principio */
+  private resetGame(): void {
+    for (const k of Object.keys(this.vars)) delete this.vars[k];
+    Object.assign(this.vars, this.machine.context?.vars || {});
+    this._inventory = [];
+    this.output.onInventoryChange?.([], {});
+  }
+
+  /** ¿Se cumple la condición? (sin condición: sí) */
+  public check(c: Condition | undefined): boolean {
+    if (!c) return true;
+    const inv = this._inventory;
+    if (c.items && !c.items.every((i) => inv.includes(i))) return false;
+    if (c.notItems && c.notItems.some((i) => inv.includes(i))) return false;
+    if (c.vars && !Object.entries(c.vars).every(([k, v]) => this.vars[k] === v))
+      return false;
+    if (
+      c.notVars &&
+      Object.entries(c.notVars).some(([k, v]) => this.vars[k] === v)
+    )
+      return false;
+    return true;
   }
 
   private evaluateGuards(
