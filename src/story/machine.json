@@ -427,7 +427,7 @@
         },
         {
           "text": "Borrando carpeta «Cosas del trabajo (NO ABRIR)»… 99 %",
-          "delayMs": 0,
+          "delayMs": 3000,
           "speed": "fast",
           "effects": [
             "danger",
