@@ -1,6 +1,6 @@
 {
   "id": "newyear-2027-terminal",
-  "version": "9.1.0",
+  "version": "9.2.0",
   "context": {
     "vars": {
       "attitude": "",
@@ -2456,61 +2456,13 @@
           }
         },
         {
-          "text": "De vuelta en /SALON. El árbol sigue sin estrella y el regalo sigue ahí, provocando.",
-          "delayMs": 0,
-          "when": {
-            "vars": {
-              "salonSeen": "1"
-            },
-            "notItems": [
-              "p20"
-            ],
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "De vuelta en /SALON. El árbol, la chimenea y los restos del regalo.",
-          "delayMs": 0,
-          "when": {
-            "vars": {
-              "salonSeen": "1"
-            },
-            "items": [
-              "p20"
-            ],
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "/SALON. Hay un árbol de Navidad, una chimenea encendida\ny un regalo enorme atado con una cinta.",
-          "delayMs": 0,
-          "when": {
-            "notVars": {
-              "salonSeen": "1"
-            }
-          }
-        },
-        {
           "text": "El regalo lleva una etiqueta: «PIEZA 1 DE 3».\nQué sutil, 2026.",
           "delayMs": 0,
           "when": {
-            "notVars": {
-              "salonSeen": "1"
+            "visits": {
+              "max": 1
             }
-          },
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "salonSeen",
-              "value": "1"
-            }
-          ]
+          }
         },
         {
           "text": "{roomQuip}",
@@ -3111,42 +3063,13 @@
           }
         },
         {
-          "text": "De vuelta en /COCINA. Sigue oliendo a galletas y a componentes recalentados.",
-          "delayMs": 0,
-          "when": {
-            "vars": {
-              "cocinaSeen": "1"
-            },
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
           "text": "/COCINA. Huele a galletas recién hechas.\nY un poco a cable quemado, pero eso es normal.",
           "delayMs": 0,
           "when": {
-            "notVars": {
-              "cocinaSeen": "1"
+            "visits": {
+              "max": 1
             }
           }
-        },
-        {
-          "text": "Hay una bandeja de galletas, un cajón y un horno encendido.\nDentro del horno brilla algo.",
-          "delayMs": 0,
-          "when": {
-            "notVars": {
-              "cocinaSeen": "1"
-            }
-          },
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "cocinaSeen",
-              "value": "1"
-            }
-          ]
         },
         {
           "text": "{roomQuip}",
@@ -3616,70 +3539,13 @@
           }
         },
         {
-          "text": "De vuelta en /PAPELERA. El gato duerme feliz encima de la papelera.",
-          "delayMs": 0,
-          "when": {
-            "vars": {
-              "papSeen": "1"
-            },
-            "items": [
-              "p2"
-            ],
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "De vuelta en /PAPELERA. El gato sigue sentado encima de la pieza.\nMirándote.",
-          "delayMs": 0,
-          "when": {
-            "vars": {
-              "papSeen": "1"
-            },
-            "notItems": [
-              "p2"
-            ],
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
           "text": "/PAPELERA. Aquí acaba todo lo que se borra.\nArchivos, fotos, propósitos de año nuevo…",
           "delayMs": 0,
           "when": {
-            "notVars": {
-              "papSeen": "1"
+            "visits": {
+              "max": 1
             }
           }
-        },
-        {
-          "text": "Sobre la papelera hay un gato.\nSí: EL gato. Al que todo el mundo le echa la culpa.",
-          "delayMs": 0,
-          "when": {
-            "notVars": {
-              "papSeen": "1"
-            }
-          }
-        },
-        {
-          "text": "Está sentado encima de algo que brilla.\nY no parece que vaya a moverse.",
-          "delayMs": 0,
-          "when": {
-            "notVars": {
-              "papSeen": "1"
-            }
-          },
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "papSeen",
-              "value": "1"
-            }
-          ]
         },
         {
           "text": "{roomQuip}",
