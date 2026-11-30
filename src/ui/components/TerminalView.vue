@@ -1054,7 +1054,8 @@ onBeforeUnmount(() => {
   --plastic-shadow: #6f6650;
 
   --font-crt: "VT323", ui-monospace, "Courier New", monospace;
-  --line-h: 24px;
+  --line-h: 30px;
+  --msg-gap: 10px; /* separación entre mensajes */
 
   position: fixed;
   inset: 0;
@@ -1254,11 +1255,10 @@ onBeforeUnmount(() => {
   grid-template-rows: auto 1fr auto;
   padding: 18px 26px 14px;
   color: var(--phosphor);
-  font-size: 21px;
+  font-size: 23px;
   line-height: var(--line-h);
-  letter-spacing: 0.3px;
-  text-shadow: 0 0 1px currentColor, 0 0 7px rgba(61, 255, 127, 0.55),
-    0 0 18px rgba(61, 255, 127, 0.18);
+  letter-spacing: 0.6px;
+  text-shadow: 0 0 1px currentColor, 0 0 5px rgba(61, 255, 127, 0.35);
   animation: crt-flicker 6s steps(1, end) infinite;
   transform-origin: 50% 50%;
 }
@@ -1345,7 +1345,7 @@ onBeforeUnmount(() => {
 .crt__scanlines {
   background: repeating-linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.32) 0 1px,
+    rgba(0, 0, 0, 0.18) 0 1px,
     transparent 1px 3px
   );
   mix-blend-mode: multiply;
@@ -1435,16 +1435,19 @@ onBeforeUnmount(() => {
   align-items: baseline;
   gap: 10px;
   line-height: var(--line-h);
+  margin-bottom: var(--msg-gap);
 }
 .terminal__speaker {
   font-size: 16px;
-  line-height: var(--line-h);
+  line-height: 22px;
+  margin-bottom: 4px;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: var(--phosphor-dim);
 }
 .terminal__outputText {
   flex: 1;
+  max-width: 62ch;
 }
 
 /* Cursor de bloque parpadeante */
@@ -1466,7 +1469,7 @@ onBeforeUnmount(() => {
 
 /* Turno del usuario: fósforo ámbar */
 .terminal__line--cmd {
-  margin: 12px 0;
+  margin: 18px 0;
   padding-top: 2px;
   padding-bottom: 2px;
   border-left-color: var(--amber);
@@ -1487,7 +1490,8 @@ onBeforeUnmount(() => {
 }
 .terminal__choicesPrompt {
   white-space: pre-wrap;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
+  max-width: 62ch;
 }
 .terminal__commandsLabel {
   color: var(--amber);
@@ -1499,7 +1503,8 @@ onBeforeUnmount(() => {
 .terminal__commandsList {
   display: flex;
   flex-direction: column;
-  margin: 4px 0 2px;
+  gap: 2px;
+  margin: 8px 0 4px;
   padding-left: 12px;
   border-left: 2px solid var(--amber-dim);
 }
@@ -1512,8 +1517,8 @@ onBeforeUnmount(() => {
   cursor: pointer;
   color: var(--amber);
   font: inherit;
-  line-height: 26px;
-  text-shadow: 0 0 1px currentColor, 0 0 8px rgba(255, 180, 58, 0.5);
+  line-height: 34px;
+  text-shadow: 0 0 1px currentColor, 0 0 5px rgba(255, 180, 58, 0.35);
 }
 .terminal__commandIndex {
   opacity: 0.75;
@@ -1878,7 +1883,19 @@ onBeforeUnmount(() => {
   }
   .crt__content {
     padding: 12px 12px 10px;
-    font-size: 19px;
+    font-size: 20px;
+    --line-h: 27px;
+  }
+  /* Más hueco para la conversación: opciones algo más juntas y sin la
+     ayuda de teclado (en móvil se toca, no se pulsan números) */
+  .terminal__commandBtn {
+    line-height: 30px;
+  }
+  .terminal__choicesPrompt {
+    margin-bottom: 8px;
+  }
+  .terminal__footerline {
+    display: none;
   }
   .status__mid,
   .panel__model,
