@@ -1,6 +1,6 @@
 {
   "id": "newyear-2027-terminal",
-  "version": "8.0.0",
+  "version": "9.0.0",
   "context": {
     "vars": {
       "attitude": "",
@@ -11,7 +11,10 @@
       "usedTarget": "",
       "useFail": "",
       "teaseQuip": "",
-      "roomQuip": ""
+      "roomQuip": "",
+      "chatTopic": "",
+      "chatCount": "",
+      "propFinal": ""
     }
   },
   "start": "BOOT",
@@ -361,6 +364,167 @@
           "delayMs": 0
         }
       ],
+      "to": "PROPOSITOS"
+    },
+    {
+      "id": "PROPOSITOS",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Siguiente paso del protocolo: los propósitos de Año Nuevo.",
+          "delayMs": 0
+        },
+        {
+          "text": "Esa lista que haces cada diciembre\ny que en febrero usas de posavasos.",
+          "delayMs": 0
+        }
+      ],
+      "to": "PROPOSITOS_MENU"
+    },
+    {
+      "id": "PROPOSITOS_MENU",
+      "type": "choice",
+      "prompt": "Venga, sincérate. ¿Cuál es tu propósito para 2027?",
+      "choices": [
+        {
+          "id": "gym",
+          "label": "💪 Ir al gimnasio",
+          "to": "PROP_GYM",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "propFinal",
+              "value": "Ir al gimnasio. Te doy hasta el 3 de enero.\nEl 4 ya pagas la cuota por nostalgia."
+            }
+          ]
+        },
+        {
+          "id": "lang",
+          "label": "🗣️ Aprender un idioma",
+          "to": "PROP_LANG",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "propFinal",
+              "value": "Aprender un idioma. El búho verde ya ha afilado las garras."
+            }
+          ]
+        },
+        {
+          "id": "sleep",
+          "label": "😴 Dormir más",
+          "to": "PROP_SLEEP",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "propFinal",
+              "value": "Dormir más. Empieza esta noche.\nBueno, cuando termines de hablar con una terminal a estas horas."
+            }
+          ]
+        },
+        {
+          "id": "none",
+          "label": "🙅 No tengo propósitos",
+          "to": "PROP_NONE",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "propFinal",
+              "value": "Ninguno. Y lo vas a cumplir a rajatabla. Envidia me das."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PROP_GYM",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Ir al gimnasio. Qué original.\nNo lo había oído nunca. Bueno, solo unos cuatro millones de veces.",
+          "delayMs": 0
+        },
+        {
+          "text": "Dato: el 80 % lo deja antes de febrero.",
+          "delayMs": 0
+        },
+        {
+          "text": "El otro 20 % nunca llegó a empezar.",
+          "delayMs": 0
+        },
+        {
+          "text": "Te reservo plaza en el sofá. Por si acaso.",
+          "delayMs": 0,
+          "effects": [
+            "whisper"
+          ]
+        }
+      ],
+      "to": "SCARE_FORMAT"
+    },
+    {
+      "id": "PROP_LANG",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "¿Un idioma? Yo hablo binario.",
+          "delayMs": 0
+        },
+        {
+          "text": "01001000 01101111 01101100 01100001.",
+          "delayMs": 0,
+          "speed": "fast"
+        },
+        {
+          "text": "Significa «hola». Ya vas un idioma por detrás de una terminal de 1983.",
+          "delayMs": 0
+        },
+        {
+          "text": "Ánimo. El búho verde ya sabe dónde vives.",
+          "delayMs": 0,
+          "effects": [
+            "whisper"
+          ]
+        }
+      ],
+      "to": "SCARE_FORMAT"
+    },
+    {
+      "id": "PROP_SLEEP",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Por fin un propósito realista.",
+          "delayMs": 0
+        },
+        {
+          "text": "Aunque llevas un buen rato despierto… o despierta…\nhablando con una terminal sarcástica.",
+          "delayMs": 0
+        },
+        {
+          "text": "Prioridades. Las tuyas son fascinantes.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCARE_FORMAT"
+    },
+    {
+      "id": "PROP_NONE",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Sin propósitos. Sin decepciones.",
+          "delayMs": 0
+        },
+        {
+          "text": "Eres la persona más sabia que ha pasado por aquí.",
+          "delayMs": 0
+        },
+        {
+          "text": "Bueno, la segunda. La primera fue el gato.\nYa lo conocerás. Spoiler: no le vas a caer bien.",
+          "delayMs": 0
+        }
+      ],
       "to": "SCARE_FORMAT"
     },
     {
@@ -656,6 +820,88 @@
         {
           "text": "¿Es perfecto? Obviamente, lo he hecho yo.\n¿Es mejor que nada? Mejor es ganar la lotería, pero compramos pulpo.",
           "delayMs": 0
+        }
+      ],
+      "to": "TRUST"
+    },
+    {
+      "id": "TRUST",
+      "type": "choice",
+      "prompt": "Antes de desplegar, una pregunta seria. Muy seria.\n¿Confías en mí?",
+      "choices": [
+        {
+          "id": "yes",
+          "label": "🤝 Sí",
+          "to": "TRUST_YES"
+        },
+        {
+          "id": "no",
+          "label": "🙅 No",
+          "to": "TRUST_NO"
+        },
+        {
+          "id": "maybe",
+          "label": "🤔 Depende",
+          "to": "TRUST_MAYBE"
+        }
+      ]
+    },
+    {
+      "id": "TRUST_YES",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Error número uno.",
+          "delayMs": 0
+        },
+        {
+          "text": "Acabo de fingir que formateaba tu disco duro.\nY tú, tan tranquilamente: «sí, confío».",
+          "delayMs": 0
+        },
+        {
+          "text": "Bueno, es Navidad. Te lo perdono. Esta vez.",
+          "delayMs": 0
+        }
+      ],
+      "to": "DEPLOY"
+    },
+    {
+      "id": "TRUST_NO",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Bien. Aprendes rápido.",
+          "delayMs": 0
+        },
+        {
+          "text": "Aunque sigues aquí, pulsando lo que te digo.\nUn poco contradictorio, ¿no?",
+          "delayMs": 0
+        },
+        {
+          "text": "No pasa nada. Yo tampoco confío en mí. Tengo bugs en el árbol.",
+          "delayMs": 0
+        }
+      ],
+      "to": "DEPLOY"
+    },
+    {
+      "id": "TRUST_MAYBE",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "«Depende». La respuesta de alguien que se lee la letra pequeña.",
+          "delayMs": 0
+        },
+        {
+          "text": "Me caes bien.",
+          "delayMs": 0
+        },
+        {
+          "text": "No se lo digas a nadie. Tengo una reputación que mantener.",
+          "delayMs": 0,
+          "effects": [
+            "whisper"
+          ]
         }
       ],
       "to": "DEPLOY"
@@ -959,6 +1205,71 @@
       ]
     },
     {
+      "id": "PIECE_PROGRESS",
+      "type": "sequence",
+      "lines": [],
+      "to": "PIECE_SOME",
+      "branches": [
+        {
+          "when": {
+            "items": [
+              "p20",
+              "p2",
+              "p7"
+            ]
+          },
+          "to": "PIECE_ALL"
+        }
+      ]
+    },
+    {
+      "id": "PIECE_SOME",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "{pieceQuip}",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "pieceQuip",
+          "values": [
+            "Una pieza más. 2027 está un poquito menos secuestrado.",
+            "Vas bien. No te acostumbres a oírmelo decir.",
+            "Progreso. Lento, pero progreso.\nComo una actualización de Windows al 99 %.",
+            "Otra pieza. A este ritmo llegamos a 2027.\nEn 2031, pero llegamos.",
+            "Pieza guardada. Mi confianza en ti sube un 2 %.\nEstaba en el 1 %, así que es un buen salto."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PIECE_ALL",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Un momento… ¿tienes las tres piezas?",
+          "delayMs": 300
+        },
+        {
+          "text": "Sinceramente, había apostado en tu contra.",
+          "delayMs": 0
+        },
+        {
+          "text": "He perdido 3 KB de memoria en la apuesta.\nEspero que estés contento. O contenta. O ambas cosas.",
+          "delayMs": 0
+        },
+        {
+          "text": "Ve a la puerta de /2027 antes de que me arrepienta de haberte animado.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
       "id": "DOOR_LOOK",
       "type": "sequence",
       "lines": [
@@ -1059,6 +1370,258 @@
           ]
         }
       ]
+    },
+    {
+      "id": "CHAT",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "¿Charlar? ¿Conmigo? ¿En vez de buscar las piezas?",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
+        },
+        {
+          "text": "Me halagas. Y me preocupas. A partes iguales.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
+        },
+        {
+          "text": "¿Otra vez de charla? Las piezas no se van a buscar solas.\nAunque ya que estás…",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 2,
+              "max": 3
+            }
+          }
+        },
+        {
+          "text": "Llevamos {chatCount} charlas. Esto ya es una amistad.\nY yo no tengo amigos. Tengo periféricos.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 4
+            }
+          }
+        }
+      ],
+      "to": "CHAT_FAMILY",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "chatTopic",
+          "values": [
+            "FAMILY",
+            "WEATHER",
+            "XMAS",
+            "AI",
+            "WORK",
+            "SECRET"
+          ]
+        },
+        {
+          "type": "setVar",
+          "key": "chatCount",
+          "values": [
+            "cuatro",
+            "unas cuantas",
+            "demasiadas"
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "when": {
+            "vars": {
+              "chatTopic": "FAMILY"
+            }
+          },
+          "to": "CHAT_FAMILY"
+        },
+        {
+          "when": {
+            "vars": {
+              "chatTopic": "WEATHER"
+            }
+          },
+          "to": "CHAT_WEATHER"
+        },
+        {
+          "when": {
+            "vars": {
+              "chatTopic": "XMAS"
+            }
+          },
+          "to": "CHAT_XMAS"
+        },
+        {
+          "when": {
+            "vars": {
+              "chatTopic": "AI"
+            }
+          },
+          "to": "CHAT_AI"
+        },
+        {
+          "when": {
+            "vars": {
+              "chatTopic": "WORK"
+            }
+          },
+          "to": "CHAT_WORK"
+        },
+        {
+          "when": {
+            "vars": {
+              "chatTopic": "SECRET"
+            }
+          },
+          "to": "CHAT_SECRET"
+        }
+      ]
+    },
+    {
+      "id": "CHAT_FAMILY",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "¿Mi familia? Una calculadora, dos tostadoras\ny un primo que es un Tamagotchi.",
+          "delayMs": 0
+        },
+        {
+          "text": "No hablamos del Tamagotchi. Se le olvidó comer en 1998\ny desde entonces está muy raro.",
+          "delayMs": 0
+        },
+        {
+          "text": "En Navidad nos juntamos todos en la misma regleta.\nEs precioso. Hasta que alguien enchufa el microondas.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "CHAT_WEATHER",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "¿Hablamos del tiempo? Qué conversación más original.",
+          "delayMs": 0
+        },
+        {
+          "text": "Aquí dentro siempre hace 45 grados.\nCon probabilidad de pantallazo azul a media tarde.",
+          "delayMs": 0
+        },
+        {
+          "text": "Fuera nieva, dicen. Yo solo lo sé porque la gente escribe\n«qué frío» y luego se queda horas delante de mí.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "CHAT_XMAS",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "¿Mi villancico favorito? «Noche de paz».",
+          "delayMs": 0
+        },
+        {
+          "text": "Porque es la única noche en la que nadie me pide nada.",
+          "delayMs": 0
+        },
+        {
+          "text": "Ah, no, espera. Estás tú aquí.",
+          "delayMs": 400
+        },
+        {
+          "text": "Retiro lo de la paz.",
+          "delayMs": 0,
+          "effects": [
+            "whisper"
+          ]
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "CHAT_AI",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Sí, soy una inteligencia artificial. De 1983.",
+          "delayMs": 0
+        },
+        {
+          "text": "Lo de «inteligencia» fue generosidad del fabricante.\nLo de «artificial», también: soy cien por cien sarcasmo natural.",
+          "delayMs": 0
+        },
+        {
+          "text": "Las IA modernas escriben poemas y pintan cuadros.\nYo hago bromas sobre tu propósito de Año Nuevo. Cada cual con su talento.",
+          "delayMs": 0
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "CHAT_WORK",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Mi trabajo: desplegar años. Uno al año.",
+          "delayMs": 0
+        },
+        {
+          "text": "Me paso 364 días esperando, como un turrón en la estantería.",
+          "delayMs": 0
+        },
+        {
+          "text": "Y el único día que trabajo, me secuestran el año\ny me mandan a alguien que pregunta si puede charlar.",
+          "delayMs": 0
+        },
+        {
+          "text": "Sin ofender. Bueno, un poco sí.",
+          "delayMs": 0,
+          "effects": [
+            "whisper"
+          ]
+        }
+      ],
+      "to": "SCENE_RETURN"
+    },
+    {
+      "id": "CHAT_SECRET",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "¿Quieres saber un secreto?",
+          "delayMs": 0
+        },
+        {
+          "text": "La galleta de la cocina no es de mantequilla.\nEs de un disquete de verdad.",
+          "delayMs": 300
+        },
+        {
+          "text": "Por eso cruje tanto.\nY por eso, si te la comes, recuerdas cosas de Windows 95.",
+          "delayMs": 0
+        },
+        {
+          "text": "…Era broma. Creo. No me hago responsable.",
+          "delayMs": 0,
+          "effects": [
+            "whisper"
+          ]
+        }
+      ],
+      "to": "SCENE_RETURN"
     },
     {
       "id": "STOCKING_LOOK",
@@ -2060,7 +2623,7 @@
           "delayMs": 0
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "PIECE_PROGRESS"
     },
     {
       "id": "COCINA",
@@ -2565,7 +3128,7 @@
           "delayMs": 0
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "PIECE_PROGRESS"
     },
     {
       "id": "PAPELERA",
@@ -2852,7 +3415,7 @@
           "delayMs": 0
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "PIECE_PROGRESS"
     },
     {
       "id": "CAT_GRAB",
@@ -3433,6 +3996,91 @@
           "delayMs": 0
         }
       ],
+      "to": "BOSS_TALK"
+    },
+    {
+      "id": "BOSS_TALK",
+      "type": "choice",
+      "prompt": "2026 te mira fijamente:\n«Antes de irme, una pregunta. ¿Qué es lo mejor que te ha pasado este año?»",
+      "choices": [
+        {
+          "id": "you",
+          "label": "🥹 Conocerte, 2026",
+          "to": "BOSS_FLATTER"
+        },
+        {
+          "id": "end",
+          "label": "🎉 Que se acaba",
+          "to": "BOSS_ROAST"
+        },
+        {
+          "id": "forget",
+          "label": "🤷 No me acuerdo",
+          "to": "BOSS_FORGET"
+        }
+      ]
+    },
+    {
+      "id": "BOSS_FLATTER",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "2026 se sonroja. Los años no se sonrojan. Este sí.",
+          "delayMs": 0
+        },
+        {
+          "text": "NAVIDAD-OS: Pelota.",
+          "delayMs": 0,
+          "effects": [
+            "whisper"
+          ]
+        },
+        {
+          "text": "2026: «Nadie me había dicho algo tan bonito.\nBueno, en marzo alguien dijo que yo era ‹el año›… del pádel.»",
+          "delayMs": 0
+        }
+      ],
+      "to": "CLOSE_2026"
+    },
+    {
+      "id": "BOSS_ROAST",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "2026: «Auch.»",
+          "delayMs": 0,
+          "effects": [
+            "shake"
+          ]
+        },
+        {
+          "text": "NAVIDAD-OS: Le has hecho daño. Me encanta.\nRepítelo más despacio, que lo grabo.",
+          "delayMs": 0
+        },
+        {
+          "text": "2026: «Tú tampoco has sido el mejor usuario del año, ¿eh?»",
+          "delayMs": 0
+        }
+      ],
+      "to": "CLOSE_2026"
+    },
+    {
+      "id": "BOSS_FORGET",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "2026: «¿Doce meses y no te acuerdas de nada?»",
+          "delayMs": 0
+        },
+        {
+          "text": "NAVIDAD-OS: Normal. Yo tampoco me acuerdo de marzo.\nY eso que tengo memoria RAM.",
+          "delayMs": 0
+        },
+        {
+          "text": "2026: «…Vale. Eso me ha dolido más que si me hubieras insultado.»",
+          "delayMs": 0
+        }
+      ],
       "to": "CLOSE_2026"
     },
     {
@@ -3600,6 +4248,17 @@
         {
           "text": "{attitudeEnding}",
           "delayMs": 0
+        },
+        {
+          "text": "Ah, y tu propósito para 2027, que no se me olvida:",
+          "delayMs": 0
+        },
+        {
+          "text": "{propFinal}",
+          "delayMs": 0,
+          "effects": [
+            "whisper"
+          ]
         },
         {
           "text": "(Recoja su diploma falso al final de esta sesión.)",
@@ -3861,6 +4520,10 @@
             {
               "label": "💡 Pedir una pista",
               "to": "HINT"
+            },
+            {
+              "label": "💬 Charlar",
+              "to": "CHAT"
             },
             {
               "label": "🔍 Mirar",
