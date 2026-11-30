@@ -13,6 +13,46 @@ const TREE_BALLS = [
   [80, 50, "#ffcf40"], [94, 54, "#ff4b55"], [60, 66, "#4cc3ff"], [74, 64, "#ff4b55"],
   [88, 68, "#ffcf40"], [100, 66, "#4cc3ff"],
 ].map(([x, y, c], i) => ({ x: x as number, y: y as number, c: c as string, d: `${(i * 0.37) % 1.5}s` }));
+// Confeti del regalo: sale del centro hacia fuera
+const CONFETTI = Array.from({ length: 16 }, (_, i) => {
+  const a = (i / 16) * Math.PI * 2;
+  const r = 30 + ((i * 7) % 14);
+  return {
+    dx: `${Math.round(Math.cos(a) * r)}px`,
+    dy: `${Math.round(Math.sin(a) * r * 0.8 - 10)}px`,
+    c: ["#ffcf40", "#ff4b55", "#4cc3ff", "#2fe06a"][i % 4],
+    d: `${1.5 + (i % 4) * 0.05}s`,
+  };
+});
+// Fuegos artificiales: tres explosiones con chispas radiales
+const BURSTS = [
+  { x: 34, y: 26, c: "#ff4b55", d: 0.2 },
+  { x: 128, y: 22, c: "#4cc3ff", d: 0.7 },
+  { x: 84, y: 14, c: "#2fe06a", d: 1.2 },
+].map((b) => ({
+  ...b,
+  rays: Array.from({ length: 10 }, (_, i) => {
+    const a = (i / 10) * Math.PI * 2;
+    return { dx: `${Math.round(Math.cos(a) * 18)}px`, dy: `${Math.round(Math.sin(a) * 18)}px` };
+  }),
+}));
+// Destellos del candado: estrellas de 8 puntas ya calculadas
+const STARS = [
+  [48, 28], [112, 30], [44, 72], [116, 70],
+].map(([x, y]) => {
+  const cx = x!, cy = y!;
+  return [
+    [cx, cy - 5], [cx + 1.5, cy - 1.5], [cx + 5, cy], [cx + 1.5, cy + 1.5],
+    [cx, cy + 5], [cx - 1.5, cy + 1.5], [cx - 5, cy], [cx - 1.5, cy - 1.5],
+  ].map((q) => q.join(",")).join(" ");
+});
+// Migas de la galleta
+const CRUMBS = [
+  { x: 54, dx: "-6px", d: "0.5s" },
+  { x: 57, dx: "4px", d: "0.8s" },
+  { x: 55, dx: "-2px", d: "1.1s" },
+];
+
 const SPARKS = Array.from({ length: 10 }, (_, i) => ({
   x: 12 + ((i * 37) % 136),
   y: 10 + ((i * 23) % 70),
@@ -27,7 +67,7 @@ const SPARKS = Array.from({ length: 10 }, (_, i) => ({
 
     <!-- ======================= Nota de rescate de 2026 ======================= -->
     <g v-if="name === 'note'">
-      <g transform="rotate(-3 80 48)">
+      <g transform="rotate(-3 80 48)" class="pic-flutter">
         <rect x="22" y="10" width="116" height="76" fill="#f1ead2" />
         <rect x="70" y="6" width="20" height="8" fill="#c9c2a0" opacity="0.8" />
         <rect x="30" y="20" width="44" height="10" fill="#ff4b55" />
@@ -81,7 +121,9 @@ const SPARKS = Array.from({ length: 10 }, (_, i) => ({
           <rect x="-1" y="-9" width="2" height="18" fill="#0b6a2a" />
           <circle cx="-14" cy="-2" r="5" fill="#2fe06a" shape-rendering="auto" />
           <rect x="-17" y="-4" width="2" height="2" fill="#ff4b55" /><rect x="-13" y="-4" width="2" height="2" fill="#ff4b55" />
-          <path d="M-6 8 l-4 6 M0 9 l0 6 M6 8 l4 6 M-6 -8 l-4 -6 M6 -8 l4 -6 M-17 -6 l-4 -6 M-11 -6 l2 -6" stroke="#0b6a2a" stroke-width="2" shape-rendering="auto" />
+          <path class="pic-legs" d="M-6 8 l-4 6 M0 9 l0 6 M6 8 l4 6 M-6 -8 l-4 -6 M6 -8 l4 -6" stroke="#0b6a2a" stroke-width="2" shape-rendering="auto" />
+          <path d="M-17 -6 l-4 -6 M-11 -6 l2 -6" stroke="#0b6a2a" stroke-width="2" shape-rendering="auto" />
+          <ellipse cx="4" cy="-3" rx="5" ry="2" fill="#7affb0" opacity="0.6" shape-rendering="auto" />
         </g>
       </g>
       <text x="80" y="22" class="pic-t pic-t--huge pic-nam" fill="#ff4b55" text-anchor="middle">¡¡ÑAM!!</text>
@@ -131,6 +173,17 @@ const SPARKS = Array.from({ length: 10 }, (_, i) => ({
         <circle cx="-4" cy="-4" r="4" fill="none" stroke="#ff4b55" stroke-width="2" shape-rendering="auto" />
         <circle cx="-4" cy="4" r="4" fill="none" stroke="#ff4b55" stroke-width="2" shape-rendering="auto" />
       </g>
+      <rect
+        v-for="(c, i) in CONFETTI"
+        :key="'cf' + i"
+        x="78"
+        y="50"
+        width="3"
+        height="3"
+        :fill="c.c"
+        class="pic-confetti"
+        :style="{ '--dx': c.dx, '--dy': c.dy, animationDelay: c.d }"
+      />
       <g class="pic-piece-up">
         <rect x="68" y="48" width="24" height="16" fill="#ffe680" class="pic-glow" />
         <text x="80" y="61" class="pic-t pic-t--big" fill="#7a3a00" text-anchor="middle">20</text>
@@ -173,6 +226,7 @@ const SPARKS = Array.from({ length: 10 }, (_, i) => ({
         <rect x="46" y="26" width="68" height="50" fill="#b8b8c0" />
         <rect x="52" y="32" width="56" height="34" fill="#5a2a10" opacity="0.8" />
       </g>
+      <path d="M60 26 q4 -6 0 -12 q-4 -6 0 -12 M80 24 q4 -6 0 -12 M100 26 q4 -6 0 -12 q-4 -6 0 -12" stroke="#ffffff" stroke-width="2.5" fill="none" class="pic-steam" shape-rendering="auto" />
       <g class="pic-piece-out">
         <rect x="72" y="44" width="16" height="18" fill="#ffe680" class="pic-glow" />
         <text x="80" y="59" class="pic-t pic-t--big" fill="#7a3a00" text-anchor="middle">7</text>
@@ -219,6 +273,17 @@ const SPARKS = Array.from({ length: 10 }, (_, i) => ({
         <polygon points="31,32 33,20 38,29" fill="#e08a3a" /><polygon points="49,32 47,20 42,29" fill="#e08a3a" />
         <path d="M34 37 q2 -3 4 0 M42 37 q2 -3 4 0" stroke="#1c2130" stroke-width="1.5" fill="none" />
         <rect x="50" y="42" width="8" height="8" fill="#b57a3a" class="pic-eat" />
+        <rect
+          v-for="(cr, i) in CRUMBS"
+          :key="'cr' + i"
+          :x="cr.x"
+          y="50"
+          width="2"
+          height="2"
+          fill="#b57a3a"
+          class="pic-crumb"
+          :style="{ '--dx': cr.dx, animationDelay: cr.d }"
+        />
       </g>
       <text x="96" y="26" class="pic-t pic-t--big pic-nam" fill="#ffcf40" text-anchor="middle">¡ÑAM!</text>
     </g>
@@ -259,6 +324,9 @@ const SPARKS = Array.from({ length: 10 }, (_, i) => ({
       <!-- Marco por encima para que la puerta no asome al deslizarse -->
       <rect x="0" y="0" width="24" height="96" fill="#0b1220" />
       <rect x="20" y="10" width="4" height="80" fill="#2a1a10" />
+      <g v-for="(st, i) in STARS" :key="'st' + i" class="pic-star-pop" :style="{ animationDelay: `${1.7 + i * 0.12}s` }">
+        <polygon :points="st" fill="#ffcf40" shape-rendering="auto" />
+      </g>
       <text x="80" y="54" class="pic-t pic-t--big pic-granted" fill="#16692c" text-anchor="middle">ACCESO CONCEDIDO</text>
     </g>
 
@@ -266,6 +334,20 @@ const SPARKS = Array.from({ length: 10 }, (_, i) => ({
     <g v-else-if="name === 'y2027'">
       <g v-for="(s, i) in SPARKS" :key="'f' + i" class="pic-firework" :style="{ animationDelay: s.d }" shape-rendering="auto">
         <circle :cx="s.x" :cy="s.y" r="6" fill="none" :stroke="s.c" stroke-width="1.5" stroke-dasharray="2 2" />
+      </g>
+      <g v-for="(b, bi) in BURSTS" :key="'bu' + bi" shape-rendering="auto">
+        <line
+          v-for="(r, ri) in b.rays"
+          :key="'ray' + ri"
+          :x1="b.x"
+          :y1="b.y"
+          :x2="b.x"
+          :y2="b.y + 3"
+          :stroke="b.c"
+          stroke-width="1.6"
+          class="pic-ray"
+          :style="{ '--dx': r.dx, '--dy': r.dy, animationDelay: `${b.d}s` }"
+        />
       </g>
       <text x="80" y="66" class="pic-t pic-year" text-anchor="middle">2027</text>
     </g>
@@ -433,6 +515,110 @@ const SPARKS = Array.from({ length: 10 }, (_, i) => ({
   animation: pic-ghost-in 1.6s ease-out both, pic-float 1.6s 1.6s ease-in-out infinite alternate;
 }
 
+.pic-flutter {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: pic-flutter 2.4s ease-in-out infinite alternate;
+}
+.pic-legs {
+  animation: pic-legs 0.14s steps(1, end) infinite;
+}
+.pic-confetti {
+  opacity: 0;
+  animation: pic-burst 1s ease-out forwards;
+}
+.pic-steam {
+  opacity: 0;
+  animation: pic-steam 1.6s 0.5s ease-out infinite;
+}
+.pic-crumb {
+  opacity: 0;
+  animation: pic-crumb 0.8s ease-in forwards;
+}
+.pic-star-pop {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: pic-star-pop 0.6s ease-out forwards;
+}
+.pic-ray {
+  opacity: 0;
+  animation: pic-ray 1.4s ease-out infinite;
+}
+
+@keyframes pic-flutter {
+  from {
+    transform: rotate(-1.5deg);
+  }
+  to {
+    transform: rotate(1.5deg);
+  }
+}
+@keyframes pic-legs {
+  50% {
+    transform: translateX(2px);
+  }
+}
+@keyframes pic-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+  100% {
+    opacity: 0.9;
+    transform: translate(var(--dx), var(--dy)) rotate(200deg);
+  }
+}
+@keyframes pic-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  30% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes pic-crumb {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), 26px);
+  }
+}
+@keyframes pic-star-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.4) rotate(45deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(90deg);
+  }
+}
+@keyframes pic-ray {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
+  }
+}
 @keyframes pic-twinkle {
   50% {
     opacity: 0.35;

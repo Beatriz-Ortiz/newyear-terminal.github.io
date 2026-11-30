@@ -1,6 +1,6 @@
 {
   "id": "newyear-2027-terminal",
-  "version": "7.0.0",
+  "version": "8.0.0",
   "context": {
     "vars": {
       "attitude": "",
@@ -9,7 +9,9 @@
       "scene": "",
       "usedItem": "",
       "usedTarget": "",
-      "useFail": ""
+      "useFail": "",
+      "teaseQuip": "",
+      "roomQuip": ""
     }
   },
   "start": "BOOT",
@@ -765,10 +767,50 @@
       "lines": [
         {
           "text": "Del regalo solo quedan papel, cinta y decepción.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
+        },
+        {
+          "text": "Sí, está abierto. Lo abriste tú. Hace un rato.\n¿No te acuerdas? Preocupante.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "{teaseQuip}",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "SCENE_RETURN",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "teaseQuip",
+          "values": [
+            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
+            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
+            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
+            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
+            "Lo apunto en tu expediente. Sección: «insistencias».",
+            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
+            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
+            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
+          ]
+        }
+      ]
     },
     {
       "id": "OVEN_EMPTY",
@@ -776,10 +818,50 @@
       "lines": [
         {
           "text": "El horno está vacío.\nQuedan unas galletas carbonizadas de 2019.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
+        },
+        {
+          "text": "Sigue vacío. Los hornos no se rellenan solos.\nSalvo el de las galletas, que es mágico.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "{teaseQuip}",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "SCENE_RETURN",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "teaseQuip",
+          "values": [
+            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
+            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
+            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
+            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
+            "Lo apunto en tu expediente. Sección: «insistencias».",
+            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
+            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
+            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
+          ]
+        }
+      ]
     },
     {
       "id": "HUB",
@@ -882,10 +964,50 @@
       "lines": [
         {
           "text": "Una puerta con candado. En la placa pone «2027».\nNecesita tres piezas. Y paciencia.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
+        },
+        {
+          "text": "Sí. Sigue siendo una puerta.\nNo se ha abierto por mirarla más fuerte.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "{teaseQuip}",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "SCENE_RETURN",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "teaseQuip",
+          "values": [
+            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
+            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
+            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
+            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
+            "Lo apunto en tu expediente. Sección: «insistencias».",
+            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
+            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
+            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
+          ]
+        }
+      ]
     },
     {
       "id": "TERM_LOOK",
@@ -893,10 +1015,50 @@
       "lines": [
         {
           "text": "Soy yo. Bueno, una versión mía en pequeñito.\nIgual de encantadora, menos memoria.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
+        },
+        {
+          "text": "¿Otra vez mirándome? Me vas a sacar los colores.\nBueno, el color. Solo tengo verde.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "{teaseQuip}",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "SCENE_RETURN",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "teaseQuip",
+          "values": [
+            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
+            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
+            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
+            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
+            "Lo apunto en tu expediente. Sección: «insistencias».",
+            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
+            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
+            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
+          ]
+        }
+      ]
     },
     {
       "id": "STOCKING_LOOK",
@@ -904,10 +1066,50 @@
       "lines": [
         {
           "text": "Un calcetín con tu nombre. Bueno, pone «USUARIO».\nAlgo abulta dentro.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
+        },
+        {
+          "text": "El calcetín sigue abultando.\nMirarlo no lo va a vaciar. Cogerlo, quizá.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "{teaseQuip}",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "SCENE_RETURN",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "teaseQuip",
+          "values": [
+            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
+            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
+            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
+            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
+            "Lo apunto en tu expediente. Sección: «insistencias».",
+            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
+            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
+            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
+          ]
+        }
+      ]
     },
     {
       "id": "GIFT_HANDS",
@@ -915,21 +1117,93 @@
       "lines": [
         {
           "text": "Tiras de la cinta con todas tus fuerzas.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
         },
         {
           "text": "La cinta gana. 47 nudos a cero.",
           "delayMs": 0,
           "effects": [
             "shake"
-          ]
+          ],
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
         },
         {
           "text": "Necesitas algo que corte.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
+        },
+        {
+          "text": "Segundo asalto contra la cinta.",
+          "delayMs": 0,
+          "effects": [
+            "shake"
+          ],
+          "when": {
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "Cinta: 2. Tú: 0.\nNecesitas algo que corte. Te lo digo despacio: al-go-que-cor-te.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "{teaseQuip}",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
+        },
+        {
+          "text": "La cinta ya ni se inmuta cuando te acercas.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "SCENE_RETURN",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "teaseQuip",
+          "values": [
+            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
+            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
+            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
+            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
+            "Lo apunto en tu expediente. Sección: «insistencias».",
+            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
+            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
+            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
+          ]
+        }
+      ]
     },
     {
       "id": "TRAY_LOOK",
@@ -937,10 +1211,50 @@
       "lines": [
         {
           "text": "Galletas con forma de disquete.\n1,44 MB de pura mantequilla.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
+        },
+        {
+          "text": "Siguen siendo galletas.\nNo se han convertido en una pista mientras no mirabas.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "{teaseQuip}",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "SCENE_RETURN",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "teaseQuip",
+          "values": [
+            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
+            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
+            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
+            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
+            "Lo apunto en tu expediente. Sección: «insistencias».",
+            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
+            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
+            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
+          ]
+        }
+      ]
     },
     {
       "id": "CAT_LOOK",
@@ -948,10 +1262,50 @@
       "lines": [
         {
           "text": "Un gato. Sentado encima de una pieza que brilla.\nCon cara de saber algo que tú no sabes.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
+        },
+        {
+          "text": "El gato también te está mirando.\nY él tiene más paciencia que tú.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "{teaseQuip}",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "SCENE_RETURN",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "teaseQuip",
+          "values": [
+            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
+            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
+            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
+            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
+            "Lo apunto en tu expediente. Sección: «insistencias».",
+            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
+            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
+            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
+          ]
+        }
+      ]
     },
     {
       "id": "FILES_LOOK",
@@ -963,6 +1317,9 @@
           "when": {
             "notVars": {
               "forbiddenOpened": "1"
+            },
+            "visits": {
+              "max": 1
             }
           }
         },
@@ -972,11 +1329,49 @@
           "when": {
             "vars": {
               "forbiddenOpened": "1"
+            },
+            "visits": {
+              "max": 1
+            }
+          }
+        },
+        {
+          "text": "El panel no ha cambiado.\nTu curiosidad, en cambio, va en aumento.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "{teaseQuip}",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
             }
           }
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "SCENE_RETURN",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "teaseQuip",
+          "values": [
+            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
+            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
+            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
+            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
+            "Lo apunto en tu expediente. Sección: «insistencias».",
+            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
+            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
+            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
+          ]
+        }
+      ]
     },
     {
       "id": "USE_FAIL",
@@ -989,6 +1384,25 @@
         {
           "text": "{useFail}",
           "delayMs": 0
+        },
+        {
+          "text": "Llevas un rato probando combinaciones al azar.\nEn informática eso se llama «fuerza bruta». Y suele acabar mal.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3,
+              "max": 4
+            }
+          }
+        },
+        {
+          "text": "Propuesta revolucionaria: pedir una pista.\nLa terminal del pasillo. O sea, yo.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 5
+            }
+          }
         }
       ],
       "to": "SCENE_RETURN"
@@ -1000,7 +1414,12 @@
         {
           "text": "Se abre la carpeta /SALON",
           "delayMs": 0,
-          "picture": "folder:/SALON"
+          "picture": "folder:/SALON",
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
         },
         {
           "text": "De vuelta en /SALON. El árbol sigue sin estrella y el regalo sigue ahí, provocando.",
@@ -1011,7 +1430,11 @@
             },
             "notItems": [
               "p20"
-            ]
+            ],
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
           }
         },
         {
@@ -1023,7 +1446,11 @@
             },
             "items": [
               "p20"
-            ]
+            ],
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
           }
         },
         {
@@ -1050,20 +1477,62 @@
               "value": "1"
             }
           ]
+        },
+        {
+          "text": "{roomQuip}",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
         }
       ],
-      "to": "SCENE_SALON"
+      "to": "SCENE_SALON",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "roomQuip",
+          "values": [
+            "¿Otra vez en /SALON? El árbol empieza a pensar que te gusta.",
+            "/SALON de nuevo. Si te quedas a vivir, avisa.",
+            "/SALON otra vez. Si buscas al bug, ha cambiado de árbol.",
+            "Bienvenida de nuevo… o bienvenido. El salón no distingue, yo tampoco."
+          ]
+        }
+      ]
     },
     {
       "id": "SALON_TREE",
       "type": "sequence",
       "lines": [
         {
+          "text": "{teaseQuip}",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
+        },
+        {
+          "text": "El bug sigue sin volver. La versión 2.0 se retrasa.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
+        },
+        {
           "text": "El bug ya no está. Ha dejado una nota:\n«Volveré en la versión 2.0».",
           "delayMs": 0,
           "when": {
             "vars": {
               "bugDone": "1"
+            },
+            "visits": {
+              "max": 2
             }
           }
         },
@@ -1141,6 +1610,22 @@
             }
           },
           "to": "BUG_FIGHT"
+        }
+      ],
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "teaseQuip",
+          "values": [
+            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
+            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
+            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
+            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
+            "Lo apunto en tu expediente. Sección: «insistencias».",
+            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
+            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
+            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
+          ]
         }
       ]
     },
@@ -1266,11 +1751,32 @@
       "type": "sequence",
       "lines": [
         {
+          "text": "{teaseQuip}",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
+        },
+        {
+          "text": "La chimenea sigue igual. El ventilador, también.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
+        },
+        {
           "text": "La chimenea sigue ahí. Y el ventilador sigue haciendo «jo, jo, jo».",
           "delayMs": 0,
           "when": {
             "vars": {
               "fireSeen": "1"
+            },
+            "visits": {
+              "max": 2
             }
           }
         },
@@ -1280,6 +1786,9 @@
           "when": {
             "notVars": {
               "fireSeen": "1"
+            },
+            "visits": {
+              "max": 2
             }
           }
         },
@@ -1289,6 +1798,9 @@
           "when": {
             "notVars": {
               "fireSeen": "1"
+            },
+            "visits": {
+              "max": 2
             }
           }
         },
@@ -1302,6 +1814,9 @@
           "when": {
             "notVars": {
               "fireSeen": "1"
+            },
+            "visits": {
+              "max": 2
             }
           }
         },
@@ -1343,11 +1858,30 @@
           "when": {
             "items": [
               "manopla"
-            ]
+            ],
+            "visits": {
+              "max": 2
+            }
           }
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "SCENE_RETURN",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "teaseQuip",
+          "values": [
+            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
+            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
+            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
+            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
+            "Lo apunto en tu expediente. Sección: «insistencias».",
+            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
+            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
+            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
+          ]
+        }
+      ]
     },
     {
       "id": "SALON_STOCKING",
@@ -1385,15 +1919,30 @@
       "lines": [
         {
           "text": "Un regalo enorme. La etiqueta dice:\n«PIEZA 1 DE 3. NO ABRIR HASTA 2027».",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
         },
         {
           "text": "La ironía me está matando.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
         },
         {
           "text": "La cinta tiene 47 nudos. Los he contado.\nNo tenía otra cosa que hacer.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
         },
         {
           "text": "Con las manos no lo vas a abrir. Necesitas algo que corte.",
@@ -1401,7 +1950,10 @@
           "when": {
             "notItems": [
               "tijeras"
-            ]
+            ],
+            "visits": {
+              "max": 1
+            }
           }
         },
         {
@@ -1410,11 +1962,62 @@
           "when": {
             "items": [
               "tijeras"
-            ]
+            ],
+            "visits": {
+              "max": 1
+            }
+          }
+        },
+        {
+          "text": "Sigue teniendo 47 nudos. Los he vuelto a contar.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "Y sigues llevando unas tijeras. Lo dejo caer. Otra vez.",
+          "delayMs": 0,
+          "when": {
+            "items": [
+              "tijeras"
+            ],
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "{teaseQuip}",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
           }
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "SCENE_RETURN",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "teaseQuip",
+          "values": [
+            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
+            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
+            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
+            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
+            "Lo apunto en tu expediente. Sección: «insistencias».",
+            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
+            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
+            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
+          ]
+        }
+      ]
     },
     {
       "id": "SALON_CUT",
@@ -1466,7 +2069,12 @@
         {
           "text": "Se abre la carpeta /COCINA",
           "delayMs": 0,
-          "picture": "folder:/COCINA"
+          "picture": "folder:/COCINA",
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
         },
         {
           "text": "De vuelta en /COCINA. Sigue oliendo a galletas y a componentes recalentados.",
@@ -1474,6 +2082,10 @@
           "when": {
             "vars": {
               "cocinaSeen": "1"
+            },
+            "visits": {
+              "min": 2,
+              "max": 2
             }
           }
         },
@@ -1501,9 +2113,30 @@
               "value": "1"
             }
           ]
+        },
+        {
+          "text": "{roomQuip}",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
         }
       ],
-      "to": "SCENE_COCINA"
+      "to": "SCENE_COCINA",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "roomQuip",
+          "values": [
+            "¿Otra vez en /COCINA? Las galletas no se mueven, tranquilidad.",
+            "/COCINA otra vez. El horno ya te saluda por tu nombre.",
+            "/COCINA. Otra vez. A este paso te contrato de pinche.",
+            "De vuelta a la cocina. Huele a galletas y a indecisión."
+          ]
+        }
+      ]
     },
     {
       "id": "COCINA_COOKIE",
@@ -1511,7 +2144,12 @@
       "lines": [
         {
           "text": "Coges una galleta. Está calentita.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
         },
         {
           "text": "Una galleta con forma de disquete de 1,44 MB.",
@@ -1530,7 +2168,31 @@
         },
         {
           "text": "Guárdala. Tengo un presentimiento.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
+        },
+        {
+          "text": "Otra galleta. Esta vez no te la comas, ¿eh?",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "Te veo venir. Esa también te la vas a comer.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
         }
       ],
       "to": "SCENE_RETURN"
@@ -1552,22 +2214,82 @@
         {
           "text": "…",
           "delayMs": 0,
-          "speed": "slow"
+          "speed": "slow",
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
         },
         {
           "text": "Estaba buenísima.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
         },
         {
           "text": "También era importante para la aventura.\nPero bueno, ya está dentro de ti.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
+        },
+        {
+          "text": "¿Segunda galleta? Vale. Navidad es Navidad.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "Tercera galleta. En algún lugar, tu médico ha suspirado.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3,
+              "max": 3
+            }
+          }
+        },
+        {
+          "text": "{teaseQuip}\nY sí: estaba buenísima. Como las otras.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 4
+            }
+          }
         },
         {
           "text": "Por suerte, este horno es mágico: ha salido otra en la bandeja.",
           "delayMs": 0
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "SCENE_RETURN",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "teaseQuip",
+          "values": [
+            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
+            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
+            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
+            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
+            "Lo apunto en tu expediente. Sección: «insistencias».",
+            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
+            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
+            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
+          ]
+        }
+      ]
     },
     {
       "id": "COCINA_DRAWER",
@@ -1630,11 +2352,21 @@
       "lines": [
         {
           "text": "El horno está a 250 grados.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
         },
         {
           "text": "Dentro brilla una pieza con forma de «7».",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
         },
         {
           "text": "Si metes la mano así, a pelo, vas a aprender algo nuevo sobre el dolor.",
@@ -1642,7 +2374,10 @@
           "when": {
             "notItems": [
               "manopla"
-            ]
+            ],
+            "visits": {
+              "max": 1
+            }
           }
         },
         {
@@ -1651,11 +2386,49 @@
           "when": {
             "items": [
               "manopla"
-            ]
+            ],
+            "visits": {
+              "max": 1
+            }
+          }
+        },
+        {
+          "text": "El horno sigue a 250 grados.\nY el «7» sigue dentro, riéndose de ti.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "{teaseQuip}",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
           }
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "SCENE_RETURN",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "teaseQuip",
+          "values": [
+            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
+            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
+            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
+            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
+            "Lo apunto en tu expediente. Sección: «insistencias».",
+            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
+            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
+            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
+          ]
+        }
+      ]
     },
     {
       "id": "COCINA_OVEN_TAKE",
@@ -1679,7 +2452,12 @@
       "lines": [
         {
           "text": "Metes la mano en el horno sin protección.",
-          "delayMs": 300
+          "delayMs": 300,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
         },
         {
           "text": "Del horno salen llamaradas: «¡¡250 ºC!!».",
@@ -1687,7 +2465,12 @@
           "picture": "flames",
           "effects": [
             "danger"
-          ]
+          ],
+          "when": {
+            "visits": {
+              "max": 2
+            }
+          }
         },
         {
           "text": "⚠️ ¡¡AAAAAAAAY!! ⚠️",
@@ -1695,15 +2478,61 @@
           "effects": [
             "danger",
             "shake"
-          ]
+          ],
+          "when": {
+            "visits": {
+              "max": 2
+            }
+          }
         },
         {
           "text": "Eso ha sido valiente.\nY muy tonto. Sobre todo tonto.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
         },
         {
           "text": "Busca algo para proteger la mano.\nEn esta cocina no hay. Pero en esta casa, quizá sí.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
+        },
+        {
+          "text": "¿Otra vez la mano en el horno?\nInteresante método de aprendizaje.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "No. Ya no te dejo.\nTe he retirado el permiso de horno.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          },
+          "effects": [
+            "danger"
+          ]
+        },
+        {
+          "text": "Para sacar algo que quema se usa algo que protege.\nPiensa en lo que cuelga en el salón.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
         }
       ],
       "to": "SCENE_RETURN"
@@ -1745,7 +2574,12 @@
         {
           "text": "Se abre la carpeta /PAPELERA",
           "delayMs": 0,
-          "picture": "folder:/PAPELERA"
+          "picture": "folder:/PAPELERA",
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
         },
         {
           "text": "De vuelta en /PAPELERA. El gato duerme feliz encima de la papelera.",
@@ -1756,7 +2590,11 @@
             },
             "items": [
               "p2"
-            ]
+            ],
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
           }
         },
         {
@@ -1768,7 +2606,11 @@
             },
             "notItems": [
               "p2"
-            ]
+            ],
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
           }
         },
         {
@@ -1804,9 +2646,30 @@
               "value": "1"
             }
           ]
+        },
+        {
+          "text": "{roomQuip}",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
         }
       ],
-      "to": "SCENE_PAPELERA"
+      "to": "SCENE_PAPELERA",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "roomQuip",
+          "values": [
+            "¿Otra vez en /PAPELERA? El gato ha empezado a cobrarte entrada.",
+            "/PAPELERA de nuevo. Aquí acaba todo lo que se borra… y tú, por lo visto.",
+            "/PAPELERA otra vez. ¿Vienes a reciclarte?",
+            "De vuelta en la papelera. El gato ha empezado a llevar la cuenta."
+          ]
+        }
+      ]
     },
     {
       "id": "CAT_TALK",
@@ -1818,7 +2681,10 @@
           "when": {
             "notItems": [
               "p2"
-            ]
+            ],
+            "visits": {
+              "max": 1
+            }
           }
         },
         {
@@ -1827,7 +2693,10 @@
           "when": {
             "notItems": [
               "p2"
-            ]
+            ],
+            "visits": {
+              "max": 1
+            }
           }
         },
         {
@@ -1836,7 +2705,10 @@
           "when": {
             "notItems": [
               "p2"
-            ]
+            ],
+            "visits": {
+              "max": 1
+            }
           }
         },
         {
@@ -1845,7 +2717,10 @@
           "when": {
             "notItems": [
               "p2"
-            ]
+            ],
+            "visits": {
+              "max": 1
+            }
           }
         },
         {
@@ -1854,7 +2729,10 @@
           "when": {
             "notItems": [
               "p2"
-            ]
+            ],
+            "visits": {
+              "max": 1
+            }
           }
         },
         {
@@ -1863,11 +2741,65 @@
           "when": {
             "items": [
               "p2"
-            ]
+            ],
+            "visits": {
+              "max": 1
+            }
+          }
+        },
+        {
+          "text": "El gato te ignora con una elegancia que ya quisieras.",
+          "delayMs": 0,
+          "when": {
+            "notItems": [
+              "p2"
+            ],
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "El gato sigue ronroneando. Ya está, no hace falta más.",
+          "delayMs": 0,
+          "when": {
+            "items": [
+              "p2"
+            ],
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "{teaseQuip}",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
           }
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "SCENE_RETURN",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "teaseQuip",
+          "values": [
+            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
+            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
+            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
+            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
+            "Lo apunto en tu expediente. Sección: «insistencias».",
+            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
+            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
+            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
+          ]
+        }
+      ]
     },
     {
       "id": "CAT_GIVE",
@@ -1928,7 +2860,12 @@
       "lines": [
         {
           "text": "Alargas la mano hacia la pieza…",
-          "delayMs": 300
+          "delayMs": 300,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
         },
         {
           "text": "El gato bufa con el lomo erizado y saca las uñas: «FSSSH!».",
@@ -1938,15 +2875,58 @@
             "danger",
             "shake",
             "glitch"
-          ]
+          ],
+          "when": {
+            "visits": {
+              "max": 2
+            }
+          }
         },
         {
           "text": "El gato te ha arañado.\nY ha presentado OTRA queja formal. Ya van dos.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
         },
         {
           "text": "Quizá con educación. O con comida.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
+        },
+        {
+          "text": "¿Otra vez? El gato ya tiene abogado.\nY el abogado también es un gato.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "El gato ha bloqueado tu número.\nY ha cambiado la cerradura de la papelera.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
+        },
+        {
+          "text": "Con fuerza no. Con comida.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
         }
       ],
       "to": "SCENE_RETURN"
@@ -2034,7 +3014,51 @@
       "lines": [
         {
           "text": "Pista de NAVIDAD-OS (la primera es gratis; las demás, también):",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
+        },
+        {
+          "text": "¿Otra pista? Vale, pero esta te la apunto en la cuenta.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "Tercera pista. Empiezo a sospechar que me usas de chuleta.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3,
+              "max": 3
+            }
+          }
+        },
+        {
+          "text": "Cuarta pista. Esto ya no es ayuda, es una suscripción.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 4,
+              "max": 4
+            }
+          }
+        },
+        {
+          "text": "Te doy otra. Pero que conste que la terminal también tiene sentimientos.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 5
+            }
+          }
         }
       ],
       "to": "HINT_CAT2",
@@ -2092,7 +3116,8 @@
           },
           "to": "HINT_CAT"
         }
-      ]
+      ],
+      "actions": []
     },
     {
       "id": "HINT_DONE",
@@ -2199,9 +3224,33 @@
       "type": "sequence",
       "lines": [
         {
+          "text": "Sigue cerrada. Las puertas no se abren por insistencia.\nBueno, las del metro sí.",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 2,
+              "max": 2
+            }
+          }
+        },
+        {
+          "text": "{teaseQuip}",
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "min": 3
+            }
+          }
+        },
+        {
           "text": "Un candado dorado con la etiqueta «2027»: acceso denegado.",
           "delayMs": 0,
-          "picture": "lock"
+          "picture": "lock",
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
         },
         {
           "text": "ACCESO DENEGADO.",
@@ -2276,10 +3325,31 @@
         },
         {
           "text": "Vuelve cuando las tengas. Aquí te espero.\nNo es que tenga otra opción.",
-          "delayMs": 0
+          "delayMs": 0,
+          "when": {
+            "visits": {
+              "max": 1
+            }
+          }
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "SCENE_RETURN",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "teaseQuip",
+          "values": [
+            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
+            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
+            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
+            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
+            "Lo apunto en tu expediente. Sección: «insistencias».",
+            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
+            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
+            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
+          ]
+        }
+      ]
     },
     {
       "id": "DOOR_OPEN",

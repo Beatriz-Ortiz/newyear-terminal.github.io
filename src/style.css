@@ -167,3 +167,211 @@ body {
     opacity: 1;
   }
 }
+
+/* ---------- Objetos de las escenas que reaccionan al ratón/teclado ---------- */
+.obj {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: filter 160ms ease;
+}
+.obj--on {
+  filter: drop-shadow(0 0 3px #ffe9a8) brightness(1.15);
+}
+.obj-sway.obj--on {
+  animation: obj-sway 0.9s ease-in-out infinite alternate;
+}
+.obj-swing.obj--on {
+  transform-origin: 50% 0%;
+  animation: obj-swing 0.6s ease-in-out infinite alternate;
+}
+.obj-hop.obj--on {
+  animation: obj-hop 0.5s ease-in-out infinite alternate;
+}
+.obj-bounce.obj--on {
+  animation: obj-hop 0.7s ease-in-out infinite alternate;
+}
+.obj-nudge.obj--on {
+  animation: obj-nudge 0.6s ease-in-out infinite alternate;
+}
+.obj-nudge-left.obj--on {
+  animation: obj-nudge-left 0.5s ease-in-out infinite alternate;
+}
+.obj-rattle.obj--on {
+  animation: obj-rattle 0.12s steps(2, end) infinite;
+}
+.obj-slide.obj--on {
+  animation: obj-slide 0.6s ease-in-out infinite alternate;
+}
+.obj-flare.obj--on .ill-fire {
+  animation-duration: 0.18s;
+}
+.obj-flare.obj--on .ill-fireglow {
+  animation-duration: 0.4s;
+}
+@keyframes obj-sway {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
+@keyframes obj-swing {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
+@keyframes obj-hop {
+  to {
+    transform: translateY(-3px);
+  }
+}
+@keyframes obj-nudge {
+  to {
+    transform: translateY(-2px) scale(1.02);
+  }
+}
+@keyframes obj-nudge-left {
+  to {
+    transform: translateX(-3px);
+  }
+}
+@keyframes obj-rattle {
+  50% {
+    transform: translateX(1px) rotate(0.4deg);
+  }
+}
+@keyframes obj-slide {
+  to {
+    transform: translateY(3px);
+  }
+}
+
+/* ---------- Ambiente de las escenas ---------- */
+.ill-chase {
+  animation: ill-chase 2.4s linear infinite;
+}
+.ill-lamp {
+  animation: ill-lamp 4s ease-in-out infinite;
+}
+.ill-alarm {
+  animation: ill-blink 1.2s steps(1, end) infinite;
+}
+.ill-fireglow {
+  animation: ill-fireglow 1.2s ease-in-out infinite alternate;
+}
+.ill-spark {
+  animation: ill-spark 1.5s ease-out infinite;
+}
+.ill-peek {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ill-peek 3s ease-in-out infinite;
+}
+.ill-steam {
+  animation: ill-steam 2.4s ease-in-out infinite;
+}
+.ill-clock-m {
+  transform-origin: 160px 30px;
+  animation: ill-spin 6s linear infinite;
+}
+.ill-clock-h {
+  transform-origin: 160px 30px;
+  animation: ill-spin 60s linear infinite;
+}
+.ill-ears {
+  animation: ill-ears 5s steps(1, end) infinite;
+}
+.ill-blink-eyes {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: ill-blink-eyes 4s steps(1, end) infinite;
+}
+@keyframes ill-chase {
+  0%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.2;
+  }
+}
+@keyframes ill-lamp {
+  0%,
+  100% {
+    opacity: 0.06;
+  }
+  50% {
+    opacity: 0.1;
+  }
+}
+@keyframes ill-fireglow {
+  from {
+    opacity: 0.12;
+  }
+  to {
+    opacity: 0.26;
+  }
+}
+@keyframes ill-spark {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+}
+@keyframes ill-peek {
+  0%,
+  70%,
+  100% {
+    transform: translateY(0);
+  }
+  80% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes ill-steam {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+}
+@keyframes ill-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ill-ears {
+  0%,
+  88%,
+  100% {
+    transform: none;
+  }
+  90% {
+    transform: translateY(1px);
+  }
+}
+@keyframes ill-blink-eyes {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.1);
+  }
+}

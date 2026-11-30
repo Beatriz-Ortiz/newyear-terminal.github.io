@@ -63,12 +63,16 @@ export type Machine = {
  * - notItems: no se tiene NINGUNO de estos objetos
  * - vars:     cada variable vale exactamente lo indicado
  * - notVars:  ninguna variable vale lo indicado
+ * - visits:   cuántas veces se ha entrado en un estado en esta partida
+ *             (sin «state», el estado actual; la visita actual ya cuenta).
+ *             Sirve para responder distinto cuando alguien repite algo.
  */
 export type Condition = {
   items?: string[];
   notItems?: string[];
   vars?: Record<string, string>;
   notVars?: Record<string, string>;
+  visits?: { state?: string; min?: number; max?: number };
 };
 
 export type State = SequenceState | InputState | ChoiceState | SceneState;
@@ -265,6 +269,8 @@ export class TerminalStoryRunner {
 
   public readonly vars: Record<string, string>;
   private _inventory: string[] = [];
+  /** Veces que se ha entrado en cada estado en esta partida */
+  private visitCount = new Map<string, number>();
 
   constructor(machine: Machine, output: OutputAdapter) {
     this.machine = machine;
@@ -379,6 +385,7 @@ export class TerminalStoryRunner {
     if (!st) throw new Error(`Unknown state: ${stateId}`);
 
     this._currentStateId = stateId;
+    this.visitCount.set(stateId, (this.visitCount.get(stateId) ?? 0) + 1);
 
     switch (st.type) {
       case "sequence":
@@ -520,6 +527,7 @@ export class TerminalStoryRunner {
     for (const k of Object.keys(this.vars)) delete this.vars[k];
     Object.assign(this.vars, this.machine.context?.vars || {});
     this._inventory = [];
+    this.visitCount = new Map();
     this.output.onInventoryChange?.([], {});
   }
 
@@ -536,7 +544,17 @@ export class TerminalStoryRunner {
       Object.entries(c.notVars).some(([k, v]) => this.vars[k] === v)
     )
       return false;
+    if (c.visits) {
+      const n = this.visits(c.visits.state ?? this._currentStateId ?? "");
+      if (c.visits.min !== undefined && n < c.visits.min) return false;
+      if (c.visits.max !== undefined && n > c.visits.max) return false;
+    }
     return true;
+  }
+
+  /** Veces que se ha entrado en un estado en esta partida */
+  public visits(stateId: string): number {
+    return this.visitCount.get(stateId) ?? 0;
   }
 
   private evaluateGuards(
