@@ -1,6 +1,6 @@
 {
   "id": "newyear-2027-terminal",
-  "version": "9.0.0",
+  "version": "9.1.0",
   "context": {
     "vars": {
       "attitude": "",
@@ -14,7 +14,10 @@
       "roomQuip": "",
       "chatTopic": "",
       "chatCount": "",
-      "propFinal": ""
+      "propFinal": "",
+      "fr": "",
+      "nick": "Desconocido",
+      "survey": ""
     }
   },
   "start": "BOOT",
@@ -797,6 +800,474 @@
         {
           "text": "Llorar y llamar a tu madre también es una opción.\nYo lo he hecho esta mañana.",
           "delayMs": 0
+        }
+      ],
+      "to": "FORM_INTRO"
+    },
+    {
+      "id": "FORM_INTRO",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Vale. Antes de compilar 2027 hay que rellenar unos formularios.",
+          "delayMs": 0
+        },
+        {
+          "text": "Burocracia.\nNi las terminales nos libramos.",
+          "delayMs": 0,
+          "speed": "slow"
+        },
+        {
+          "text": "Son solo seis.\nBueno, siete. Depende de cómo te portes.",
+          "delayMs": 0,
+          "sound": "beep"
+        }
+      ],
+      "to": "FORM_DATA"
+    },
+    {
+      "id": "FORM_DATA",
+      "type": "choice",
+      "prompt": "FORMULARIO 1/6 · Datos personales\n¿Cómo te llamas?\n(El campo de texto está roto. Elige una opción, como en la vida misma.)",
+      "choices": [
+        {
+          "id": "real",
+          "label": "🙋 Mi nombre de verdad",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Perfecto. Te apunto como «Usuario 4.512».\nEs más personal."
+            },
+            {
+              "type": "setVar",
+              "key": "nick",
+              "value": "Usuario 4.512"
+            }
+          ],
+          "to": "FORM_DATA_R"
+        },
+        {
+          "id": "anon",
+          "label": "🤐 Prefiero no decirlo",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Respeto tu privacidad.\nTe llamaré «Sospechoso». Con cariño."
+            },
+            {
+              "type": "setVar",
+              "key": "nick",
+              "value": "Sospechoso"
+            }
+          ],
+          "to": "FORM_DATA_R"
+        },
+        {
+          "id": "turron",
+          "label": "🍫 Turrón",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Encantado, Turrón.\nQué nombre tan dulce. Y tan duro."
+            },
+            {
+              "type": "setVar",
+              "key": "nick",
+              "value": "Turrón"
+            }
+          ],
+          "to": "FORM_DATA_R"
+        }
+      ]
+    },
+    {
+      "id": "FORM_DATA_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "{fr}",
+          "delayMs": 0
+        }
+      ],
+      "to": "FORM_COOKIES"
+    },
+    {
+      "id": "FORM_COOKIES",
+      "type": "choice",
+      "prompt": "FORMULARIO 2/6 · Política de cookies\nEsta terminal usa cookies para…\nbueno, para comérselas.",
+      "choices": [
+        {
+          "id": "all",
+          "label": "🍪 Aceptar todas",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Excelente elección.\nYa me he comido tres a tu salud."
+            }
+          ],
+          "to": "FORM_COOKIES_R"
+        },
+        {
+          "id": "needed",
+          "label": "🥛 Solo las necesarias",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Las necesarias son todas.\nEsto es Navidad, no un régimen."
+            }
+          ],
+          "to": "FORM_COOKIES_R"
+        },
+        {
+          "id": "config",
+          "label": "⚙️ Configurar preferencias",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Abriendo panel de preferencias…\n47 interruptores. Todos activados. Todos bloqueados.\nTus preferencias han sido respetadas. Es broma."
+            }
+          ],
+          "to": "FORM_COOKIES_R"
+        }
+      ]
+    },
+    {
+      "id": "FORM_COOKIES_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "{fr}",
+          "delayMs": 0
+        }
+      ],
+      "to": "FORM_CAPTCHA"
+    },
+    {
+      "id": "FORM_CAPTCHA",
+      "type": "choice",
+      "prompt": "FORMULARIO 3/6 · Verificación de seguridad\nDemuestra que no eres un robot:\nselecciona la casilla con un polvorón.\n\n  [ 🟫 ]   [ 🟫 ]",
+      "choices": [
+        {
+          "id": "left",
+          "label": "👈 La de la izquierda",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Incorrecto. Era un mantecado.\nNadie sabe distinguirlos. Ni la RAE. Pasas igual."
+            }
+          ],
+          "to": "FORM_CAPTCHA_R"
+        },
+        {
+          "id": "right",
+          "label": "👉 La de la derecha",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Correcto. Creo.\nYa no me acuerdo de cuál era. Pasas por pena."
+            }
+          ],
+          "to": "FORM_CAPTCHA_R"
+        },
+        {
+          "id": "robot",
+          "label": "🤖 Soy un robot, lo confieso",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Gracias por tu sinceridad, compañero.\nPasa. Entre máquinas nos entendemos. 🤝"
+            }
+          ],
+          "to": "FORM_CAPTCHA_R"
+        }
+      ]
+    },
+    {
+      "id": "FORM_CAPTCHA_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "{fr}",
+          "delayMs": 0
+        }
+      ],
+      "to": "FORM_TERMS"
+    },
+    {
+      "id": "FORM_TERMS",
+      "type": "choice",
+      "prompt": "FORMULARIO 4/6 · Términos y condiciones de 2027\n(312 páginas. Letra pequeña. Disponible solo en sánscrito.)",
+      "choices": [
+        {
+          "id": "read",
+          "label": "📜 Los he leído todos",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Mentira. Has tardado 0,8 segundos.\nNi yo leo tan rápido, y soy un ordenador."
+            }
+          ],
+          "to": "FORM_TERMS_R"
+        },
+        {
+          "id": "accept",
+          "label": "🙈 Acepto sin leer, como todo el mundo",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Honestidad. Me gusta.\nCláusula 47: cedes a esta terminal todos tus bombones de licor."
+            }
+          ],
+          "to": "FORM_TERMS_R"
+        },
+        {
+          "id": "no",
+          "label": "❓ ¿Y si no acepto?",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Entonces 2027 no se instala y te quedas en 2026 para siempre.\nEn bucle. Con el mismo villancico de fondo.\n…Lo marco como «aceptado», ¿vale? Vale."
+            }
+          ],
+          "to": "FORM_TERMS_R"
+        }
+      ]
+    },
+    {
+      "id": "FORM_TERMS_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "{fr}",
+          "delayMs": 0
+        }
+      ],
+      "to": "FORM_EMERGENCY"
+    },
+    {
+      "id": "FORM_EMERGENCY",
+      "type": "choice",
+      "prompt": "FORMULARIO 5/6 · Contacto de emergencia para 2027\n¿A quién avisamos si el año sale mal?",
+      "choices": [
+        {
+          "id": "mom",
+          "label": "👩 A mi madre",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Ya está avisada.\nDice que ya te lo dijo. Y que te abrigues."
+            }
+          ],
+          "to": "FORM_EMERGENCY_R"
+        },
+        {
+          "id": "cat",
+          "label": "🐈 Al gato",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "El gato ha leído la notificación.\nY la ha ignorado. Como siempre."
+            }
+          ],
+          "to": "FORM_EMERGENCY_R"
+        },
+        {
+          "id": "none",
+          "label": "🦸 A nadie, vivo al límite",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Anotado: «sin red de seguridad».\nTe he puesto un casco virtual. Por si acaso."
+            }
+          ],
+          "to": "FORM_EMERGENCY_R"
+        }
+      ]
+    },
+    {
+      "id": "FORM_EMERGENCY_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "{fr}",
+          "delayMs": 0
+        }
+      ],
+      "to": "FORM_SURVEY"
+    },
+    {
+      "id": "FORM_SURVEY",
+      "type": "choice",
+      "prompt": "FORMULARIO 6/6 · Encuesta de satisfacción\nDel 1 al 10, ¿cuánto te han gustado los formularios?",
+      "choices": [
+        {
+          "id": "one",
+          "label": "1️⃣ Un 1",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Un 1.\nMe lo tomo como algo personal."
+            },
+            {
+              "type": "setVar",
+              "key": "survey",
+              "value": "low"
+            }
+          ],
+          "to": "FORM_SURVEY_R"
+        },
+        {
+          "id": "five",
+          "label": "5️⃣ Un 5",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Un 5. Ni frío ni caliente.\nComo el café que te olvidas en el microondas."
+            }
+          ],
+          "to": "FORM_SURVEY_R"
+        },
+        {
+          "id": "ten",
+          "label": "🔟 Un 10",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "¡Un 10! Lo sabía.\nTienes un gusto exquisito. Y mucho tiempo libre."
+            }
+          ],
+          "to": "FORM_SURVEY_R"
+        }
+      ]
+    },
+    {
+      "id": "FORM_SURVEY_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "{fr}",
+          "delayMs": 0
+        },
+        {
+          "text": "Voy a añadir otro formulario. Como castigo.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "survey": "low"
+            }
+          },
+          "sound": "beep"
+        }
+      ],
+      "to": "FORM_END",
+      "branches": [
+        {
+          "when": {
+            "vars": {
+              "survey": "low"
+            }
+          },
+          "to": "FORM_BONUS"
+        }
+      ]
+    },
+    {
+      "id": "FORM_BONUS",
+      "type": "choice",
+      "prompt": "FORMULARIO 7/6 · Hoja de reclamaciones\n¿Por qué le has puesto un 1 a una terminal con sentimientos?",
+      "choices": [
+        {
+          "id": "oops",
+          "label": "😇 Me he equivocado de botón",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Ya. Claro.\nLo he corregido a un 10. Gracias por tu sinceridad forzada."
+            }
+          ],
+          "to": "FORM_BONUS_R"
+        },
+        {
+          "id": "evil",
+          "label": "😈 Porque me ha apetecido",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Respeto.\nTu queja queda archivada en la papelera. Al lado del gato."
+            }
+          ],
+          "to": "FORM_BONUS_R"
+        },
+        {
+          "id": "form",
+          "label": "📝 Quiero un formulario para quejarme del formulario",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Concedido. Es este.\nYa lo has rellenado. Enhorabuena."
+            }
+          ],
+          "to": "FORM_BONUS_R"
+        }
+      ]
+    },
+    {
+      "id": "FORM_BONUS_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "{fr}",
+          "delayMs": 0
+        }
+      ],
+      "to": "FORM_END"
+    },
+    {
+      "id": "FORM_END",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Procesando formularios…",
+          "delayMs": 0,
+          "speed": "fast"
+        },
+        {
+          "text": "Sellando… ¡PUM!\nSellando… ¡PUM!\nSellando… me he sellado un dedo.",
+          "delayMs": 0,
+          "effects": [
+            "shake"
+          ],
+          "sound": "beep"
+        },
+        {
+          "text": "Formularios recibidos, {nick}.\nSerán revisados en un plazo de 6 a 8 años laborables.",
+          "delayMs": 0
+        },
+        {
+          "text": "Bueno, compilo igualmente.\nNadie los lee. Ni yo.",
+          "delayMs": 0,
+          "speed": "slow"
         }
       ],
       "to": "BUILD"
