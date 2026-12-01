@@ -1,6 +1,6 @@
 {
   "id": "newyear-2027-terminal",
-  "version": "9.2.0",
+  "version": "9.4.0",
   "context": {
     "vars": {
       "attitude": "",
@@ -594,13 +594,49 @@
         },
         {
           "text": "Borrando carpeta «Cosas del trabajo (NO ABRIR)»… 99 %",
-          "delayMs": 3000,
+          "delayMs": 2200,
           "speed": "fast",
           "effects": [
             "danger",
             "glitch",
             "shake"
           ]
+        },
+        {
+          "text": "⛔ APAGADO PERMANENTE DEL SISTEMA EN…",
+          "delayMs": 1800,
+          "speed": "slow",
+          "effects": [
+            "danger",
+            "glitch"
+          ]
+        },
+        {
+          "text": "3…",
+          "delayMs": 1600,
+          "effects": [
+            "danger"
+          ],
+          "sound": "beep"
+        },
+        {
+          "text": "2…",
+          "delayMs": 1600,
+          "effects": [
+            "danger",
+            "shake"
+          ],
+          "sound": "beep"
+        },
+        {
+          "text": "1…",
+          "delayMs": 2200,
+          "effects": [
+            "danger",
+            "shake",
+            "glitch"
+          ],
+          "sound": "beep"
         },
         {
           "text": "Es broma. 😇",
@@ -818,9 +854,14 @@
           "speed": "slow"
         },
         {
-          "text": "Son solo seis.\nBueno, siete. Depende de cómo te portes.",
+          "text": "Son solo once.\nBueno, doce. Depende de cómo te portes.",
           "delayMs": 0,
           "sound": "beep"
+        },
+        {
+          "text": "Tranquilidad. Los he hecho cortitos.\nMentira.",
+          "delayMs": 0,
+          "speed": "slow"
         }
       ],
       "to": "FORM_DATA"
@@ -828,7 +869,7 @@
     {
       "id": "FORM_DATA",
       "type": "choice",
-      "prompt": "FORMULARIO 1/6 · Datos personales\n¿Cómo te llamas?\n(El campo de texto está roto. Elige una opción, como en la vida misma.)",
+      "prompt": "FORMULARIO 1/11 · Datos personales\n¿Cómo te llamas?\n(El campo de texto está roto. Elige una opción, como en la vida misma.)",
       "choices": [
         {
           "id": "real",
@@ -897,7 +938,7 @@
     {
       "id": "FORM_COOKIES",
       "type": "choice",
-      "prompt": "FORMULARIO 2/6 · Política de cookies\nEsta terminal usa cookies para…\nbueno, para comérselas.",
+      "prompt": "FORMULARIO 2/11 · Política de cookies\nEsta terminal usa cookies para…\nbueno, para comérselas.",
       "choices": [
         {
           "id": "all",
@@ -951,7 +992,7 @@
     {
       "id": "FORM_CAPTCHA",
       "type": "choice",
-      "prompt": "FORMULARIO 3/6 · Verificación de seguridad\nDemuestra que no eres un robot:\nselecciona la casilla con un polvorón.\n\n  [ 🟫 ]   [ 🟫 ]",
+      "prompt": "FORMULARIO 3/11 · Verificación de seguridad\nDemuestra que no eres un robot:\nselecciona la casilla con un polvorón.\n\n  [ 🟫 ]   [ 🟫 ]",
       "choices": [
         {
           "id": "left",
@@ -1000,12 +1041,12 @@
           "delayMs": 0
         }
       ],
-      "to": "FORM_TERMS"
+      "to": "FORM_ALLERGY"
     },
     {
       "id": "FORM_TERMS",
       "type": "choice",
-      "prompt": "FORMULARIO 4/6 · Términos y condiciones de 2027\n(312 páginas. Letra pequeña. Disponible solo en sánscrito.)",
+      "prompt": "FORMULARIO 6/11 · Términos y condiciones de 2027\n(312 páginas. Letra pequeña. Disponible solo en sánscrito.)",
       "choices": [
         {
           "id": "read",
@@ -1054,12 +1095,12 @@
           "delayMs": 0
         }
       ],
-      "to": "FORM_EMERGENCY"
+      "to": "FORM_PASSWORD"
     },
     {
       "id": "FORM_EMERGENCY",
       "type": "choice",
-      "prompt": "FORMULARIO 5/6 · Contacto de emergencia para 2027\n¿A quién avisamos si el año sale mal?",
+      "prompt": "FORMULARIO 8/11 · Contacto de emergencia para 2027\n¿A quién avisamos si el año sale mal?",
       "choices": [
         {
           "id": "mom",
@@ -1108,12 +1149,282 @@
           "delayMs": 0
         }
       ],
+      "to": "FORM_FAMILYCHAT"
+    },
+    {
+      "id": "FORM_ALLERGY",
+      "type": "choice",
+      "prompt": "FORMULARIO 4/11 · Alergias\n¿Tienes alguna alergia que debamos conocer para 2027?",
+      "choices": [
+        {
+          "id": "cunado",
+          "label": "🧔 Al cuñado",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Anotado. Lamentablemente el cuñado viene incluido en la instalación.\nNo se puede desmarcar. Lo he intentado."
+            }
+          ],
+          "to": "FORM_ALLERGY_R"
+        },
+        {
+          "id": "carols",
+          "label": "🔔 A los villancicos",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Uy. Pues los peces siguen bebiendo en el río.\nY van a seguir hasta el 7 de enero. Lo siento."
+            }
+          ],
+          "to": "FORM_ALLERGY_R"
+        },
+        {
+          "id": "monday",
+          "label": "📅 A los lunes",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Eso no es una alergia, es sentido común.\n2027 tiene 52 lunes. He intentado negociar. No ha colado."
+            }
+          ],
+          "to": "FORM_ALLERGY_R"
+        }
+      ]
+    },
+    {
+      "id": "FORM_ALLERGY_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "{fr}",
+          "delayMs": 0
+        }
+      ],
+      "to": "FORM_GRAPES"
+    },
+    {
+      "id": "FORM_GRAPES",
+      "type": "choice",
+      "prompt": "FORMULARIO 5/11 · Uvas\n¿Cuántas uvas te comes de verdad en las campanadas?",
+      "choices": [
+        {
+          "id": "twelve",
+          "label": "🍇 Las doce, como un profesional",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Mentira. Siempre vas tres por detrás.\nY la última te la comes ya en 2027, con la boca llena y cara de pánico."
+            }
+          ],
+          "to": "FORM_GRAPES_R"
+        },
+        {
+          "id": "choke",
+          "label": "😵 Ocho y me atraganto",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Honesto. El 80 % de la población hace lo mismo.\nEl otro 20 % miente en los formularios."
+            }
+          ],
+          "to": "FORM_GRAPES_R"
+        },
+        {
+          "id": "candy",
+          "label": "🍬 Ninguna, uso gominolas",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Ilegal en 14 comunidades autónomas.\nPero te respeto. Muy fuerte."
+            }
+          ],
+          "to": "FORM_GRAPES_R"
+        }
+      ]
+    },
+    {
+      "id": "FORM_GRAPES_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "{fr}",
+          "delayMs": 0
+        }
+      ],
+      "to": "FORM_TERMS"
+    },
+    {
+      "id": "FORM_PASSWORD",
+      "type": "choice",
+      "prompt": "FORMULARIO 7/11 · Seguridad\nElige una contraseña nueva para 2027:",
+      "choices": [
+        {
+          "id": "1234",
+          "label": "🔢 1234",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Esa contraseña la tiene media España.\nY la otra media usa 12345. Gente atrevida."
+            }
+          ],
+          "to": "FORM_PASSWORD_R"
+        },
+        {
+          "id": "pass",
+          "label": "🔤 contraseña",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Contraseña rechazada: demasiado obvia.\nAunque es la misma que usas en todo, ¿verdad? No contestes."
+            }
+          ],
+          "to": "FORM_PASSWORD_R"
+        },
+        {
+          "id": "pet",
+          "label": "🐶 El nombre de mi mascota + 2027",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Muy seguro.\nSalvo porque tu mascota sale en todas tus fotos de perfil. Con su nombre."
+            }
+          ],
+          "to": "FORM_PASSWORD_R"
+        }
+      ]
+    },
+    {
+      "id": "FORM_PASSWORD_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "{fr}",
+          "delayMs": 0
+        }
+      ],
+      "to": "FORM_EMERGENCY"
+    },
+    {
+      "id": "FORM_FAMILYCHAT",
+      "type": "choice",
+      "prompt": "FORMULARIO 9/11 · Notificaciones\n¿Quieres silenciar el chat familiar durante 2027?",
+      "choices": [
+        {
+          "id": "forever",
+          "label": "🔕 Sí, para siempre",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Petición denegada.\nTu tía ya ha mandado 47 audios. Y un «buenos días» con purpurina."
+            }
+          ],
+          "to": "FORM_FAMILYCHAT_R"
+        },
+        {
+          "id": "reyes",
+          "label": "⏳ Solo hasta Reyes",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Concedido hasta el 6 de enero.\nEl 7 te llegan 312 mensajes de golpe. Suerte."
+            }
+          ],
+          "to": "FORM_FAMILYCHAT_R"
+        },
+        {
+          "id": "suffer",
+          "label": "🔔 No, me gusta sufrir",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Valiente.\nHe activado también las notificaciones del grupo del colegio. De regalo."
+            }
+          ],
+          "to": "FORM_FAMILYCHAT_R"
+        }
+      ]
+    },
+    {
+      "id": "FORM_FAMILYCHAT_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "{fr}",
+          "delayMs": 0
+        }
+      ],
+      "to": "FORM_SIGN"
+    },
+    {
+      "id": "FORM_SIGN",
+      "type": "choice",
+      "prompt": "FORMULARIO 10/11 · Firma\nFirme aquí, por favor:\n\n  ✍️  ____________________",
+      "choices": [
+        {
+          "id": "sign",
+          "label": "✍️ Firmar con mi nombre",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Firma registrada.\nParece el electrocardiograma de una gallina. Me encanta."
+            }
+          ],
+          "to": "FORM_SIGN_R"
+        },
+        {
+          "id": "cat",
+          "label": "🐱 Dibujar un gato",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Aceptado. Es la firma más legal que he visto hoy.\nEl gato de la papelera dice que se parece a él. Está emocionado."
+            }
+          ],
+          "to": "FORM_SIGN_R"
+        },
+        {
+          "id": "print",
+          "label": "👆 Huella dactilar (de turrón)",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Huella registrada.\nAhora el formulario huele a almendra. Y se ha pegado a la pantalla."
+            }
+          ],
+          "to": "FORM_SIGN_R"
+        }
+      ]
+    },
+    {
+      "id": "FORM_SIGN_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "{fr}",
+          "delayMs": 0
+        }
+      ],
       "to": "FORM_SURVEY"
     },
     {
       "id": "FORM_SURVEY",
       "type": "choice",
-      "prompt": "FORMULARIO 6/6 · Encuesta de satisfacción\nDel 1 al 10, ¿cuánto te han gustado los formularios?",
+      "prompt": "FORMULARIO 11/11 · Encuesta de satisfacción\nDel 1 al 10, ¿cuánto te han gustado los formularios?",
       "choices": [
         {
           "id": "one",
@@ -1192,7 +1503,7 @@
     {
       "id": "FORM_BONUS",
       "type": "choice",
-      "prompt": "FORMULARIO 7/6 · Hoja de reclamaciones\n¿Por qué le has puesto un 1 a una terminal con sentimientos?",
+      "prompt": "FORMULARIO 12/11 · Hoja de reclamaciones\n¿Por qué le has puesto un 1 a una terminal con sentimientos?",
       "choices": [
         {
           "id": "oops",
