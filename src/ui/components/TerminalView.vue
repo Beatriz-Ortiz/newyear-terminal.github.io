@@ -22,6 +22,7 @@ import {
 } from "../../runner/TerminalStoryRunner";
 import { sfx } from "../../audio/sfx";
 import SceneView from "./SceneView.vue";
+import LoadingScreen from "./LoadingScreen.vue";
 import StoryPicture from "../scenes/StoryPicture.vue";
 import { PICTURE_MS, parsePicture } from "../scenes/pictures";
 
@@ -138,7 +139,16 @@ const ui = reactive({
   newItem: "", // objeto recién conseguido (para resaltarlo un momento)
   scene: "", // escena de aventura gráfica visible ("" = conversación)
   selItem: "", // objeto del inventario elegido para «Usar … con…»
+  // Pantalla de carga al entrar en una sala (null = no se muestra)
+  loading: null as null | { title: string; ms: number; key: number },
 });
+
+// Pantalla de carga: solo al cambiar a una sala distinta del directorio raíz.
+// La primera vez dura más; al volver, menos, para no desesperar.
+const LOAD_FIRST_MS = 3600;
+const LOAD_AGAIN_MS = 2000;
+let lastScene = "";
+const loadedRooms = new Set<string>();
 
 // Duración de la lectura de un dibujo ASCII
 const ART_READ_MS = 1600;
@@ -466,8 +476,19 @@ const adapter: OutputAdapter = {
   showScene: (sceneId) => {
     const mySession = session;
     void printQueue.then(async () => {
-      await sleep(400);
-      if (mySession !== session) return;
+      const def = SCENES[sceneId];
+      if (def && sceneId !== lastScene && sceneId !== "HUB") {
+        const ms = loadedRooms.has(sceneId) ? LOAD_AGAIN_MS : LOAD_FIRST_MS;
+        loadedRooms.add(sceneId);
+        ui.loading = { title: def.title, ms, key: Date.now() };
+        await sleep(ms + 350); // un respiro en el 100 %
+        if (mySession !== session) return;
+        ui.loading = null;
+      } else {
+        await sleep(400);
+        if (mySession !== session) return;
+      }
+      lastScene = sceneId;
       ui.scene = sceneId;
       ui.announce = SCENES[sceneId]?.title ?? "";
     });
@@ -669,6 +690,9 @@ function restart() {
   ui.newItem = "";
   ui.scene = "";
   ui.selItem = "";
+  ui.loading = null;
+  lastScene = "";
+  loadedRooms.clear();
 
   typing.isTyping = false;
   typing.skipRequested = false;
@@ -828,7 +852,16 @@ onBeforeUnmount(() => {
               @cancel-item="ui.selItem = ''"
             />
 
-            <main v-show="!ui.scene" ref="scrollRef" class="terminal__output">
+            <!-- Pantalla de carga navideña al entrar en una sala -->
+            <LoadingScreen
+              v-if="ui.loading"
+              :key="ui.loading.key"
+              class="crt__scene"
+              :title="ui.loading.title"
+              :ms="ui.loading.ms"
+            />
+
+            <main v-show="!ui.scene && !ui.loading" ref="scrollRef" class="terminal__output">
               <transition-group name="line" tag="div">
                 <div v-for="(item, idx) in outputItems" :key="item.id">
                   <!-- Etiqueta al empezar cada turno de la terminal -->

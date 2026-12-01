@@ -1,6 +1,6 @@
 {
   "id": "navidad-2026-terminal",
-  "version": "10.1.0",
+  "version": "10.2.0",
   "context": {
     "vars": {
       "attitude": "",
@@ -2750,25 +2750,6 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "Se abre la carpeta /SALON",
-          "delayMs": 0,
-          "picture": "folder:/SALON",
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "El regalo lleva una etiqueta: «PIEZA 1 DE 3».\nQué sutil, noviembre.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
           "text": "{roomQuip}",
           "delayMs": 0,
           "when": {
@@ -3357,25 +3338,6 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "Se abre la carpeta /COCINA",
-          "delayMs": 0,
-          "picture": "folder:/COCINA",
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "/COCINA. Huele a galletas recién hechas.\nY un poco a cable quemado, pero eso es normal.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
           "text": "{roomQuip}",
           "delayMs": 0,
           "when": {
@@ -3832,25 +3794,6 @@
       "id": "PAPELERA",
       "type": "sequence",
       "lines": [
-        {
-          "text": "Se abre la carpeta /PAPELERA",
-          "delayMs": 0,
-          "picture": "folder:/PAPELERA",
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "/PAPELERA. Aquí acaba todo lo que se borra.\nArchivos, fotos, cartas a Papá Noel sin respuesta…",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
         {
           "text": "{roomQuip}",
           "delayMs": 0,
