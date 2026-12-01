@@ -80,6 +80,14 @@ body {
 .ill-light {
   animation: ill-twinkle 1.6s ease-in-out infinite;
 }
+.ill-star-missing {
+  animation: ill-star-missing 1.4s steps(2) infinite;
+}
+@keyframes ill-star-missing {
+  50% {
+    opacity: 0.25;
+  }
+}
 .ill-star {
   animation: ill-twinkle 1.2s ease-in-out infinite;
   filter: drop-shadow(0 0 3px #ffcf40);

@@ -102,7 +102,8 @@ const SPARKS = Array.from({ length: 10 }, (_, i) => ({
     <!-- ======================= Árbol de Navidad ======================= -->
     <g v-else-if="name === 'tree'" shape-rendering="auto">
       <circle v-for="(s, i) in SPARKS" :key="'s' + i" class="pic-snow" :cx="s.x" :cy="s.y" r="1" fill="#fff" :style="{ animationDelay: s.d }" />
-      <polygon points="80,8 83,15 90,15 84,19 87,26 80,22 73,26 76,19 70,15 77,15" fill="#ffcf40" class="pic-glow" />
+      <polygon v-if="arg !== 'sin-estrella'" points="80,8 83,15 90,15 84,19 87,26 80,22 73,26 76,19 70,15 77,15" fill="#ffcf40" class="pic-glow" />
+      <polygon v-else points="80,8 83,15 90,15 84,19 87,26 80,22 73,26 76,19 70,15 77,15" fill="none" stroke="#ffcf40" stroke-width="1" stroke-dasharray="2 2" class="pic-blink" />
       <polygon points="80,22 64,44 96,44" fill="#1f8a3a" />
       <polygon points="80,34 56,62 104,62" fill="#1a7a33" />
       <polygon points="80,48 48,80 112,80" fill="#16692c" />

@@ -52,7 +52,8 @@ const LIGHTS = Array.from({ length: 18 }, (_, i) => {
 
     <!-- Árbol de Navidad -->
     <g :class="['obj', 'obj-sway', { 'obj--on': active === 'tree' }]" shape-rendering="auto">
-      <polygon points="56,26 59,33 66,33 60,37 63,44 56,40 49,44 52,37 46,33 53,33" fill="#ffcf40" class="ill-star" />
+      <!-- La estrella la tiene secuestrada Noviembre: solo queda su hueco -->
+      <polygon points="56,26 59,33 66,33 60,37 63,44 56,40 49,44 52,37 46,33 53,33" fill="none" stroke="#ffcf40" stroke-width="1" stroke-dasharray="2 2" class="ill-star-missing" />
       <polygon points="56,40 36,70 76,70" fill="#1f8a3a" />
       <polygon points="56,40 56,70 76,70" fill="#187030" />
       <polygon points="56,56 28,96 84,96" fill="#1a7a33" />
