@@ -65,15 +65,15 @@ const SPARKS = Array.from({ length: 10 }, (_, i) => ({
   <svg viewBox="0 0 160 96" class="pic" shape-rendering="crispEdges" aria-hidden="true">
     <rect width="160" height="96" fill="#0b1220" />
 
-    <!-- ======================= Nota de rescate de 2026 ======================= -->
+    <!-- ======================= Nota de rescate de Noviembre ======================= -->
     <g v-if="name === 'note'">
       <g transform="rotate(-3 80 48)" class="pic-flutter">
         <rect x="22" y="10" width="116" height="76" fill="#f1ead2" />
         <rect x="70" y="6" width="20" height="8" fill="#c9c2a0" opacity="0.8" />
         <rect x="30" y="20" width="44" height="10" fill="#ff4b55" />
         <text x="32" y="28" class="pic-t" fill="#fff">SI QUIERES</text>
-        <rect x="78" y="19" width="30" height="12" fill="#1f2b45" />
-        <text x="80" y="29" class="pic-t pic-t--big" fill="#ffcf40">2027,</text>
+        <rect x="78" y="19" width="50" height="12" fill="#1f2b45" />
+        <text x="80" y="29" class="pic-t pic-t--big" fill="#ffcf40">NAVIDAD,</text>
         <rect x="30" y="36" width="34" height="10" fill="#2fe06a" />
         <text x="32" y="44" class="pic-t" fill="#0b1220">BUSCA</text>
         <rect x="68" y="35" width="16" height="12" fill="#ffcf40" />
@@ -82,7 +82,7 @@ const SPARKS = Array.from({ length: 10 }, (_, i) => ({
         <text x="90" y="44" class="pic-t" fill="#0b1220">PIEZAS</text>
         <text x="30" y="62" class="pic-t" fill="#3a2a1a">No me iba a ir sin</text>
         <text x="30" y="71" class="pic-t" fill="#3a2a1a">un poco de drama.</text>
-        <text x="96" y="82" class="pic-t pic-t--big" fill="#c0283a">— 2026</text>
+        <text x="74" y="82" class="pic-t pic-t--big" fill="#c0283a">— NOVIEMBRE</text>
       </g>
     </g>
 
@@ -158,7 +158,7 @@ const SPARKS = Array.from({ length: 10 }, (_, i) => ({
       <text x="40" y="92" class="pic-t" fill="#ffcf40" text-anchor="middle">BREAKPOINT</text>
     </g>
 
-    <!-- ======================= Regalo: tijeras, tapa y pieza «20» ======================= -->
+    <!-- ======================= Regalo: tijeras, tapa y la estrella ======================= -->
     <g v-else-if="name === 'gift-open'">
       <rect x="56" y="52" width="48" height="34" fill="#c0283a" />
       <rect x="76" y="52" width="8" height="34" fill="#ffcf40" />
@@ -186,7 +186,7 @@ const SPARKS = Array.from({ length: 10 }, (_, i) => ({
       />
       <g class="pic-piece-up">
         <rect x="68" y="48" width="24" height="16" fill="#ffe680" class="pic-glow" />
-        <text x="80" y="61" class="pic-t pic-t--big" fill="#7a3a00" text-anchor="middle">20</text>
+        <text x="80" y="61" class="pic-emoji" text-anchor="middle">⭐</text>
       </g>
     </g>
 
@@ -229,7 +229,7 @@ const SPARKS = Array.from({ length: 10 }, (_, i) => ({
       <path d="M60 26 q4 -6 0 -12 q-4 -6 0 -12 M80 24 q4 -6 0 -12 M100 26 q4 -6 0 -12 q-4 -6 0 -12" stroke="#ffffff" stroke-width="2.5" fill="none" class="pic-steam" shape-rendering="auto" />
       <g class="pic-piece-out">
         <rect x="72" y="44" width="16" height="18" fill="#ffe680" class="pic-glow" />
-        <text x="80" y="59" class="pic-t pic-t--big" fill="#7a3a00" text-anchor="middle">7</text>
+        <text x="80" y="59" class="pic-emoji" text-anchor="middle">✨</text>
         <rect x="88" y="46" width="20" height="14" fill="#c8202f" />
         <rect x="92" y="50" width="4" height="4" fill="#f4f4f4" /><rect x="100" y="50" width="4" height="4" fill="#f4f4f4" />
       </g>
@@ -265,7 +265,7 @@ const SPARKS = Array.from({ length: 10 }, (_, i) => ({
       <rect x="20" y="70" width="40" height="18" fill="#7a808c" />
       <g class="pic-piece-show">
         <rect x="30" y="58" width="20" height="14" fill="#ffe680" class="pic-glow" />
-        <text x="40" y="70" class="pic-t pic-t--big" fill="#7a3a00" text-anchor="middle">2</text>
+        <text x="40" y="70" class="pic-emoji" text-anchor="middle">🔔</text>
       </g>
       <g class="pic-cat-move">
         <ellipse cx="40" cy="58" rx="16" ry="13" fill="#e08a3a" />
@@ -304,8 +304,8 @@ const SPARKS = Array.from({ length: 10 }, (_, i) => ({
       <path d="M62 44 V30 a18 18 0 0 1 36 0 V44" stroke="#c9a14a" stroke-width="7" fill="none" shape-rendering="auto" />
       <rect x="52" y="42" width="56" height="40" fill="#ffcf40" />
       <rect x="77" y="54" width="6" height="14" fill="#7a5a10" />
-      <rect x="62" y="84" width="36" height="10" fill="#ff4b55" />
-      <text x="80" y="92" class="pic-t" fill="#fff" text-anchor="middle">2027</text>
+      <rect x="56" y="84" width="48" height="10" fill="#ff4b55" />
+      <text x="80" y="92" class="pic-t" fill="#fff" text-anchor="middle">NAVIDAD</text>
       <text x="80" y="12" class="pic-t pic-blink" fill="#ff4b55" text-anchor="middle">ACCESO DENEGADO</text>
     </g>
 
@@ -330,8 +330,8 @@ const SPARKS = Array.from({ length: 10 }, (_, i) => ({
       <text x="80" y="54" class="pic-t pic-t--big pic-granted" fill="#16692c" text-anchor="middle">ACCESO CONCEDIDO</text>
     </g>
 
-    <!-- ======================= «2027» con fuegos artificiales ======================= -->
-    <g v-else-if="name === 'y2027'">
+    <!-- ======================= «NAVIDAD» con fuegos artificiales ======================= -->
+    <g v-else-if="name === 'navidad'">
       <g v-for="(s, i) in SPARKS" :key="'f' + i" class="pic-firework" :style="{ animationDelay: s.d }" shape-rendering="auto">
         <circle :cx="s.x" :cy="s.y" r="6" fill="none" :stroke="s.c" stroke-width="1.5" stroke-dasharray="2 2" />
       </g>
@@ -349,17 +349,17 @@ const SPARKS = Array.from({ length: 10 }, (_, i) => ({
           :style="{ '--dx': r.dx, '--dy': r.dy, animationDelay: `${b.d}s` }"
         />
       </g>
-      <text x="80" y="66" class="pic-t pic-year" text-anchor="middle">2027</text>
+      <text x="80" y="62" class="pic-t pic-year" text-anchor="middle">NAVIDAD</text>
     </g>
 
-    <!-- ======================= El fantasma de 2026 ======================= -->
+    <!-- ======================= El fantasma de Noviembre ======================= -->
     <g v-else-if="name === 'ghost'" class="pic-ghost" shape-rendering="auto">
       <path d="M52 84 V44 Q52 14 80 14 Q108 14 108 44 V84 L100 76 L92 84 L84 76 L76 84 L68 76 L60 84 Z" fill="#d8d2f0" />
       <ellipse cx="70" cy="44" rx="5" ry="7" fill="#1c2130" />
       <ellipse cx="90" cy="44" rx="5" ry="7" fill="#1c2130" />
       <ellipse cx="80" cy="62" rx="8" ry="5" fill="#1c2130" />
       <rect x="64" y="22" width="32" height="10" fill="#7a5ac8" />
-      <text x="80" y="30" class="pic-t" fill="#fff" text-anchor="middle">2026</text>
+      <text x="80" y="30" class="pic-t" fill="#fff" text-anchor="middle">NOV</text>
     </g>
   </svg>
 </template>
@@ -505,8 +505,13 @@ const SPARKS = Array.from({ length: 10 }, (_, i) => ({
   transform-origin: 50% 50%;
   animation: pic-firework 1.6s ease-out infinite;
 }
+.pic-emoji {
+  font-size: 12px;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  font-weight: 400;
+}
 .pic-year {
-  font-size: 46px;
+  font-size: 30px;
   fill: #ffcf40;
   filter: drop-shadow(0 0 6px #ffcf40);
   animation: pic-pop 0.8s cubic-bezier(0.2, 1.6, 0.4, 1) both;

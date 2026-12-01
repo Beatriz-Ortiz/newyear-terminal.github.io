@@ -1,6 +1,6 @@
-# 🎄 Terminal Navideña 2027 ✨
+# 🎄 Terminal Navideña 2026 ✨
 
-Una terminal interactiva (y bastante sarcástica) con aspecto de monitor CRT de los 80 en Nochebuena, que te guía por una historia llena de bromas y sustos falsos para desplegar el año nuevo 2027.
+Una terminal interactiva (y bastante sarcástica) con aspecto de monitor CRT de los 80 en Nochebuena, que te guía por una historia llena de bromas y sustos falsos para instalar la Navidad 2026 (Noviembre no se quiere ir y la ha secuestrado).
 
 **▶️ Demo:** https://beatriz-ortiz.github.io/newyear-terminal.github.io/
 
@@ -10,7 +10,7 @@ Una terminal interactiva (y bastante sarcástica) con aspecto de monitor CRT de 
 - 🎄 **Ambiente navideño**: guirnalda de bombillas, nieve cayendo y una ramita de acebo
 - 💬 **Ritmo de conversación**: la terminal "piensa", teclea a velocidad humana y te deja leer
 - 🎭 **Historia con decisiones** basada en una máquina de estados; tu actitud cambia el análisis y el final
-- 🗺️ **Aventura gráfica**: cada sala es una escena ilustrada en pixel art con objetos que se pueden pulsar (Mirar, Coger, Hablar…). Para usar algo del inventario, elígelo y pulsa dónde usarlo. Recupera las tres piezas de 2027 (con pistas si te atascas)
+- 🗺️ **Aventura gráfica**: cada sala es una escena ilustrada en pixel art con objetos que se pueden pulsar (Mirar, Coger, Hablar…). Para usar algo del inventario, elígelo y pulsa dónde usarlo. Recupera las tres piezas de la Navidad (la estrella, el cascabel y el espíritu navideño) (con pistas si te atascas)
 - 🖼️ **Ilustraciones en pixel art animadas** en los momentos clave (el bug, el regalo, el horno, el gato, el candado…)
 - 💥 **Sustos falsos**: alarmas, glitches, temblores, apagones y una explosión a pantalla completa
 - 🔊 **Sonido sintetizado** (Web Audio, sin archivos): teclas, pitidos, explosión y *Jingle Bells*
@@ -106,4 +106,4 @@ Este proyecto es de código abierto y está disponible bajo la [licencia MIT](LI
 
 ---
 
-_¡Feliz Año Nuevo 2027! 🎊_
+_¡Feliz Navidad! 🎄_
