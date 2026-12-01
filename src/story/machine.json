@@ -1,6 +1,6 @@
 {
   "id": "navidad-2026-terminal",
-  "version": "10.2.0",
+  "version": "10.3.0",
   "context": {
     "vars": {
       "attitude": "",
@@ -2808,9 +2808,9 @@
           }
         },
         {
-          "text": "Un árbol de Navidad con bolas de colores que parpadean y una estrella dorada.",
+          "text": "Un árbol de Navidad con bolas de colores que parpadean. Arriba, el hueco vacío de la estrella.",
           "delayMs": 0,
-          "picture": "tree",
+          "picture": "tree:sin-estrella",
           "when": {
             "notVars": {
               "bugDone": "1"
