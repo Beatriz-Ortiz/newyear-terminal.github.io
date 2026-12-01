@@ -13,7 +13,7 @@ const DOORS = [
 
 <template>
   <svg viewBox="0 0 320 180" class="ill" shape-rendering="crispEdges" role="img"
-    aria-label="Directorio raíz: puertas del salón, la cocina, la papelera y 2027, y la terminal NAVIDAD-OS">
+    aria-label="Directorio raíz: puertas del salón, la cocina, la papelera y la Navidad, y la terminal NAVIDAD-OS">
     <!-- Pared con paneles, techo y guirnalda -->
     <rect width="320" height="140" fill="#1d2840" />
     <rect v-for="i in 16" :key="'w' + i" :x="(i - 1) * 20" y="12" width="1" height="124" fill="#243250" />
@@ -57,7 +57,7 @@ const DOORS = [
       <rect :x="d.x + 2" y="135" width="40" height="2" fill="#ffe9a8" opacity="0.35" class="ill-lamp" />
     </g>
 
-    <!-- Puerta de /2027: metálica, con cadenas y candado -->
+    <!-- Puerta de /NAVIDAD: metálica, con cadenas y candado -->
     <g :class="['obj', 'obj-rattle', { 'obj--on': active === 'door' }]">
       <rect x="256" y="40" width="52" height="96" fill="#20242c" />
       <rect x="260" y="44" width="44" height="92" fill="#5b6472" />
@@ -70,7 +70,7 @@ const DOORS = [
       <path d="M276 86 v-6 a6 6 0 0 1 12 0 v6" stroke="#c9a14a" stroke-width="3" fill="none" shape-rendering="auto" />
       <rect x="281" y="91" width="2" height="6" fill="#5a4410" />
       <rect x="258" y="26" width="48" height="12" fill="#ff4b55" class="ill-alarm" />
-      <text x="282" y="35" class="ill-label ill-label--light" text-anchor="middle">2027</text>
+      <text x="282" y="35" class="ill-label ill-label--light" text-anchor="middle">NAVIDAD</text>
     </g>
 
     <!-- Terminal NAVIDAD-OS sobre una mesa -->

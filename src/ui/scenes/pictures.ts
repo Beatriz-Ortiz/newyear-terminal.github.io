@@ -20,7 +20,7 @@ export const PICTURE_MS: Record<string, number> = {
   skull: 2000,
   lock: 1800,
   "lock-open": 2400,
-  y2027: 2600,
+  navidad: 2600,
   ghost: 2600,
 };
 

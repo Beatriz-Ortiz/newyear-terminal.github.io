@@ -74,9 +74,9 @@ const PAPERS = [
         </g>
         <polygon points="58,46 62,46 60,48" fill="#c0283a" />
         <path d="M46 46 h-8 M46 48 h-7 M74 46 h8 M74 48 h7" stroke="#f4f4f4" stroke-width="1" />
-        <!-- La pieza «2», asomando entre las patas -->
+        <!-- El cascabel, asomando entre las patas -->
         <rect x="51" y="68" width="18" height="12" fill="#ffe680" class="ill-glow" />
-        <text x="60" y="78" class="ill-piece ill-piece--small" text-anchor="middle" style="font-size: 11px">2</text>
+        <text x="60" y="78" class="ill-piece ill-piece--emoji" text-anchor="middle" style="font-size: 9px">🔔</text>
         <ellipse cx="50" cy="74" rx="4" ry="3" fill="#e08a3a" />
         <ellipse cx="70" cy="74" rx="4" ry="3" fill="#e08a3a" />
       </g>

@@ -1,4 +1,4 @@
-<!-- /COCINA: bandeja de galletas, cajón y horno con la pieza «7» -->
+<!-- /COCINA: bandeja de galletas, cajón y horno con el espíritu navideño -->
 <script setup lang="ts">
 import type { Condition } from "../../runner/TerminalStoryRunner";
 import { GARLAND } from "./SceneBits";
@@ -85,10 +85,10 @@ const COOKIES = [
       <rect x="228" y="84" width="60" height="38" class="ill-oven" fill="#ff8a2a" />
       <rect x="232" y="116" width="52" height="2" fill="#5a2a10" />
       <rect x="228" y="84" width="14" height="38" fill="#ffffff" opacity="0.08" />
-      <!-- La pieza «7», brillando dentro -->
+      <!-- El espíritu navideño, brillando dentro -->
       <g v-if="check({ notItems: ['p7'] })">
         <rect x="250" y="96" width="16" height="18" fill="#ffe680" class="ill-glow" />
-        <text x="258" y="111" class="ill-piece" text-anchor="middle">7</text>
+        <text x="258" y="109" class="ill-piece ill-piece--emoji" text-anchor="middle">✨</text>
       </g>
       <g v-else>
         <rect x="246" y="108" width="6" height="5" fill="#2a1208" />

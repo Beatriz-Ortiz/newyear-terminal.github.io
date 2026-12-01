@@ -55,7 +55,7 @@ type PictureItem = {
 };
 type OutputItem = LineItem | CmdItem | BlankItem | NoticeItem | PictureItem;
 
-const PROMPT = "tú@newyear:~$"; // prompt de las respuestas del usuario
+const PROMPT = "tú@navidad:~$"; // prompt de las respuestas del usuario
 
 // Catálogo de objetos de la aventura (nombre e icono)
 const ITEMS = ((machine as unknown as Machine).items ?? {}) as Record<
@@ -734,7 +734,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="room">
-    <h1 class="sr-only">Terminal navideña 2027</h1>
+    <h1 class="sr-only">Terminal navideña 2026</h1>
 
     <!-- Nieve cayendo en la habitación, detrás del monitor -->
     <div class="snow" aria-hidden="true">
@@ -810,7 +810,7 @@ onBeforeUnmount(() => {
           <div class="crt__content">
             <!-- Barra de estado en vídeo inverso -->
             <div class="status" aria-hidden="true">
-              <span>NAVIDAD-OS v20.27</span>
+              <span>NAVIDAD-OS v20.26</span>
               <span class="status__mid">TTY1 · 9600 BAUDIOS</span>
               <span>❄ {{ clock }}</span>
             </div>
@@ -990,7 +990,7 @@ onBeforeUnmount(() => {
         <div class="panel">
           <div class="panel__badge">
             <span class="panel__brand">NOCHEBUENA</span>
-            <span class="panel__model">Terminal navideña · Mod. 2027</span>
+            <span class="panel__model">Terminal navideña · Mod. 2026</span>
           </div>
 
           <div class="panel__controls">
