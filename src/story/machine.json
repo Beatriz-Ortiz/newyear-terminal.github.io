@@ -1,6 +1,6 @@
 {
   "id": "navidad-2026-terminal",
-  "version": "10.0.0",
+  "version": "10.1.0",
   "context": {
     "vars": {
       "attitude": "",
@@ -378,7 +378,7 @@
           "delayMs": 0
         },
         {
-          "text": "Esa lista que escribes cada diciembre\ny que acaba igual: con calcetines.",
+          "text": "Esa lista que escribes cada diciembre\ny que acaba igual: con un pijama de renos.",
           "delayMs": 0
         }
       ],
@@ -403,13 +403,13 @@
         },
         {
           "id": "lang",
-          "label": "🧦 Calcetines (ya me he rendido)",
+          "label": "👕 Un pijama (ya me he rendido)",
           "to": "PROP_LANG",
           "actions": [
             {
               "type": "setVar",
               "key": "propFinal",
-              "value": "Calcetines. Concedido. Te van a llegar once pares.\nNo preguntes de quién. Todos son de tu tía."
+              "value": "Un pijama. Concedido. Te van a llegar once.\nTodos con renos. Todos de tu tía."
             }
           ]
         },
@@ -467,7 +467,7 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "¿Calcetines? ¿Voluntariamente?",
+          "text": "¿Un pijama? ¿Voluntariamente?",
           "delayMs": 0
         },
         {
@@ -479,7 +479,7 @@
           "delayMs": 0
         },
         {
-          "text": "Ánimo. Por lo menos vas a tener los pies calentitos. Y el alma un poco rota.",
+          "text": "Ánimo. Por lo menos vas a ir calentito. Y el alma un poco rota.",
           "delayMs": 0
         }
       ],
@@ -517,7 +517,7 @@
           "delayMs": 0
         },
         {
-          "text": "Bueno, la segunda. La primera fue el gato.\nYa lo conocerás. Spoiler: no le vas a caer bien.",
+          "text": "Bueno, la segunda. La primera se quedó dormida a mitad de la conversación.\nEnvidia sana.",
           "delayMs": 0
         }
       ],
@@ -755,7 +755,7 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "Culpando a:\n- Internet\n- Trump\n- El gato\n- Mercurio retrógrado",
+          "text": "Culpando a:\n- Internet\n- Trump\n- Tu cuñado\n- Mercurio retrógrado",
           "delayMs": 0
         },
         {
@@ -763,7 +763,7 @@
           "delayMs": 0
         },
         {
-          "text": "Por cierto, el gato ha presentado una queja formal.",
+          "text": "Por cierto, tu cuñado ya ha dicho que él lo habría arreglado antes.",
           "delayMs": 0
         }
       ],
@@ -1109,12 +1109,12 @@
         },
         {
           "id": "cat",
-          "label": "🐈 Al gato",
+          "label": "📞 Al servicio técnico",
           "actions": [
             {
               "type": "setVar",
               "key": "fr",
-              "value": "El gato ha leído la notificación.\nY la ha ignorado. Como siempre."
+              "value": "Su llamada es muy importante para nosotros.\nLe atenderemos en un plazo de cuatro a seis Navidades."
             }
           ],
           "to": "FORM_EMERGENCY_R"
@@ -1379,12 +1379,12 @@
         },
         {
           "id": "cat",
-          "label": "🐱 Dibujar un gato",
+          "label": "🖍️ Hacer un garabato",
           "actions": [
             {
               "type": "setVar",
               "key": "fr",
-              "value": "Aceptado. Es la firma más legal que he visto hoy.\nEl gato de la papelera dice que se parece a él. Está emocionado."
+              "value": "Aceptado. Es la firma más legal que he visto hoy.\nParece un reno. O una lavadora. Arte moderno."
             }
           ],
           "to": "FORM_SIGN_R"
@@ -1517,7 +1517,7 @@
             {
               "type": "setVar",
               "key": "fr",
-              "value": "Respeto.\nTu queja queda archivada en la papelera. Al lado del gato."
+              "value": "Respeto.\nTu queja queda archivada en la carpeta «Cosas que no voy a leer»."
             }
           ],
           "to": "FORM_BONUS_R"
@@ -1585,7 +1585,7 @@
           "delayMs": 0
         },
         {
-          "text": "Añadiendo un poco de caos…\nY gatos. Muchos gatos.",
+          "text": "Añadiendo un poco de caos…\nY purpurina. Mucha purpurina. No sale nunca.",
           "delayMs": 0
         },
         {
@@ -1653,7 +1653,7 @@
           "delayMs": 0
         },
         {
-          "text": "No pasa nada. Yo tampoco confío en mí. Tengo bugs en el árbol.",
+          "text": "No pasa nada. Yo tampoco confío en mí. Tengo bugs hasta en el salvapantallas.",
           "delayMs": 0
         }
       ],
@@ -1772,7 +1772,7 @@
           "delayMs": 0
         },
         {
-          "text": "Te guío desde aquí. Con cariño.\nY con bastante sarcasmo.",
+          "text": "Te guío desde aquí.\nMás que nada para que no rompas nada.",
           "delayMs": 0
         },
         {
@@ -4909,7 +4909,7 @@
           ]
         },
         {
-          "text": "¡¡Feliz Navidad!!\nY ya puestos, feliz 2027.\nY recuerda: se aceptan propinas. Y turrones.",
+          "text": "¡¡Feliz Navidad!! 🎄\nQue la cena salga rica, que el cuñado hable poco\ny que te toque algo mejor que un pijama de renos.\n\nY recuerda: se aceptan propinas. Y turrones.",
           "delayMs": 0
         }
       ],
