@@ -1,6 +1,6 @@
 {
   "id": "navidad-2026-terminal",
-  "version": "11.0.0",
+  "version": "11.1.0",
   "context": {
     "vars": {
       "attitude": "",
@@ -377,11 +377,11 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "Siguiente paso del protocolo: la carta a Papá Noel.",
+          "text": "Siguiente paso del protocolo: la carta a los Reyes Magos.",
           "delayMs": 0
         },
         {
-          "text": "Esa lista que escribes cada diciembre\ny que acaba igual: con un pijama de renos.",
+          "text": "Papá Noel ya pasó y mira lo que te dejó.\nEsta es tu segunda oportunidad. No la desperdicies.",
           "delayMs": 0
         }
       ],
@@ -390,7 +390,7 @@
     {
       "id": "PROPOSITOS_MENU",
       "type": "choice",
-      "prompt": "Venga, sincérate. ¿Qué le pides a Papá Noel este año?",
+      "prompt": "Venga, sincérate. ¿Qué les pides a los Reyes Magos este año?",
       "choices": [
         {
           "id": "gym",
@@ -400,7 +400,7 @@
             {
               "type": "setVar",
               "key": "propFinal",
-              "value": "Una consola. Papá Noel dice que vale,\npero que primero recojas tu cuarto. Desde 2019."
+              "value": "Una consola. Melchor dice que vale. Gaspar, que ya veremos.\nBaltasar, que primero recojas tu cuarto. Desde 2019."
             }
           ]
         },
@@ -412,19 +412,19 @@
             {
               "type": "setVar",
               "key": "propFinal",
-              "value": "Un pijama. Concedido. Te van a llegar once.\nTodos con renos. Todos de tu tía."
+              "value": "Un pijama. Concedido. Te van a llegar once.\nTodos con camellos. Todos de tu tía."
             }
           ]
         },
         {
           "id": "sleep",
-          "label": "😴 Dormir hasta Reyes",
+          "label": "😴 Dormir hasta el 6 de enero",
           "to": "PROP_SLEEP",
           "actions": [
             {
               "type": "setVar",
               "key": "propFinal",
-              "value": "Dormir hasta Reyes. Empieza esta noche.\nBueno, cuando termines de hablar con una terminal a estas horas."
+              "value": "Dormir hasta el 6 de enero. Empieza esta noche.\nBueno, cuando termines de hablar con una terminal a estas horas."
             }
           ]
         },
@@ -436,7 +436,7 @@
             {
               "type": "setVar",
               "key": "propFinal",
-              "value": "Nada. Papá Noel ha llorado de la emoción.\nY te ha dejado carbón igualmente. Por chulo."
+              "value": "Nada. Los tres Reyes han llorado de la emoción.\nY te van a dejar carbón igualmente. Por ir de sobrado."
             }
           ]
         }
@@ -451,7 +451,7 @@
           "delayMs": 0
         },
         {
-          "text": "Dato: los elfos llevan desde agosto montando consolas.",
+          "text": "Dato: los pajes llevan desde agosto montando consolas.",
           "delayMs": 0
         },
         {
@@ -459,7 +459,7 @@
           "delayMs": 0
         },
         {
-          "text": "Te reservo plaza en el sofá. Para el 25. Y el 26. Y el 27.",
+          "text": "Te reservo plaza en el sofá. Para el 6. Y el 7. Y el 8.\nLo de volver al trabajo ya lo hablamos.",
           "delayMs": 0
         }
       ],
@@ -3317,7 +3317,7 @@
           "delayMs": 0
         },
         {
-          "text": "Las IA modernas escriben poemas y pintan cuadros.\nYo hago bromas sobre tu carta a Papá Noel. Cada cual con su talento.",
+          "text": "Las IA modernas escriben poemas y pintan cuadros.\nYo hago bromas sobre tu carta a los Reyes. Cada cual con su talento.",
           "delayMs": 0
         }
       ],
@@ -4608,7 +4608,7 @@
           "delayMs": 0
         },
         {
-          "text": "Ah, y tu carta a Papá Noel, que no se me olvida:",
+          "text": "Ah, y tu carta a los Reyes Magos, que no se me olvida:",
           "delayMs": 0
         },
         {
