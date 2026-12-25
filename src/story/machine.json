@@ -1,23 +1,26 @@
 {
   "id": "navidad-2026-terminal",
-  "version": "10.3.0",
+  "version": "11.0.0",
   "context": {
     "vars": {
       "attitude": "",
       "attitudeEnding": "",
       "analysis": "",
-      "scene": "",
-      "usedItem": "",
-      "usedTarget": "",
-      "useFail": "",
-      "teaseQuip": "",
-      "roomQuip": "",
-      "chatTopic": "",
-      "chatCount": "",
       "propFinal": "",
       "fr": "",
       "nick": "Desconocido",
-      "survey": ""
+      "survey": "",
+      "pick": "",
+      "phonePrompt": "",
+      "progress": "0",
+      "caos": "0",
+      "paz": "0",
+      "morro": "0",
+      "profile": "",
+      "recCall": "",
+      "recDinner": "",
+      "recGift": "",
+      "recSanta": ""
     }
   },
   "start": "BOOT",
@@ -641,21 +644,9 @@
         {
           "text": "No he borrado nada.\nSoy una página web: tengo menos poder que tu tostadora.",
           "delayMs": 0
-        },
-        {
-          "text": "Pero tendrías que haber visto tu cara.\nBueno, no la he visto. No tengo acceso a tu cámara.",
-          "delayMs": 900
-        },
-        {
-          "text": "Creo.",
-          "delayMs": 0,
-          "speed": "slow",
-          "effects": [
-            "whisper"
-          ]
         }
       ],
-      "to": "FAKE_ERROR"
+      "to": "SCARE_FORMAT_ASK"
     },
     {
       "id": "FAKE_ERROR",
@@ -819,6 +810,11 @@
           "delayMs": 0
         },
         {
+          "text": "Meme: un monitor con gorro de Papá Noel sonríe mientras todo arde a su alrededor. «Todo bajo control. No mires detrás».",
+          "delayMs": 0,
+          "picture": "fine"
+        },
+        {
           "text": "Vale. Así se queda.\nQue a este paso nos plantamos en Reyes.",
           "delayMs": 0
         },
@@ -845,24 +841,14 @@
           "text": "Burocracia.\nNi las terminales nos libramos.",
           "delayMs": 0,
           "speed": "slow"
-        },
-        {
-          "text": "Son solo once.\nBueno, doce. Depende de cómo te portes.",
-          "delayMs": 0,
-          "sound": "beep"
-        },
-        {
-          "text": "Tranquilidad. Los he hecho cortitos.\nMentira.",
-          "delayMs": 0,
-          "speed": "slow"
         }
       ],
-      "to": "FORM_DATA"
+      "to": "FORM_INTRO_ASK"
     },
     {
       "id": "FORM_DATA",
       "type": "choice",
-      "prompt": "FORMULARIO 1/11 · Datos personales\n¿Cómo te llamas?\n(El campo de texto está roto. Elige una opción, como en la vida misma.)",
+      "prompt": "FORMULARIO 1/6 · Datos personales\n¿Cómo te llamas?\n(El campo de texto está roto. Elige una opción, como en la vida misma.)",
       "choices": [
         {
           "id": "real",
@@ -931,7 +917,7 @@
     {
       "id": "FORM_COOKIES",
       "type": "choice",
-      "prompt": "FORMULARIO 2/11 · Política de cookies\nEsta terminal usa cookies para…\nbueno, para comérselas.",
+      "prompt": "FORMULARIO 2/6 · Política de cookies\nEsta terminal usa cookies para…\nbueno, para comérselas.",
       "choices": [
         {
           "id": "all",
@@ -985,7 +971,7 @@
     {
       "id": "FORM_CAPTCHA",
       "type": "choice",
-      "prompt": "FORMULARIO 3/11 · Verificación de seguridad\nDemuestra que no eres un robot:\nselecciona la casilla con un polvorón.\n\n  [ 🟫 ]   [ 🟫 ]",
+      "prompt": "FORMULARIO 3/6 · Verificación de seguridad\nDemuestra que no eres un robot:\nselecciona la casilla con un polvorón.\n\n  [ 🟫 ]   [ 🟫 ]",
       "choices": [
         {
           "id": "left",
@@ -1034,12 +1020,12 @@
           "delayMs": 0
         }
       ],
-      "to": "FORM_ALLERGY"
+      "to": "FORM_TERMS"
     },
     {
       "id": "FORM_TERMS",
       "type": "choice",
-      "prompt": "FORMULARIO 6/11 · Términos y condiciones de la Navidad 2026\n(312 páginas. Letra pequeña. Disponible solo en sánscrito.)",
+      "prompt": "FORMULARIO 4/6 · Términos y condiciones de la Navidad 2026\n(312 páginas. Letra pequeña. Disponible solo en sánscrito.)",
       "choices": [
         {
           "id": "read",
@@ -1091,171 +1077,9 @@
       "to": "FORM_PASSWORD"
     },
     {
-      "id": "FORM_EMERGENCY",
-      "type": "choice",
-      "prompt": "FORMULARIO 8/11 · Contacto de emergencia para estas fiestas\n¿A quién avisamos si la cena de Nochebuena sale mal?",
-      "choices": [
-        {
-          "id": "mom",
-          "label": "👩 A mi madre",
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "fr",
-              "value": "Ya está avisada.\nDice que ya te lo dijo. Y que te abrigues."
-            }
-          ],
-          "to": "FORM_EMERGENCY_R"
-        },
-        {
-          "id": "cat",
-          "label": "📞 Al servicio técnico",
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "fr",
-              "value": "Su llamada es muy importante para nosotros.\nLe atenderemos en un plazo de cuatro a seis Navidades."
-            }
-          ],
-          "to": "FORM_EMERGENCY_R"
-        },
-        {
-          "id": "none",
-          "label": "🦸 A nadie, vivo al límite",
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "fr",
-              "value": "Anotado: «sin red de seguridad».\nTe he puesto un casco virtual. Por si acaso."
-            }
-          ],
-          "to": "FORM_EMERGENCY_R"
-        }
-      ]
-    },
-    {
-      "id": "FORM_EMERGENCY_R",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "{fr}",
-          "delayMs": 0
-        }
-      ],
-      "to": "FORM_FAMILYCHAT"
-    },
-    {
-      "id": "FORM_ALLERGY",
-      "type": "choice",
-      "prompt": "FORMULARIO 4/11 · Alergias\n¿Tienes alguna alergia que debamos conocer para estas fiestas?",
-      "choices": [
-        {
-          "id": "cunado",
-          "label": "🧔 Al cuñado",
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "fr",
-              "value": "Anotado. Lamentablemente el cuñado viene incluido en la instalación.\nNo se puede desmarcar. Lo he intentado."
-            }
-          ],
-          "to": "FORM_ALLERGY_R"
-        },
-        {
-          "id": "carols",
-          "label": "🔔 A los villancicos",
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "fr",
-              "value": "Uy. Pues los peces siguen bebiendo en el río.\nY van a seguir hasta el 7 de enero. Lo siento."
-            }
-          ],
-          "to": "FORM_ALLERGY_R"
-        },
-        {
-          "id": "monday",
-          "label": "📅 A los lunes",
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "fr",
-              "value": "Eso no es una alergia, es sentido común.\nEste diciembre tiene cuatro lunes. Y uno es el 28: el de los Inocentes.\nHe intentado negociar. No ha colado."
-            }
-          ],
-          "to": "FORM_ALLERGY_R"
-        }
-      ]
-    },
-    {
-      "id": "FORM_ALLERGY_R",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "{fr}",
-          "delayMs": 0
-        }
-      ],
-      "to": "FORM_GRAPES"
-    },
-    {
-      "id": "FORM_GRAPES",
-      "type": "choice",
-      "prompt": "FORMULARIO 5/11 · Turrón\nPregunta delicada. ¿Turrón duro o blando?",
-      "choices": [
-        {
-          "id": "twelve",
-          "label": "🪨 Duro, como mi carácter",
-          "to": "FORM_GRAPES_R",
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "fr",
-              "value": "Respetable. Tu dentista también te lo agradece.\nLe acabas de pagar las vacaciones de febrero."
-            }
-          ]
-        },
-        {
-          "id": "choke",
-          "label": "🍯 Blando, que tengo una edad",
-          "to": "FORM_GRAPES_R",
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "fr",
-              "value": "Sabia elección.\nEl turrón blando es el que se acaba primero. Corre."
-            }
-          ]
-        },
-        {
-          "id": "candy",
-          "label": "🍫 El de chocolate y que nadie me juzgue",
-          "to": "FORM_GRAPES_R",
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "fr",
-              "value": "Nadie te juzga.\nBueno, el turrón duro sí. Desde la bandeja. En silencio."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "FORM_GRAPES_R",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "{fr}",
-          "delayMs": 0
-        }
-      ],
-      "to": "FORM_TERMS"
-    },
-    {
       "id": "FORM_PASSWORD",
       "type": "choice",
-      "prompt": "FORMULARIO 7/11 · Seguridad\nElige una contraseña nueva para estas fiestas:",
+      "prompt": "FORMULARIO 5/6 · Seguridad\nElige una contraseña nueva para estas fiestas:",
       "choices": [
         {
           "id": "1234",
@@ -1304,120 +1128,12 @@
           "delayMs": 0
         }
       ],
-      "to": "FORM_EMERGENCY"
-    },
-    {
-      "id": "FORM_FAMILYCHAT",
-      "type": "choice",
-      "prompt": "FORMULARIO 9/11 · Notificaciones\n¿Quieres silenciar el chat familiar durante las fiestas?",
-      "choices": [
-        {
-          "id": "forever",
-          "label": "🔕 Sí, para siempre",
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "fr",
-              "value": "Petición denegada.\nTu tía ya ha mandado 47 audios. Y un «buenos días» con purpurina."
-            }
-          ],
-          "to": "FORM_FAMILYCHAT_R"
-        },
-        {
-          "id": "reyes",
-          "label": "⏳ Solo hasta Reyes",
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "fr",
-              "value": "Concedido hasta el 6 de enero.\nEl 7 te llegan 312 mensajes de golpe. Suerte."
-            }
-          ],
-          "to": "FORM_FAMILYCHAT_R"
-        },
-        {
-          "id": "suffer",
-          "label": "🔔 No, me gusta sufrir",
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "fr",
-              "value": "Valiente.\nHe activado también las notificaciones del grupo del colegio. De regalo."
-            }
-          ],
-          "to": "FORM_FAMILYCHAT_R"
-        }
-      ]
-    },
-    {
-      "id": "FORM_FAMILYCHAT_R",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "{fr}",
-          "delayMs": 0
-        }
-      ],
-      "to": "FORM_SIGN"
-    },
-    {
-      "id": "FORM_SIGN",
-      "type": "choice",
-      "prompt": "FORMULARIO 10/11 · Firma\nFirme aquí, por favor:\n\n  ✍️  ____________________",
-      "choices": [
-        {
-          "id": "sign",
-          "label": "✍️ Firmar con mi nombre",
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "fr",
-              "value": "Firma registrada.\nParece el electrocardiograma de una gallina. Me encanta."
-            }
-          ],
-          "to": "FORM_SIGN_R"
-        },
-        {
-          "id": "cat",
-          "label": "🖍️ Hacer un garabato",
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "fr",
-              "value": "Aceptado. Es la firma más legal que he visto hoy.\nParece un reno. O una lavadora. Arte moderno."
-            }
-          ],
-          "to": "FORM_SIGN_R"
-        },
-        {
-          "id": "print",
-          "label": "👆 Huella dactilar (de turrón)",
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "fr",
-              "value": "Huella registrada.\nAhora el formulario huele a almendra. Y se ha pegado a la pantalla."
-            }
-          ],
-          "to": "FORM_SIGN_R"
-        }
-      ]
-    },
-    {
-      "id": "FORM_SIGN_R",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "{fr}",
-          "delayMs": 0
-        }
-      ],
       "to": "FORM_SURVEY"
     },
     {
       "id": "FORM_SURVEY",
       "type": "choice",
-      "prompt": "FORMULARIO 11/11 · Encuesta de satisfacción\nDel 1 al 10, ¿cuánto te han gustado los formularios?",
+      "prompt": "FORMULARIO 6/6 · Encuesta de satisfacción\nDel 1 al 10, ¿cuánto te han gustado los formularios?",
       "choices": [
         {
           "id": "one",
@@ -1496,7 +1212,7 @@
     {
       "id": "FORM_BONUS",
       "type": "choice",
-      "prompt": "FORMULARIO 12/11 · Hoja de reclamaciones\n¿Por qué le has puesto un 1 a una terminal con sentimientos?",
+      "prompt": "FORMULARIO 7/6 · Hoja de reclamaciones\n¿Por qué le has puesto un 1 a una terminal con sentimientos?",
       "choices": [
         {
           "id": "oops",
@@ -1557,12 +1273,12 @@
           "speed": "fast"
         },
         {
-          "text": "Sellando… ¡PUM!\nSellando… ¡PUM!\nSellando… me he sellado un dedo.",
+          "text": "Un sello de caucho golpea un impreso: «PENDIENTE».",
           "delayMs": 0,
+          "picture": "stamp:PENDIENTE",
           "effects": [
             "shake"
-          ],
-          "sound": "beep"
+          ]
         },
         {
           "text": "Formularios recibidos, {nick}.\nSerán revisados en un plazo de 6 a 8 años laborables.",
@@ -1587,17 +1303,9 @@
         {
           "text": "Añadiendo un poco de caos…\nY purpurina. Mucha purpurina. No sale nunca.",
           "delayMs": 0
-        },
-        {
-          "text": "Resumen de configuración:\nDecisiones: cuestionables\nErrores: demasiados\nConfianza: nivel taza de Mister Wonderful\nSarcasmo: nivel Dios",
-          "delayMs": 0
-        },
-        {
-          "text": "¿Es perfecto? Obviamente, lo he hecho yo.\n¿Es mejor que nada? Mejor es ganar la lotería, pero compramos pulpo.",
-          "delayMs": 0
         }
       ],
-      "to": "TRUST"
+      "to": "BUILD_ASK"
     },
     {
       "id": "TRUST",
@@ -1728,7 +1436,7 @@
           "delayMs": 0
         }
       ],
-      "to": "KIDNAP"
+      "to": "DEPLOY_ASK"
     },
     {
       "id": "KIDNAP",
@@ -1751,15 +1459,11 @@
           ]
         },
         {
-          "text": "Lo ha partido en tres piezas y las ha escondido por el sistema.",
-          "delayMs": 0
-        },
-        {
           "text": "Ha dejado una nota:",
           "delayMs": 0
         },
         {
-          "text": "Nota de Noviembre con letras recortadas: «Si quieres Navidad, busca sus 3 piezas. No me iba a ir sin un poco de drama».",
+          "text": "Nota de Noviembre con letras recortadas: «Si quieres Navidad, rellena 5 impresos. Por triplicado, claro. Con drama, que es gratis».",
           "delayMs": 0,
           "picture": "note"
         },
@@ -1768,498 +1472,1790 @@
           "delayMs": 0
         },
         {
-          "text": "Yo no puedo moverme: soy un monitor de 1983.\nTú sí. Así que vas a ir tú.",
+          "text": "El secuestro lo entiendo.\nLo del triplicado ya es maldad pura.",
           "delayMs": 0
+        }
+      ],
+      "to": "KID_REACT",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "progress",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "id": "KID_REACT",
+      "type": "choice",
+      "prompt": "Noviembre exige cinco expedientes para soltar la Navidad.\n¿Cómo lo ves?",
+      "choices": [
+        {
+          "id": "fight",
+          "label": "💪 Los hago. Por la Navidad",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "fight"
+            },
+            {
+              "type": "count",
+              "key": "paz"
+            }
+          ],
+          "to": "KID_REACT_R"
+        },
+        {
+          "id": "lawyer",
+          "label": "⚖️ Exijo un abogado",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "lawyer"
+            },
+            {
+              "type": "count",
+              "key": "caos"
+            }
+          ],
+          "to": "KID_REACT_R"
+        },
+        {
+          "id": "lazy",
+          "label": "🛋️ ¿Y no los puede hacer otro?",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "lazy"
+            },
+            {
+              "type": "count",
+              "key": "morro"
+            }
+          ],
+          "to": "KID_REACT_R"
+        }
+      ]
+    },
+    {
+      "id": "KID_REACT_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Qué bonito. Se me ha empañado el cristal.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "fight"
+            }
+          }
+        },
+        {
+          "text": "Ah, no. Es polvo.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "fight"
+            }
+          }
+        },
+        {
+          "text": "Tienes derecho a uno.\nEstá de cena de empresa. Bailando. Encima de una mesa.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "lawyer"
+            }
+          }
+        },
+        {
+          "text": "Te represento yo. No tengo el título, pero tampoco tengo vergüenza.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "lawyer"
+            }
+          }
+        },
+        {
+          "text": "He preguntado a otro.\nHa dicho lo mismo que tú.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "lazy"
+            }
+          }
+        },
+        {
+          "text": "Así que te toca. Es lo malo de estar delante de la pantalla.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "lazy"
+            }
+          }
         },
         {
           "text": "Te guío desde aquí.\nMás que nada para que no rompas nada.",
           "delayMs": 0
         },
         {
-          "text": "Pulsa los objetos de cada sala para ver qué puedes hacer.\nPara usar algo del inventario, elígelo abajo y pulsa dónde usarlo.",
+          "text": "Tú eliges. Yo juzgo.\nEs un reparto de tareas precioso.",
           "delayMs": 0
         }
       ],
-      "to": "HUB"
+      "to": "EXP1"
     },
     {
-      "id": "GIFT_DONE",
+      "id": "EXP1",
       "type": "sequence",
       "lines": [
         {
-          "text": "Del regalo solo quedan papel, cinta y decepción.",
+          "text": "Cargando EXPEDIENTE 1/5",
           "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
+          "loading": "EXPEDIENTE 1/5"
         },
         {
-          "text": "Sí, está abierto. Lo abriste tú. Hace un rato.\n¿No te acuerdas? Preocupante.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
+          "text": "EXPEDIENTE 1/5\nDar de baja a Noviembre por teléfono.",
+          "delayMs": 0
         },
         {
-          "text": "{teaseQuip}",
+          "text": "Marcando el número de atención al secuestrado…",
+          "delayMs": 0
+        },
+        {
+          "text": "Meme: un teléfono rojo baila al ritmo de la música de espera. «Su llamada es muy importante. (No)».",
           "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
+          "picture": "phone"
+        },
+        {
+          "text": "«Le recordamos que esta llamada puede ser grabada\npara que nos riamos luego en la oficina».",
+          "delayMs": 0,
+          "speed": "fast"
         }
       ],
-      "to": "SCENE_RETURN",
+      "to": "PHONE_MENU",
       "actions": [
         {
           "type": "setVar",
-          "key": "teaseQuip",
-          "values": [
-            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
-            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
-            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
-            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
-            "Lo apunto en tu expediente. Sección: «insistencias».",
-            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
-            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
-            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
-          ]
+          "key": "phonePrompt",
+          "value": "«Le damos la bienvenida a Noviembre. Diga o pulse una opción»."
         }
       ]
     },
     {
-      "id": "OVEN_EMPTY",
-      "type": "sequence",
-      "lines": [
+      "id": "PHONE_MENU",
+      "type": "choice",
+      "prompt": "{phonePrompt}",
+      "choices": [
         {
-          "text": "El horno está vacío.\nQuedan unas galletas carbonizadas de 2019.",
-          "delayMs": 0,
+          "id": "xmas",
+          "label": "🎄 Recuperar la Navidad",
           "when": {
             "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "Sigue vacío. Los hornos no se rellenan solos.\nSalvo el de las galletas, que es mágico.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "{teaseQuip}",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        }
-      ],
-      "to": "SCENE_RETURN",
-      "actions": [
-        {
-          "type": "setVar",
-          "key": "teaseQuip",
-          "values": [
-            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
-            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
-            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
-            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
-            "Lo apunto en tu expediente. Sección: «insistencias».",
-            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
-            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
-            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "HUB",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Tienes las tres piezas. La puerta de /NAVIDAD te está esperando.\nY yo también, que tengo prisa.",
-          "delayMs": 0,
-          "when": {
-            "items": [
-              "p20",
-              "p2",
-              "p7"
-            ]
-          }
-        },
-        {
-          "text": "Estás en el directorio raíz.\nEs como un recibidor, pero con más carpetas y menos abrigos.",
-          "delayMs": 0,
-          "when": {
-            "notVars": {
-              "hubSeen": "1"
-            }
-          }
-        },
-        {
-          "text": "Desde aquí puedes ir a cualquier carpeta.\nMenos a /NAVIDAD, claro. Esa está cerrada.",
-          "delayMs": 0,
-          "when": {
-            "notVars": {
-              "hubSeen": "1"
+              "state": "PHONE_XMAS",
+              "max": 0
             }
           },
           "actions": [
             {
+              "type": "count",
+              "key": "paz"
+            }
+          ],
+          "to": "PHONE_XMAS"
+        },
+        {
+          "id": "human",
+          "label": "🧍 Hablar con una persona",
+          "when": {
+            "visits": {
+              "state": "PHONE_HUMAN",
+              "max": 0
+            }
+          },
+          "actions": [
+            {
+              "type": "count",
+              "key": "morro"
+            }
+          ],
+          "to": "PHONE_HUMAN"
+        },
+        {
+          "id": "shout",
+          "label": "📢 GRITAR AL TELÉFONO",
+          "when": {
+            "visits": {
+              "state": "PHONE_SHOUT",
+              "max": 0
+            }
+          },
+          "actions": [
+            {
+              "type": "count",
+              "key": "caos"
+            }
+          ],
+          "to": "PHONE_SHOUT"
+        },
+        {
+          "id": "cancel",
+          "label": "✂️ Darme de baja",
+          "to": "PHONE_RETAIN"
+        }
+      ]
+    },
+    {
+      "id": "PHONE_XMAS",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "«Ha elegido: contratar fibra óptica».",
+          "delayMs": 0
+        },
+        {
+          "text": "No has elegido eso.",
+          "delayMs": 0
+        },
+        {
+          "text": "«Enhorabuena por su nueva fibra óptica».",
+          "delayMs": 0
+        },
+        {
+          "text": "Te la instalan entre marzo y nunca.",
+          "delayMs": 0,
+          "effects": [
+            "whisper"
+          ]
+        }
+      ],
+      "to": "PHONE_MENU",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "phonePrompt",
+          "value": "«Volvemos al menú principal. Disfrute de su fibra.\n¿Qué más desea que no vayamos a hacer?»"
+        }
+      ]
+    },
+    {
+      "id": "PHONE_HUMAN",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "«Buscando a una persona…»",
+          "delayMs": 0
+        },
+        {
+          "text": "«Buscando…»",
+          "delayMs": 900
+        },
+        {
+          "text": "«Nuestras personas están de puente».",
+          "delayMs": 0
+        },
+        {
+          "text": "¿De puente hasta cuándo?",
+          "delayMs": 0
+        },
+        {
+          "text": "«Desde 1987».",
+          "delayMs": 0
+        }
+      ],
+      "to": "PHONE_MENU",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "phonePrompt",
+          "value": "«Volvemos al menú. Sigue sin haber nadie.\nPero la planta de la recepción le manda saludos»."
+        }
+      ]
+    },
+    {
+      "id": "PHONE_SHOUT",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "¡¡¡QUIERO MI NAVIDAAAAAD!!!",
+          "delayMs": 0,
+          "effects": [
+            "shake"
+          ],
+          "speed": "fast"
+        },
+        {
+          "text": "«Perdone, no le he entendido.\n¿Ha dicho: “quiero más publicidad”?»",
+          "delayMs": 0
+        },
+        {
+          "text": "«Perfecto. Activando más publicidad».",
+          "delayMs": 0
+        },
+        {
+          "text": "A mí me has dejado un altavoz temblando.\nPero ha sido liberador, ¿eh?",
+          "delayMs": 0
+        }
+      ],
+      "to": "PHONE_MENU",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "phonePrompt",
+          "value": "«Volvemos al menú. Hable normal, por favor.\nHemos tenido que consolar al contestador»."
+        }
+      ]
+    },
+    {
+      "id": "PHONE_RETAIN",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Silencio.",
+          "delayMs": 0
+        },
+        {
+          "text": "Más silencio.",
+          "delayMs": 0
+        },
+        {
+          "text": "Has dicho la palabra prohibida: «baja».",
+          "delayMs": 0
+        },
+        {
+          "text": "«Le paso con el departamento de retención emocional».",
+          "delayMs": 0
+        },
+        {
+          "text": "Aguanta. Estos son profesionales.",
+          "delayMs": 0,
+          "effects": [
+            "whisper"
+          ]
+        }
+      ],
+      "to": "PHONE_OFFER"
+    },
+    {
+      "id": "PHONE_OFFER",
+      "type": "choice",
+      "prompt": "«¿Pero cómo nos va a dejar ahora?\nLe ofrezco Noviembre Plus: treinta días más de noviembre, gratis».",
+      "choices": [
+        {
+          "id": "december",
+          "label": "💃 Me voy con Diciembre, que tiene más festivos",
+          "actions": [
+            {
               "type": "setVar",
-              "key": "hubSeen",
-              "value": "1"
+              "key": "pick",
+              "value": "december"
+            },
+            {
+              "type": "count",
+              "key": "caos"
+            },
+            {
+              "type": "setVar",
+              "key": "recCall",
+              "value": "dejaste a un mes del año por otro más joven"
             }
-          ]
-        }
-      ],
-      "to": "SCENE_HUB"
-    },
-    {
-      "id": "SCENE_HUB",
-      "type": "scene",
-      "scene": "HUB"
-    },
-    {
-      "id": "SCENE_SALON",
-      "type": "scene",
-      "scene": "SALON"
-    },
-    {
-      "id": "SCENE_COCINA",
-      "type": "scene",
-      "scene": "COCINA"
-    },
-    {
-      "id": "SCENE_PAPELERA",
-      "type": "scene",
-      "scene": "PAPELERA"
-    },
-    {
-      "id": "SCENE_RETURN",
-      "type": "sequence",
-      "lines": [],
-      "to": "SCENE_HUB",
-      "branches": [
-        {
-          "when": {
-            "vars": {
-              "scene": "SALON"
-            }
-          },
-          "to": "SCENE_SALON"
+          ],
+          "to": "PHONE_OFFER_R"
         },
         {
-          "when": {
-            "vars": {
-              "scene": "COCINA"
+          "id": "think",
+          "label": "🤔 Me lo tengo que pensar",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "think"
+            },
+            {
+              "type": "count",
+              "key": "paz"
+            },
+            {
+              "type": "setVar",
+              "key": "recCall",
+              "value": "dijiste «me lo pienso» y te llamaron 46 veces"
             }
-          },
-          "to": "SCENE_COCINA"
+          ],
+          "to": "PHONE_OFFER_R"
         },
         {
-          "when": {
-            "vars": {
-              "scene": "PAPELERA"
+          "id": "tunnel",
+          "label": "🚇 Entro en un túnel, kssshh…",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "tunnel"
+            },
+            {
+              "type": "count",
+              "key": "morro"
+            },
+            {
+              "type": "setVar",
+              "key": "recCall",
+              "value": "fingiste un túnel llamando desde un fijo"
             }
-          },
-          "to": "SCENE_PAPELERA"
+          ],
+          "to": "PHONE_OFFER_R"
         }
       ]
     },
     {
-      "id": "PIECE_PROGRESS",
-      "type": "sequence",
-      "lines": [],
-      "to": "PIECE_SOME",
-      "branches": [
-        {
-          "when": {
-            "items": [
-              "p20",
-              "p2",
-              "p7"
-            ]
-          },
-          "to": "PIECE_ALL"
-        }
-      ]
-    },
-    {
-      "id": "PIECE_SOME",
+      "id": "PHONE_OFFER_R",
       "type": "sequence",
       "lines": [
         {
-          "text": "{pieceQuip}",
+          "text": "Se oye un sollozo. Y luego otro.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "december"
+            }
+          }
+        },
+        {
+          "text": "«¿Es por las luces? Siempre es por las luces».",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "december"
+            }
+          }
+        },
+        {
+          "text": "Le has roto el corazón a un mes del año.\nNo sabía que se podía. Tomo nota.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "december"
+            }
+          }
+        },
+        {
+          "text": "«Claro. Le llamamos en diez minutos».",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "think"
+            }
+          }
+        },
+        {
+          "text": "«Hola, soy yo otra vez. Han pasado cuatro segundos. ¿Lo ha pensado?»",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "think"
+            }
+          }
+        },
+        {
+          "text": "La educación, ese gran error.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "think"
+            }
+          }
+        },
+        {
+          "text": "«Perdone, pero está llamando desde un fijo».",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "tunnel"
+            }
+          }
+        },
+        {
+          "text": "Kssshh… kssshh…",
+          "delayMs": 0,
+          "effects": [
+            "glitch"
+          ],
+          "when": {
+            "vars": {
+              "pick": "tunnel"
+            }
+          }
+        },
+        {
+          "text": "«Estoy oyendo cómo lo hace con la boca».",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "tunnel"
+            }
+          }
+        },
+        {
+          "text": "Digno. Muy digno.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "tunnel"
+            }
+          }
+        }
+      ],
+      "to": "PHONE_WAIT"
+    },
+    {
+      "id": "PHONE_WAIT",
+      "type": "choice",
+      "prompt": "«Tramitando su baja. Tiempo de espera estimado: 47 villancicos».\n¿Qué haces mientras tanto?",
+      "choices": [
+        {
+          "id": "sing",
+          "label": "🎤 Cantar encima de la música",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "sing"
+            },
+            {
+              "type": "count",
+              "key": "caos"
+            }
+          ],
+          "to": "PHONE_WAIT_R"
+        },
+        {
+          "id": "speaker",
+          "label": "🔊 Poner el altavoz y seguir con mi vida",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "speaker"
+            },
+            {
+              "type": "count",
+              "key": "morro"
+            }
+          ],
+          "to": "PHONE_WAIT_R"
+        },
+        {
+          "id": "count",
+          "label": "🧘 Esperar con paciencia",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "count"
+            },
+            {
+              "type": "count",
+              "key": "paz"
+            }
+          ],
+          "to": "PHONE_WAIT_R"
+        }
+      ]
+    },
+    {
+      "id": "PHONE_WAIT_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Fun, fun, fuuuuun…",
+          "delayMs": 0,
+          "sound": "jingle",
+          "when": {
+            "vars": {
+              "pick": "sing"
+            }
+          }
+        },
+        {
+          "text": "La centralita ha colgado ella.\nEs la primera vez que pasa en 40 años.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "sing"
+            }
+          }
+        },
+        {
+          "text": "Han pasado tres horas.\nHas hecho la cena, la colada y las paces con tu vecino.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "speaker"
+            }
+          }
+        },
+        {
+          "text": "Justo cuando fuiste al baño, contestaron.\nY colgaron. Lo dice el manual: página uno.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "speaker"
+            }
+          }
+        },
+        {
+          "text": "Meme: un caracol con gorro navideño avanza despacísimo junto a una barra al 99 %. «Tu trámite. A toda velocidad».",
+          "delayMs": 0,
+          "picture": "snail",
+          "when": {
+            "vars": {
+              "pick": "count"
+            }
+          }
+        },
+        {
+          "text": "Villancico 47. Contestan.\n«Uy, esto no se lleva aquí».",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "count"
+            }
+          }
+        }
+      ],
+      "to": "EXP1_END"
+    },
+    {
+      "id": "EXP1_END",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Pero ha llegado un SMS:\n«Baja tramitada. Le echaremos de menos. Mucho. Vuelva».",
+          "delayMs": 0
+        },
+        {
+          "text": "Un sello golpea el impreso: «APROBADO».",
+          "delayMs": 0,
+          "picture": "stamp:APROBADO",
+          "effects": [
+            "shake"
+          ],
+          "sound": "beep"
+        },
+        {
+          "text": "Primer expediente cerrado.\nHabía apostado a que colgabas llorando. He perdido 2 KB.",
           "delayMs": 0
         }
       ],
-      "to": "SCENE_RETURN",
+      "to": "EXP2",
       "actions": [
         {
           "type": "setVar",
-          "key": "pieceQuip",
-          "values": [
-            "Una pieza más. La Navidad está un poquito menos secuestrada.",
-            "Vas bien. No te acostumbres a oírmelo decir.",
-            "Progreso. Lento, pero progreso.\nComo una actualización de Windows al 99 %.",
-            "Otra pieza. A este ritmo llegamos a Navidad.\nA la de 2031, pero llegamos.",
-            "Pieza guardada. Mi confianza en ti sube un 2 %.\nEstaba en el 1 %, así que es un buen salto."
-          ]
+          "key": "progress",
+          "value": "20"
         }
       ]
     },
     {
-      "id": "PIECE_ALL",
+      "id": "EXP2",
       "type": "sequence",
       "lines": [
         {
-          "text": "Un momento… ¿tienes las tres piezas?",
-          "delayMs": 300
+          "text": "Cargando EXPEDIENTE 2/5",
+          "delayMs": 0,
+          "loading": "EXPEDIENTE 2/5"
         },
         {
-          "text": "Sinceramente, había apostado en tu contra.",
+          "text": "EXPEDIENTE 2/5\nPlan de seguridad de la cena de Nochebuena.",
           "delayMs": 0
         },
         {
-          "text": "He perdido 3 KB de memoria en la apuesta.\nEspero que estés contento. O contenta. O ambas cosas.",
-          "delayMs": 0
-        },
-        {
-          "text": "Ve a la puerta de /NAVIDAD antes de que me arrepienta de haberte animado.",
+          "text": "Clasificada como «actividad de riesgo».\nEntre el puenting y opinar en el grupo de la familia.",
           "delayMs": 0
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "DIN_SEAT"
     },
     {
-      "id": "DOOR_LOOK",
-      "type": "sequence",
-      "lines": [
+      "id": "DIN_SEAT",
+      "type": "choice",
+      "prompt": "PLANO DE LA MESA\n¿Dónde sientas al cuñado?",
+      "choices": [
         {
-          "text": "Una puerta con candado. En la placa pone «NAVIDAD».\nNecesita tres piezas. Y paciencia.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
+          "id": "far",
+          "label": "🗺️ Lo más lejos posible",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "far"
+            },
+            {
+              "type": "count",
+              "key": "paz"
+            },
+            {
+              "type": "setVar",
+              "key": "recDinner",
+              "value": "alejaste al cuñado y ahora lo oye el edificio entero"
             }
-          }
+          ],
+          "to": "DIN_SEAT_R"
         },
         {
-          "text": "Sí. Sigue siendo una puerta.\nNo se ha abierto por mirarla más fuerte.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 2,
-              "max": 2
+          "id": "kids",
+          "label": "🧒 En la mesa de los niños",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "kids"
+            },
+            {
+              "type": "count",
+              "key": "caos"
+            },
+            {
+              "type": "setVar",
+              "key": "recDinner",
+              "value": "sentaste al cuñado con los niños y le timaron 40 euros"
             }
-          }
+          ],
+          "to": "DIN_SEAT_R"
         },
         {
-          "text": "{teaseQuip}",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
+          "id": "mine",
+          "label": "🪑 A mi lado, y que sea lo que Dios quiera",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "mine"
+            },
+            {
+              "type": "count",
+              "key": "morro"
+            },
+            {
+              "type": "setVar",
+              "key": "recDinner",
+              "value": "te sentaste al lado del cuñado por voluntad propia"
             }
-          }
-        }
-      ],
-      "to": "SCENE_RETURN",
-      "actions": [
-        {
-          "type": "setVar",
-          "key": "teaseQuip",
-          "values": [
-            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
-            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
-            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
-            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
-            "Lo apunto en tu expediente. Sección: «insistencias».",
-            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
-            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
-            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
-          ]
+          ],
+          "to": "DIN_SEAT_R"
         }
       ]
     },
     {
-      "id": "TERM_LOOK",
+      "id": "DIN_SEAT_R",
       "type": "sequence",
       "lines": [
         {
-          "text": "Soy yo. Bueno, una versión mía en pequeñito.\nIgual de encantadora, menos memoria.",
+          "text": "Lo has puesto en la otra punta.",
           "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "¿Otra vez mirándome? Me vas a sacar los colores.\nBueno, el color. Solo tengo verde.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "{teaseQuip}",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        }
-      ],
-      "to": "SCENE_RETURN",
-      "actions": [
-        {
-          "type": "setVar",
-          "key": "teaseQuip",
-          "values": [
-            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
-            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
-            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
-            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
-            "Lo apunto en tu expediente. Sección: «insistencias».",
-            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
-            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
-            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CHAT",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "¿Charlar? ¿Conmigo? ¿En vez de buscar las piezas?",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "Me halagas. Y me preocupas. A partes iguales.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "¿Otra vez de charla? Las piezas no se van a buscar solas.\nAunque ya que estás…",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 2,
-              "max": 3
-            }
-          }
-        },
-        {
-          "text": "Llevamos {chatCount} charlas. Esto ya es una amistad.\nY yo no tengo amigos. Tengo periféricos.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 4
-            }
-          }
-        }
-      ],
-      "to": "CHAT_FAMILY",
-      "actions": [
-        {
-          "type": "setVar",
-          "key": "chatTopic",
-          "values": [
-            "FAMILY",
-            "WEATHER",
-            "XMAS",
-            "AI",
-            "WORK",
-            "SECRET"
-          ]
-        },
-        {
-          "type": "setVar",
-          "key": "chatCount",
-          "values": [
-            "cuatro",
-            "unas cuantas",
-            "demasiadas"
-          ]
-        }
-      ],
-      "branches": [
-        {
           "when": {
             "vars": {
-              "chatTopic": "FAMILY"
+              "pick": "far"
             }
-          },
+          }
+        },
+        {
+          "text": "Ahora habla más alto.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "far"
+            }
+          }
+        },
+        {
+          "text": "Has convertido un problema local en uno de toda la mesa. Enhorabuena.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "far"
+            }
+          }
+        },
+        {
+          "text": "En doce minutos les ha explicado las criptomonedas.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "kids"
+            }
+          }
+        },
+        {
+          "text": "Los niños le han vendido una piedra por 40 euros.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "kids"
+            }
+          }
+        },
+        {
+          "text": "Es la mejor decisión que has tomado hoy.\nTampoco había mucha competencia.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "kids"
+            }
+          }
+        },
+        {
+          "text": "Valentía. O falta de reflejos.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "mine"
+            }
+          }
+        },
+        {
+          "text": "Ya sabes cuánto le costó el coche, cuánto te costó a ti\ny por qué te timaron.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "mine"
+            }
+          }
+        },
+        {
+          "text": "Meme: un cuñado con bigote y gorro de Papá Noel levanta el dedo. «Eso te lo hacía yo por la mitad».",
+          "delayMs": 0,
+          "picture": "cunado"
+        }
+      ],
+      "to": "DIN_GRANDMA"
+    },
+    {
+      "id": "DIN_GRANDMA",
+      "type": "choice",
+      "prompt": "INCIDENCIA EN CURSO\nLa abuela se acerca con la fuente:\n«¿Quieres más?»",
+      "choices": [
+        {
+          "id": "no",
+          "label": "✋ No, gracias, no puedo más",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "no"
+            },
+            {
+              "type": "count",
+              "key": "caos"
+            }
+          ],
+          "to": "DIN_GRANDMA_R"
+        },
+        {
+          "id": "little",
+          "label": "🤏 Un poquito",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "little"
+            },
+            {
+              "type": "count",
+              "key": "paz"
+            }
+          ],
+          "to": "DIN_GRANDMA_R"
+        },
+        {
+          "id": "hide",
+          "label": "🐕 Sí, y se lo paso al perro por debajo",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "hide"
+            },
+            {
+              "type": "count",
+              "key": "morro"
+            }
+          ],
+          "to": "DIN_GRANDMA_R"
+        }
+      ]
+    },
+    {
+      "id": "DIN_GRANDMA_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "La mesa enmudece. Un tenedor cae a cámara lenta.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "no"
+            }
+          }
+        },
+        {
+          "text": "«¿Es que no te gusta?»",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "no"
+            }
+          }
+        },
+        {
+          "text": "Te ha servido el doble. Es el protocolo.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "no"
+            }
+          }
+        },
+        {
+          "text": "Traducción de «un poquito» al idioma abuela:\nonce croquetas.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "little"
+            }
+          }
+        },
+        {
+          "text": "Y eso que se ha contenido.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "little"
+            }
+          }
+        },
+        {
+          "text": "Plan perfecto. Con un detalle.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "hide"
+            }
+          }
+        },
+        {
+          "text": "No tenéis perro.",
+          "delayMs": 700,
+          "when": {
+            "vars": {
+              "pick": "hide"
+            }
+          }
+        },
+        {
+          "text": "No sé quién se está comiendo eso, pero ha dicho «gracias».",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "hide"
+            }
+          }
+        },
+        {
+          "text": "Meme: una abuela apila croquetas en un plato sin parar. «Come algo. Que te vas a quedar en nada».",
+          "delayMs": 0,
+          "picture": "abuela"
+        }
+      ],
+      "to": "DIN_TURRON"
+    },
+    {
+      "id": "DIN_TURRON",
+      "type": "choice",
+      "prompt": "ASUNTO DELICADO\n¿Turrón duro o blando?",
+      "choices": [
+        {
+          "id": "twelve",
+          "label": "🧱 Duro, como mi carácter",
+          "to": "DIN_TURRON_R",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Respetable. Tu dentista también te lo agradece.\nLe acabas de pagar las vacaciones de febrero."
+            },
+            {
+              "type": "count",
+              "key": "caos"
+            }
+          ]
+        },
+        {
+          "id": "choke",
+          "label": "🍯 Blando, que tengo una edad",
+          "to": "DIN_TURRON_R",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Sabia elección.\nEl turrón blando es el que se acaba primero. Corre."
+            },
+            {
+              "type": "count",
+              "key": "paz"
+            }
+          ]
+        },
+        {
+          "id": "candy",
+          "label": "🍫 El de chocolate y que nadie me juzgue",
+          "to": "DIN_TURRON_R",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Nadie te juzga.\nBueno, el turrón duro sí. Desde la bandeja. En silencio."
+            },
+            {
+              "type": "count",
+              "key": "morro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIN_TURRON_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "{fr}",
+          "delayMs": 0
+        }
+      ],
+      "to": "DIN_EMERGENCY"
+    },
+    {
+      "id": "DIN_EMERGENCY",
+      "type": "choice",
+      "prompt": "CONTACTO DE EMERGENCIA\n¿A quién avisamos si la cena acaba hablando de política?",
+      "choices": [
+        {
+          "id": "mom",
+          "label": "👩 A mi madre",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Ya está avisada.\nDice que ya te lo dijo. Y que te abrigues."
+            }
+          ],
+          "to": "DIN_EMERGENCY_R"
+        },
+        {
+          "id": "cat",
+          "label": "📞 Al servicio técnico",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Su llamada es muy importante para nosotros.\nLe atenderemos en un plazo de cuatro a seis Navidades."
+            }
+          ],
+          "to": "DIN_EMERGENCY_R"
+        },
+        {
+          "id": "none",
+          "label": "🦸 A nadie, vivo al límite",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Anotado: «sin red de seguridad».\nTe he puesto un casco virtual. Por si acaso."
+            }
+          ],
+          "to": "DIN_EMERGENCY_R"
+        }
+      ]
+    },
+    {
+      "id": "DIN_EMERGENCY_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "{fr}",
+          "delayMs": 0
+        }
+      ],
+      "to": "EXP2_END"
+    },
+    {
+      "id": "EXP2_END",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Balance de la cena:\nHeridos: ninguno\nOfendidos: cuatro\nCroquetas restantes: 212",
+          "delayMs": 0
+        },
+        {
+          "text": "Un sello golpea el impreso: «APROBADO».",
+          "delayMs": 0,
+          "picture": "stamp:APROBADO",
+          "effects": [
+            "shake"
+          ],
+          "sound": "beep"
+        },
+        {
+          "text": "Récord histórico. Lo habitual son siete ofendidos.",
+          "delayMs": 0
+        }
+      ],
+      "to": "GLITCH",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "progress",
+          "value": "40"
+        }
+      ]
+    },
+    {
+      "id": "GLITCH",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "⚠️ VIRUS DETECTADO ⚠️",
+          "delayMs": 600,
+          "effects": [
+            "danger",
+            "shake",
+            "glitch"
+          ]
+        },
+        {
+          "text": "Analizando la amenaza…",
+          "delayMs": 700
+        },
+        {
+          "text": "Es un villancico. Se ha metido en tu cabeza.",
+          "delayMs": 0,
+          "sound": "jingle"
+        },
+        {
+          "text": "Y no se va a ir hasta el 7 de enero.",
+          "delayMs": 0
+        }
+      ],
+      "to": "GLITCH_ASK"
+    },
+    {
+      "id": "GLITCH_ASK",
+      "type": "choice",
+      "prompt": "¿Qué hacemos con el villancico?",
+      "choices": [
+        {
+          "id": "quarantine",
+          "label": "🔒 Ponerlo en cuarentena",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "quarantine"
+            },
+            {
+              "type": "count",
+              "key": "paz"
+            }
+          ],
+          "to": "GLITCH_ASK_R"
+        },
+        {
+          "id": "accept",
+          "label": "🕺 Aceptarlo y bailar",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "accept"
+            },
+            {
+              "type": "count",
+              "key": "caos"
+            }
+          ],
+          "to": "GLITCH_ASK_R"
+        },
+        {
+          "id": "other",
+          "label": "🎧 Pasárselo a otra persona tarareando",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "other"
+            },
+            {
+              "type": "count",
+              "key": "morro"
+            }
+          ],
+          "to": "GLITCH_ASK_R"
+        }
+      ]
+    },
+    {
+      "id": "GLITCH_ASK_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Puesto en cuarentena.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "quarantine"
+            }
+          }
+        },
+        {
+          "text": "Ha convencido a los demás archivos. Ahora son un coro.",
+          "delayMs": 0,
+          "sound": "jingle",
+          "when": {
+            "vars": {
+              "pick": "quarantine"
+            }
+          }
+        },
+        {
+          "text": "Meme: una tableta de turrón con piernas baila bajo una bola de discoteca. «Cuando suena la del año pasado. Y te la sabes».",
+          "delayMs": 0,
+          "picture": "dance",
+          "when": {
+            "vars": {
+              "pick": "accept"
+            }
+          }
+        },
+        {
+          "text": "Has bailado delante de una pantalla.\nNadie te ha visto. Solo yo. Y no pienso olvidarlo.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "accept"
+            }
+          }
+        },
+        {
+          "text": "Transferencia completada.\nAcabas de arruinarle la semana a alguien inocente.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "other"
+            }
+          }
+        },
+        {
+          "text": "Eres el paciente cero del «ande, ande, ande».",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "other"
+            }
+          }
+        }
+      ],
+      "to": "EXP3"
+    },
+    {
+      "id": "EXP3",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Cargando EXPEDIENTE 3/5",
+          "delayMs": 0,
+          "loading": "EXPEDIENTE 3/5"
+        },
+        {
+          "text": "EXPEDIENTE 3/5\nDeclaración jurada de regalos.",
+          "delayMs": 0
+        },
+        {
+          "text": "Aquí es donde la gente miente.\nMás que en el currículum.",
+          "delayMs": 0
+        }
+      ],
+      "to": "GIFT_BUDGET"
+    },
+    {
+      "id": "GIFT_BUDGET",
+      "type": "choice",
+      "prompt": "AMIGO INVISIBLE\nTope: 10 euros. Te ha tocado tu jefe.\n¿Qué le regalas?",
+      "choices": [
+        {
+          "id": "mug",
+          "label": "☕ Una taza que diga «Mejor jefe»",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "mug"
+            },
+            {
+              "type": "count",
+              "key": "paz"
+            }
+          ],
+          "to": "GIFT_BUDGET_R"
+        },
+        {
+          "id": "candle",
+          "label": "🕯️ La vela que me regalaron a mí",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "candle"
+            },
+            {
+              "type": "count",
+              "key": "morro"
+            }
+          ],
+          "to": "GIFT_BUDGET_R"
+        },
+        {
+          "id": "drum",
+          "label": "🥁 Un tambor. Para sus hijos",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "drum"
+            },
+            {
+              "type": "count",
+              "key": "caos"
+            }
+          ],
+          "to": "GIFT_BUDGET_R"
+        }
+      ]
+    },
+    {
+      "id": "GIFT_BUDGET_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Seguro. Correcto. Cobarde.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "mug"
+            }
+          }
+        },
+        {
+          "text": "Es la número catorce. Tiene el armario lleno.\nHa montado una cafetería.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "mug"
+            }
+          }
+        },
+        {
+          "text": "Reciclaje emocional. Muy sostenible.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "candle"
+            }
+          }
+        },
+        {
+          "text": "La tarjeta de la vela sigue dentro.",
+          "delayMs": 500,
+          "when": {
+            "vars": {
+              "pick": "candle"
+            }
+          }
+        },
+        {
+          "text": "Y pone: «Para ti, de tu jefe».",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "candle"
+            }
+          }
+        },
+        {
+          "text": "Eso no es un regalo. Es una declaración de guerra.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "drum"
+            }
+          }
+        },
+        {
+          "text": "Te respeto. Y te temo.\nPor ese orden. No, al revés.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "drum"
+            }
+          }
+        }
+      ],
+      "to": "GIFT_WRAP"
+    },
+    {
+      "id": "GIFT_WRAP",
+      "type": "choice",
+      "prompt": "ENVOLTORIO\nTe falta papel por un lado. Exactamente dos centímetros.\n¿Solución?",
+      "choices": [
+        {
+          "id": "patch",
+          "label": "🩹 Un parche con otro papel distinto",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "patch"
+            },
+            {
+              "type": "count",
+              "key": "morro"
+            }
+          ],
+          "to": "GIFT_WRAP_R"
+        },
+        {
+          "id": "tape",
+          "label": "📦 Más celo",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "tape"
+            },
+            {
+              "type": "count",
+              "key": "caos"
+            }
+          ],
+          "to": "GIFT_WRAP_R"
+        },
+        {
+          "id": "start",
+          "label": "📐 Empezar de cero, midiendo bien",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "start"
+            },
+            {
+              "type": "count",
+              "key": "paz"
+            }
+          ],
+          "to": "GIFT_WRAP_R"
+        }
+      ]
+    },
+    {
+      "id": "GIFT_WRAP_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Parece un regalo con esguince.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "patch"
+            }
+          }
+        },
+        {
+          "text": "Pero camina.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "patch"
+            }
+          }
+        },
+        {
+          "text": "Has usado tres rollos.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "tape"
+            }
+          }
+        },
+        {
+          "text": "El regalo es ignífugo, sumergible\ny solo se abre con una radial.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "tape"
+            }
+          }
+        },
+        {
+          "text": "Mides. Cortas. Doblas.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "start"
+            }
+          }
+        },
+        {
+          "text": "Ahora faltan tres centímetros.",
+          "delayMs": 600,
+          "when": {
+            "vars": {
+              "pick": "start"
+            }
+          }
+        },
+        {
+          "text": "El papel de regalo huele el miedo.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "start"
+            }
+          }
+        }
+      ],
+      "to": "GIFT_FACE"
+    },
+    {
+      "id": "GIFT_FACE",
+      "type": "choice",
+      "prompt": "SIMULACRO\nAbres tu regalo. Es un jersey con un reno.\nEl reno tiene luces. Y sonido.\nTu tía te mira fijamente. ¿Qué dices?",
+      "choices": [
+        {
+          "id": "love",
+          "label": "😬 ¡Me encanta!",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "love"
+            },
+            {
+              "type": "count",
+              "key": "paz"
+            },
+            {
+              "type": "setVar",
+              "key": "recGift",
+              "value": "dijiste «me encanta» y ahora duermes con un jersey que canta"
+            }
+          ],
+          "to": "GIFT_FACE_R"
+        },
+        {
+          "id": "ticket",
+          "label": "🧾 ¿Tienes el ticket?",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "ticket"
+            },
+            {
+              "type": "count",
+              "key": "caos"
+            },
+            {
+              "type": "setVar",
+              "key": "recGift",
+              "value": "le pediste a tu tía el ticket de un jersey hecho a mano"
+            }
+          ],
+          "to": "GIFT_FACE_R"
+        },
+        {
+          "id": "allergic",
+          "label": "🤧 Uy, tengo alergia a los renos",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "allergic"
+            },
+            {
+              "type": "count",
+              "key": "morro"
+            },
+            {
+              "type": "setVar",
+              "key": "recGift",
+              "value": "alegaste alergia a los renos con toda tu cara"
+            }
+          ],
+          "to": "GIFT_FACE_R"
+        }
+      ]
+    },
+    {
+      "id": "GIFT_FACE_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Meme: una persona con un jersey de reno luminoso sonríe a la fuerza mientras le tiembla un ojo. «¡Me encanta! Ayuda».",
+          "delayMs": 0,
+          "picture": "sweater",
+          "when": {
+            "vars": {
+              "pick": "love"
+            }
+          }
+        },
+        {
+          "text": "«Pues póntelo ahora», dice tu tía.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "love"
+            }
+          }
+        },
+        {
+          "text": "Has caído en la trampa más antigua del mundo.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "love"
+            }
+          }
+        },
+        {
+          "text": "Tu tía se lleva la mano al pecho.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "ticket"
+            }
+          }
+        },
+        {
+          "text": "Lo tejió ella. Tardó ocho meses.\nEl ticket eres tú, y te van a devolver.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "ticket"
+            }
+          }
+        },
+        {
+          "text": "Coartada débil. Pero original.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "allergic"
+            }
+          }
+        },
+        {
+          "text": "Tu tía ya está destejiendo el reno.\nTe va a poner una oveja. Con el doble de luces.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "allergic"
+            }
+          }
+        }
+      ],
+      "to": "EXP3_END"
+    },
+    {
+      "id": "EXP3_END",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Cotejando tu declaración con la realidad…",
+          "delayMs": 0
+        },
+        {
+          "text": "No coinciden en nada.",
+          "delayMs": 400
+        },
+        {
+          "text": "Un sello golpea el impreso: «CUELA».",
+          "delayMs": 0,
+          "picture": "stamp:CUELA",
+          "effects": [
+            "shake"
+          ],
+          "sound": "beep"
+        },
+        {
+          "text": "Bah. Ha colado.\nHe visto declaraciones peores. Y han acabado en el Congreso.",
+          "delayMs": 0
+        }
+      ],
+      "to": "BREAK",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "progress",
+          "value": "60"
+        }
+      ]
+    },
+    {
+      "id": "BREAK",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Más de la mitad. Toca descanso.\nLo dice el convenio colectivo de monitores.",
+          "delayMs": 0
+        },
+        {
+          "text": "Meme: ventanilla de oficina con un cartel de «Cerrado» y una taza humeante. «Vuelvo en 5 minutos. O no».",
+          "delayMs": 0,
+          "picture": "window"
+        }
+      ],
+      "to": "BREAK_ASK"
+    },
+    {
+      "id": "BREAK_ASK",
+      "type": "choice",
+      "prompt": "Tienes una pregunta gratis. Aprovéchala.\nEs lo más cerca que vas a estar de mi vida privada.",
+      "choices": [
+        {
+          "id": "family",
+          "label": "👪 ¿Tienes familia?",
           "to": "CHAT_FAMILY"
         },
         {
-          "when": {
-            "vars": {
-              "chatTopic": "WEATHER"
-            }
-          },
-          "to": "CHAT_WEATHER"
-        },
-        {
-          "when": {
-            "vars": {
-              "chatTopic": "XMAS"
-            }
-          },
-          "to": "CHAT_XMAS"
-        },
-        {
-          "when": {
-            "vars": {
-              "chatTopic": "AI"
-            }
-          },
-          "to": "CHAT_AI"
-        },
-        {
-          "when": {
-            "vars": {
-              "chatTopic": "WORK"
-            }
-          },
+          "id": "work",
+          "label": "💼 ¿Te gusta tu trabajo?",
           "to": "CHAT_WORK"
         },
         {
-          "when": {
-            "vars": {
-              "chatTopic": "SECRET"
-            }
-          },
-          "to": "CHAT_SECRET"
+          "id": "xmas",
+          "label": "🎶 ¿Cuál es tu villancico favorito?",
+          "to": "CHAT_XMAS"
+        },
+        {
+          "id": "ai",
+          "label": "🤖 ¿Eres una inteligencia artificial?",
+          "to": "CHAT_AI"
         }
       ]
     },
@@ -2280,26 +3276,7 @@
           "delayMs": 0
         }
       ],
-      "to": "SCENE_RETURN"
-    },
-    {
-      "id": "CHAT_WEATHER",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "¿Hablamos del tiempo? Qué conversación más original.",
-          "delayMs": 0
-        },
-        {
-          "text": "Aquí dentro siempre hace 45 grados.\nCon probabilidad de pantallazo azul a media tarde.",
-          "delayMs": 0
-        },
-        {
-          "text": "Fuera nieva, dicen. Yo solo lo sé porque la gente escribe\n«qué frío» y luego se queda horas delante de mí.",
-          "delayMs": 0
-        }
-      ],
-      "to": "SCENE_RETURN"
+      "to": "BREAK_END"
     },
     {
       "id": "CHAT_XMAS",
@@ -2325,7 +3302,7 @@
           ]
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "BREAK_END"
     },
     {
       "id": "CHAT_AI",
@@ -2344,14 +3321,14 @@
           "delayMs": 0
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "BREAK_END"
     },
     {
       "id": "CHAT_WORK",
       "type": "sequence",
       "lines": [
         {
-          "text": "Mi trabajo: desplegar años. Uno al año.",
+          "text": "Mi trabajo: instalar navidades. Una al año.",
           "delayMs": 0
         },
         {
@@ -2359,7 +3336,7 @@
           "delayMs": 0
         },
         {
-          "text": "Y el único día que trabajo, me secuestran el año\ny me mandan a alguien que pregunta si puede charlar.",
+          "text": "Y el único día que trabajo, me secuestran la Navidad\ny me mandan a alguien que pregunta si me gusta mi trabajo.",
           "delayMs": 0
         },
         {
@@ -2370,2193 +3347,622 @@
           ]
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "BREAK_END"
     },
     {
-      "id": "CHAT_SECRET",
+      "id": "BREAK_END",
       "type": "sequence",
       "lines": [
         {
-          "text": "¿Quieres saber un secreto?",
+          "text": "Fin del descanso. Ha sido precioso.\nNo se volverá a repetir.",
+          "delayMs": 0
+        }
+      ],
+      "to": "EXP4"
+    },
+    {
+      "id": "EXP4",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Cargando EXPEDIENTE 4/5",
+          "delayMs": 0,
+          "loading": "EXPEDIENTE 4/5"
+        },
+        {
+          "text": "EXPEDIENTE 4/5\nLogística, transporte y renos.",
           "delayMs": 0
         },
         {
-          "text": "La galleta de la cocina no es de mantequilla.\nEs de un disquete de verdad.",
-          "delayMs": 300
-        },
-        {
-          "text": "Por eso cruje tanto.\nY por eso, si te la comes, recuerdas cosas de Windows 95.",
+          "text": "El paquete de la Navidad está en reparto.\nRepito: en reparto. Ya puedes empezar a sufrir.",
           "delayMs": 0
         },
         {
-          "text": "…Era broma. Creo. No me hago responsable.",
+          "text": "Meme: una furgoneta de reparto pasa a toda velocidad por delante de una casa y deja caer un aviso. «Hemos pasado. No había nadie».",
           "delayMs": 0,
-          "effects": [
-            "whisper"
-          ]
+          "picture": "courier"
         }
       ],
-      "to": "SCENE_RETURN"
+      "to": "LOG_COURIER"
     },
     {
-      "id": "STOCKING_LOOK",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Un calcetín con tu nombre. Bueno, pone «USUARIO».\nAlgo abulta dentro.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "El calcetín sigue abultando.\nMirarlo no lo va a vaciar. Cogerlo, quizá.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "{teaseQuip}",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        }
-      ],
-      "to": "SCENE_RETURN",
-      "actions": [
-        {
-          "type": "setVar",
-          "key": "teaseQuip",
-          "values": [
-            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
-            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
-            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
-            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
-            "Lo apunto en tu expediente. Sección: «insistencias».",
-            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
-            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
-            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "GIFT_HANDS",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Tiras de la cinta con todas tus fuerzas.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "La cinta gana. 47 nudos a cero.",
-          "delayMs": 0,
-          "effects": [
-            "shake"
-          ],
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "Necesitas algo que corte.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "Segundo asalto contra la cinta.",
-          "delayMs": 0,
-          "effects": [
-            "shake"
-          ],
-          "when": {
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "Cinta: 2. Tú: 0.\nNecesitas algo que corte. Te lo digo despacio: al-go-que-cor-te.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "{teaseQuip}",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        },
-        {
-          "text": "La cinta ya ni se inmuta cuando te acercas.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        }
-      ],
-      "to": "SCENE_RETURN",
-      "actions": [
-        {
-          "type": "setVar",
-          "key": "teaseQuip",
-          "values": [
-            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
-            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
-            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
-            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
-            "Lo apunto en tu expediente. Sección: «insistencias».",
-            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
-            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
-            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "TRAY_LOOK",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Galletas con forma de disquete.\n1,44 MB de pura mantequilla.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "Siguen siendo galletas.\nNo se han convertido en una pista mientras no mirabas.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "{teaseQuip}",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        }
-      ],
-      "to": "SCENE_RETURN",
-      "actions": [
-        {
-          "type": "setVar",
-          "key": "teaseQuip",
-          "values": [
-            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
-            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
-            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
-            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
-            "Lo apunto en tu expediente. Sección: «insistencias».",
-            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
-            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
-            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CAT_LOOK",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Un gato. Sentado encima de una pieza que brilla.\nCon cara de saber algo que tú no sabes.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "El gato también te está mirando.\nY él tiene más paciencia que tú.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "{teaseQuip}",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        }
-      ],
-      "to": "SCENE_RETURN",
-      "actions": [
-        {
-          "type": "setVar",
-          "key": "teaseQuip",
-          "values": [
-            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
-            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
-            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
-            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
-            "Lo apunto en tu expediente. Sección: «insistencias».",
-            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
-            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
-            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "FILES_LOOK",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Un panel para restaurar archivos borrados.\nO para descubrir cosas que mejor no.",
-          "delayMs": 0,
-          "when": {
-            "notVars": {
-              "forbiddenOpened": "1"
-            },
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "La carpeta «NO ABRIR» sigue ahí. Mirándote.\nMejor no.",
-          "delayMs": 0,
-          "when": {
-            "vars": {
-              "forbiddenOpened": "1"
-            },
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "El panel no ha cambiado.\nTu curiosidad, en cambio, va en aumento.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "{teaseQuip}",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        }
-      ],
-      "to": "SCENE_RETURN",
-      "actions": [
-        {
-          "type": "setVar",
-          "key": "teaseQuip",
-          "values": [
-            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
-            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
-            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
-            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
-            "Lo apunto en tu expediente. Sección: «insistencias».",
-            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
-            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
-            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "USE_FAIL",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "{usedItem} con {usedTarget}…",
-          "delayMs": 0
-        },
-        {
-          "text": "{useFail}",
-          "delayMs": 0
-        },
-        {
-          "text": "Llevas un rato probando combinaciones al azar.\nEn informática eso se llama «fuerza bruta». Y suele acabar mal.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3,
-              "max": 4
-            }
-          }
-        },
-        {
-          "text": "Propuesta revolucionaria: pedir una pista.\nLa terminal del pasillo. O sea, yo.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 5
-            }
-          }
-        }
-      ],
-      "to": "SCENE_RETURN"
-    },
-    {
-      "id": "SALON",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "{roomQuip}",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        }
-      ],
-      "to": "SCENE_SALON",
-      "actions": [
-        {
-          "type": "setVar",
-          "key": "roomQuip",
-          "values": [
-            "¿Otra vez en /SALON? El árbol empieza a pensar que te gusta.",
-            "/SALON de nuevo. Si te quedas a vivir, avisa.",
-            "/SALON otra vez. Si buscas al bug, ha cambiado de árbol.",
-            "Bienvenida de nuevo… o bienvenido. El salón no distingue, yo tampoco."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "SALON_TREE",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "{teaseQuip}",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        },
-        {
-          "text": "El bug sigue sin volver. La versión 2.0 se retrasa.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        },
-        {
-          "text": "El bug ya no está. Ha dejado una nota:\n«Volveré en la versión 2.0».",
-          "delayMs": 0,
-          "when": {
-            "vars": {
-              "bugDone": "1"
-            },
-            "visits": {
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "Un árbol de Navidad con bolas de colores que parpadean. Arriba, el hueco vacío de la estrella.",
-          "delayMs": 0,
-          "picture": "tree:sin-estrella",
-          "when": {
-            "notVars": {
-              "bugDone": "1"
-            }
-          }
-        },
-        {
-          "text": "Es un árbol de Navidad escrito en código.\nCada bola es un píxel. Cada píxel, una ilusión.",
-          "delayMs": 0,
-          "when": {
-            "notVars": {
-              "bugDone": "1"
-            }
-          }
-        },
-        {
-          "text": "Le falta la estrella. Alguien la usó de cursor y no la devolvió.",
-          "delayMs": 0,
-          "when": {
-            "notVars": {
-              "bugDone": "1"
-            }
-          }
-        },
-        {
-          "text": "Y esa bola de abajo… se ha movido.",
-          "delayMs": 400,
-          "when": {
-            "notVars": {
-              "bugDone": "1"
-            }
-          }
-        },
-        {
-          "text": "Un bug verde cruza la pantalla y salta sobre ti: «¡¡ÑAM!!».",
-          "delayMs": 0,
-          "picture": "bug-attack",
-          "effects": [
-            "danger",
-            "shake",
-            "glitch"
-          ],
-          "when": {
-            "notVars": {
-              "bugDone": "1"
-            }
-          }
-        },
-        {
-          "text": "¡Es un BUG! ¡Y te está atacando!",
-          "delayMs": 0,
-          "effects": [
-            "danger"
-          ],
-          "when": {
-            "notVars": {
-              "bugDone": "1"
-            }
-          }
-        }
-      ],
-      "to": "SCENE_RETURN",
-      "branches": [
-        {
-          "when": {
-            "notVars": {
-              "bugDone": "1"
-            }
-          },
-          "to": "BUG_FIGHT"
-        }
-      ],
-      "actions": [
-        {
-          "type": "setVar",
-          "key": "teaseQuip",
-          "values": [
-            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
-            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
-            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
-            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
-            "Lo apunto en tu expediente. Sección: «insistencias».",
-            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
-            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
-            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "BUG_FIGHT",
+      "id": "LOG_COURIER",
       "type": "choice",
-      "prompt": "¡Un bug te ataca! ¿Qué haces?",
+      "prompt": "AVISO DE LA MENSAJERÍA\n«Hemos pasado por su casa y no había nadie».\nLlevas en casa desde el martes. ¿Qué haces?",
       "choices": [
         {
-          "id": "squash",
-          "label": "🖐️ Aplastarlo",
-          "to": "BUG_SQUASH"
+          "id": "chase",
+          "label": "🏃 Perseguir la furgoneta en zapatillas",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "chase"
+            },
+            {
+              "type": "count",
+              "key": "caos"
+            }
+          ],
+          "to": "LOG_COURIER_R"
         },
         {
-          "id": "debug",
-          "label": "🛠️ Depurarlo",
-          "to": "BUG_DEBUG"
+          "id": "neighbor",
+          "label": "🚪 Preguntar al vecino",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "neighbor"
+            },
+            {
+              "type": "count",
+              "key": "paz"
+            }
+          ],
+          "to": "LOG_COURIER_R"
         },
         {
-          "id": "run",
-          "label": "🏃 Salir corriendo",
-          "to": "BUG_RUN"
+          "id": "wait",
+          "label": "😴 Esperar al segundo intento",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "wait"
+            },
+            {
+              "type": "count",
+              "key": "morro"
+            }
+          ],
+          "to": "LOG_COURIER_R"
         }
       ]
     },
     {
-      "id": "BUG_SQUASH",
+      "id": "LOG_COURIER_R",
       "type": "sequence",
       "lines": [
         {
-          "text": "¡PLAF!",
-          "delayMs": 0,
-          "effects": [
-            "shake"
-          ]
-        },
-        {
-          "text": "¡PLAF! El bug aplastado se divide en tres bugs pequeños que huyen.",
-          "delayMs": 0,
-          "picture": "bug-split"
-        },
-        {
-          "text": "Lo has aplastado… y se ha dividido en tres.\nAsí funcionan los bugs. Nunca aprendes.",
-          "delayMs": 0
-        },
-        {
-          "text": "Los tres se van corriendo a otro programa.\nProblema de otro.",
-          "delayMs": 0,
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "bugDone",
-              "value": "1"
-            }
-          ]
-        }
-      ],
-      "to": "SCENE_RETURN"
-    },
-    {
-      "id": "BUG_DEBUG",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Pones un breakpoint justo delante del bug.",
-          "delayMs": 0
-        },
-        {
-          "text": "El bug se para ante una señal de STOP del breakpoint y se queda dormido.",
-          "delayMs": 0,
-          "picture": "bug-debug"
-        },
-        {
-          "text": "El bug se detiene a reflexionar sobre su vida.",
-          "delayMs": 0
-        },
-        {
-          "text": "Se marcha. Más sabio. Y bastante más lento.",
-          "delayMs": 0,
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "bugDone",
-              "value": "1"
-            }
-          ]
-        }
-      ],
-      "to": "SCENE_RETURN"
-    },
-    {
-      "id": "BUG_RUN",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Corres. El bug también. Más rápido.",
-          "delayMs": 0,
-          "speed": "fast"
-        },
-        {
-          "text": "Te alcanza, te muerde un dedo y se va tan tranquilo.",
-          "delayMs": 0,
-          "effects": [
-            "shake"
-          ]
-        },
-        {
-          "text": "Tranquilidad: los bugs de 8 bits no son venenosos.\nCasi nunca.",
-          "delayMs": 0,
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "bugDone",
-              "value": "1"
-            }
-          ]
-        }
-      ],
-      "to": "SCENE_RETURN"
-    },
-    {
-      "id": "SALON_FIRE",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "{teaseQuip}",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        },
-        {
-          "text": "La chimenea sigue igual. El ventilador, también.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        },
-        {
-          "text": "La chimenea sigue ahí. Y el ventilador sigue haciendo «jo, jo, jo».",
+          "text": "Tres calles. En pijama. Gritando tu propio apellido.",
           "delayMs": 0,
           "when": {
             "vars": {
-              "fireSeen": "1"
-            },
-            "visits": {
-              "max": 2
+              "pick": "chase"
             }
           }
         },
         {
-          "text": "La chimenea está encendida. No calienta, pero da ambiente.\nComo los villancicos de la radio.",
-          "delayMs": 0,
-          "when": {
-            "notVars": {
-              "fireSeen": "1"
-            },
-            "visits": {
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "De dentro sale una voz grave:",
-          "delayMs": 0,
-          "when": {
-            "notVars": {
-              "fireSeen": "1"
-            },
-            "visits": {
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "«JO… JO… JO…»",
-          "delayMs": 600,
-          "speed": "slow",
-          "effects": [
-            "whisper"
-          ],
-          "when": {
-            "notVars": {
-              "fireSeen": "1"
-            },
-            "visits": {
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "Tranquilidad. Era el ventilador del procesador.",
-          "delayMs": 0,
-          "when": {
-            "notVars": {
-              "fireSeen": "1"
-            }
-          },
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "fireSeen",
-              "value": "1"
-            }
-          ]
-        },
-        {
-          "text": "Hay un calcetín colgado. Pone «USUARIO».\nAlgo abulta dentro.",
-          "delayMs": 0,
-          "when": {
-            "notItems": [
-              "manopla"
-            ]
-          },
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "stockingSeen",
-              "value": "1"
-            }
-          ]
-        },
-        {
-          "text": "El calcetín está vacío. Como mi paciencia en enero.",
-          "delayMs": 0,
-          "when": {
-            "items": [
-              "manopla"
-            ],
-            "visits": {
-              "max": 2
-            }
-          }
-        }
-      ],
-      "to": "SCENE_RETURN",
-      "actions": [
-        {
-          "type": "setVar",
-          "key": "teaseQuip",
-          "values": [
-            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
-            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
-            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
-            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
-            "Lo apunto en tu expediente. Sección: «insistencias».",
-            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
-            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
-            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "SALON_STOCKING",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Metes la mano en el calcetín.",
-          "delayMs": 0
-        },
-        {
-          "text": "Dentro hay… una manopla de horno.",
-          "delayMs": 300
-        },
-        {
-          "text": "Una manopla de horno roja y blanca.",
-          "delayMs": 0,
-          "picture": "mitt"
-        },
-        {
-          "text": "No preguntes por qué. Es Navidad. Aquí nada tiene sentido.",
-          "delayMs": 0,
-          "actions": [
-            {
-              "type": "addItem",
-              "item": "manopla"
-            }
-          ]
-        }
-      ],
-      "to": "SCENE_RETURN"
-    },
-    {
-      "id": "SALON_GIFT",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Un regalo enorme. La etiqueta dice:\n«PIEZA 1 DE 3. NO ABRIR HASTA EL 24».",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "La ironía me está matando.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "La cinta tiene 47 nudos. Los he contado.\nNo tenía otra cosa que hacer.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "Con las manos no lo vas a abrir. Necesitas algo que corte.",
-          "delayMs": 0,
-          "when": {
-            "notItems": [
-              "tijeras"
-            ],
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "Llevas unas tijeras en el inventario. Solo lo digo.",
-          "delayMs": 0,
-          "when": {
-            "items": [
-              "tijeras"
-            ],
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "Sigue teniendo 47 nudos. Los he vuelto a contar.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "Y sigues llevando unas tijeras. Lo dejo caer. Otra vez.",
-          "delayMs": 0,
-          "when": {
-            "items": [
-              "tijeras"
-            ],
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "{teaseQuip}",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        }
-      ],
-      "to": "SCENE_RETURN",
-      "actions": [
-        {
-          "type": "setVar",
-          "key": "teaseQuip",
-          "values": [
-            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
-            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
-            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
-            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
-            "Lo apunto en tu expediente. Sección: «insistencias».",
-            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
-            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
-            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "SALON_CUT",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Unas tijeras cortan el lazo, la tapa sale volando y aparece una estrella dorada.",
-          "delayMs": 0,
-          "picture": "gift-open"
-        },
-        {
-          "text": "Cortas la cinta. Nudo a nudo. Los 47.",
-          "delayMs": 0
-        },
-        {
-          "text": "Dentro del regalo hay… otro regalo.",
-          "delayMs": 300
-        },
-        {
-          "text": "Y dentro de ese, otro. Y otro. Y otro.",
-          "delayMs": 0,
-          "speed": "fast"
-        },
-        {
-          "text": "Noviembre tiene demasiado tiempo libre. Treinta días, para ser exactos.",
-          "delayMs": 0
-        },
-        {
-          "text": "Por fin: la estrella del árbol.\nCon razón el árbol estaba tan deprimido.",
-          "delayMs": 0,
-          "actions": [
-            {
-              "type": "addItem",
-              "item": "p20"
-            }
-          ]
-        },
-        {
-          "text": "¡Una pieza menos! Y mi orgullo sigue intacto.",
-          "delayMs": 0
-        }
-      ],
-      "to": "PIECE_PROGRESS"
-    },
-    {
-      "id": "COCINA",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "{roomQuip}",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        }
-      ],
-      "to": "SCENE_COCINA",
-      "actions": [
-        {
-          "type": "setVar",
-          "key": "roomQuip",
-          "values": [
-            "¿Otra vez en /COCINA? Las galletas no se mueven, tranquilidad.",
-            "/COCINA otra vez. El horno ya te saluda por tu nombre.",
-            "/COCINA. Otra vez. A este paso te contrato de pinche.",
-            "De vuelta a la cocina. Huele a galletas y a indecisión."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "COCINA_COOKIE",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Coges una galleta. Está calentita.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "Una galleta con forma de disquete de 1,44 MB.",
-          "delayMs": 0,
-          "picture": "cookie"
-        },
-        {
-          "text": "Tiene forma de disquete. Muy de la época.",
-          "delayMs": 0,
-          "actions": [
-            {
-              "type": "addItem",
-              "item": "galleta"
-            }
-          ]
-        },
-        {
-          "text": "Guárdala. Tengo un presentimiento.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "Otra galleta. Esta vez no te la comas, ¿eh?",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "Te veo venir. Esa también te la vas a comer.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        }
-      ],
-      "to": "SCENE_RETURN"
-    },
-    {
-      "id": "COCINA_EAT",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Te comes la galleta.",
-          "delayMs": 0,
-          "actions": [
-            {
-              "type": "removeItem",
-              "item": "galleta"
-            }
-          ]
-        },
-        {
-          "text": "…",
-          "delayMs": 0,
-          "speed": "slow",
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "Estaba buenísima.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "También era importante para la aventura.\nPero bueno, ya está dentro de ti.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "¿Segunda galleta? Vale. Navidad es Navidad.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "Tercera galleta. En algún lugar, tu médico ha suspirado.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3,
-              "max": 3
-            }
-          }
-        },
-        {
-          "text": "{teaseQuip}\nY sí: estaba buenísima. Como las otras.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 4
-            }
-          }
-        },
-        {
-          "text": "Por suerte, este horno es mágico: ha salido otra en la bandeja.",
-          "delayMs": 0
-        }
-      ],
-      "to": "SCENE_RETURN",
-      "actions": [
-        {
-          "type": "setVar",
-          "key": "teaseQuip",
-          "values": [
-            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
-            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
-            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
-            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
-            "Lo apunto en tu expediente. Sección: «insistencias».",
-            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
-            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
-            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "COCINA_DRAWER",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Solo quedan cucharas y el manual.\nEl manual dice «pulse cualquier tecla». No dice cuál.",
+          "text": "La furgoneta ha acelerado.",
           "delayMs": 0,
           "when": {
             "vars": {
-              "drawerOpened": "1"
+              "pick": "chase"
             }
           }
         },
         {
-          "text": "Abres el cajón. Dentro hay cucharas, un manual de 1987 y unas tijeras.",
+          "text": "Tienes 14 vídeos en el grupo de vecinos. No sales bien en ninguno.",
           "delayMs": 0,
           "when": {
-            "notVars": {
-              "drawerOpened": "1"
+            "vars": {
+              "pick": "chase"
             }
           }
         },
         {
-          "text": "Unas tijeras de mango rojo.",
+          "text": "Lo tiene él. Desde octubre.",
           "delayMs": 0,
-          "picture": "scissors",
           "when": {
-            "notVars": {
-              "drawerOpened": "1"
+            "vars": {
+              "pick": "neighbor"
             }
           }
         },
         {
-          "text": "Te llevas las tijeras.\nLas cucharas no, que somos una terminal, no un bar.",
+          "text": "También tiene tu aspiradora, dos macetas y tu correo de 2019.",
           "delayMs": 0,
           "when": {
-            "notVars": {
-              "drawerOpened": "1"
+            "vars": {
+              "pick": "neighbor"
             }
-          },
+          }
+        },
+        {
+          "text": "Dice que creía que eran regalos.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "neighbor"
+            }
+          }
+        },
+        {
+          "text": "Segundo intento: hoy, de 8:00 a 23:59.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "wait"
+            }
+          }
+        },
+        {
+          "text": "Has ido al baño once segundos.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "wait"
+            }
+          }
+        },
+        {
+          "text": "«Hemos pasado por su casa y no había nadie».",
+          "delayMs": 0,
+          "effects": [
+            "danger"
+          ],
+          "when": {
+            "vars": {
+              "pick": "wait"
+            }
+          }
+        }
+      ],
+      "to": "LOG_LIGHTS"
+    },
+    {
+      "id": "LOG_LIGHTS",
+      "type": "choice",
+      "prompt": "INSPECCIÓN TÉCNICA DE LUCES\nLas guardaste ordenadas en enero.\nHoy son una pelota. ¿Qué haces?",
+      "choices": [
+        {
+          "id": "untangle",
+          "label": "🧶 Desenredarlas con calma",
           "actions": [
             {
-              "type": "addItem",
-              "item": "tijeras"
+              "type": "setVar",
+              "key": "pick",
+              "value": "untangle"
+            },
+            {
+              "type": "count",
+              "key": "paz"
+            }
+          ],
+          "to": "LOG_LIGHTS_R"
+        },
+        {
+          "id": "ball",
+          "label": "🔮 Enchufarlas así, hechas una bola",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "ball"
+            },
+            {
+              "type": "count",
+              "key": "morro"
+            }
+          ],
+          "to": "LOG_LIGHTS_R"
+        },
+        {
+          "id": "cat",
+          "label": "🐈 Dejar que se encargue el gato",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "cat"
+            },
+            {
+              "type": "count",
+              "key": "caos"
+            }
+          ],
+          "to": "LOG_LIGHTS_R"
+        }
+      ]
+    },
+    {
+      "id": "LOG_LIGHTS_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Cuarenta minutos después has encontrado un extremo.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "untangle"
+            }
+          }
+        },
+        {
+          "text": "Era un cordón de tu zapato.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "untangle"
+            }
+          }
+        },
+        {
+          "text": "Queda moderno. Queda conceptual.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "ball"
+            }
+          }
+        },
+        {
+          "text": "Un museo te ofrece 30.000 euros.\nEl fontanero, 20 por llevársela.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "ball"
+            }
+          }
+        },
+        {
+          "text": "Meme: un gato mira a cámara y empuja despacio una bola de Navidad hasta tirarla de la mesa. «Esta bola. Sobraba».",
+          "delayMs": 0,
+          "picture": "cat",
+          "when": {
+            "vars": {
+              "pick": "cat"
+            }
+          }
+        },
+        {
+          "text": "El gato ha solucionado las luces.\nY el árbol. Y un jarrón que ni siquiera participaba.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "cat"
+            }
+          }
+        }
+      ],
+      "to": "LOG_REINDEER"
+    },
+    {
+      "id": "LOG_REINDEER",
+      "type": "choice",
+      "prompt": "ITV DEL TRINEO\nEl reno no pasa la revisión: lleva una luz roja en la nariz.\n¿Qué alegas?",
+      "choices": [
+        {
+          "id": "fog",
+          "label": "🌫️ Es la antiniebla",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "fog"
+            },
+            {
+              "type": "count",
+              "key": "morro"
+            }
+          ],
+          "to": "LOG_REINDEER_R"
+        },
+        {
+          "id": "cold",
+          "label": "🤧 Está resfriado",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "cold"
+            },
+            {
+              "type": "count",
+              "key": "paz"
+            }
+          ],
+          "to": "LOG_REINDEER_R"
+        },
+        {
+          "id": "cool",
+          "label": "😎 Es que es así de chulo",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "cool"
+            },
+            {
+              "type": "count",
+              "key": "caos"
+            }
+          ],
+          "to": "LOG_REINDEER_R"
+        }
+      ]
+    },
+    {
+      "id": "LOG_REINDEER_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "El inspector mira al reno. El reno mira al inspector.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "fog"
+            }
+          }
+        },
+        {
+          "text": "Cuela. No sé cómo, pero cuela.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "fog"
+            }
+          }
+        },
+        {
+          "text": "El inspector le ha dado un pañuelo y un caramelo.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "cold"
+            }
+          }
+        },
+        {
+          "text": "Ahora el reno quiere vivir con él.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "cold"
+            }
+          }
+        },
+        {
+          "text": "Meme: a un reno le bajan del cielo unas gafas de sol pixeladas. «ITV: aprobada. Con estilo».",
+          "delayMs": 0,
+          "picture": "deal",
+          "when": {
+            "vars": {
+              "pick": "cool"
+            }
+          }
+        },
+        {
+          "text": "El inspector no tiene respuesta para eso.\nNadie la tiene.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "cool"
+            }
+          }
+        },
+        {
+          "text": "Un momento. Me llaman de un tejado.",
+          "delayMs": 0
+        },
+        {
+          "text": "Meme: las piernas de Papá Noel patalean asomando de una chimenea. «Entraba. El año pasado».",
+          "delayMs": 0,
+          "picture": "santa"
+        }
+      ],
+      "to": "LOG_SANTA"
+    },
+    {
+      "id": "LOG_SANTA",
+      "type": "choice",
+      "prompt": "INCIDENCIA GRAVE\nPapá Noel se ha quedado atascado en la chimenea.\nEs talla XL. La chimenea, no. ¿Protocolo?",
+      "choices": [
+        {
+          "id": "butter",
+          "label": "🧈 Mantequilla",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "butter"
+            },
+            {
+              "type": "count",
+              "key": "caos"
             },
             {
               "type": "setVar",
-              "key": "drawerOpened",
-              "value": "1"
+              "key": "recSanta",
+              "value": "lanzaste a Papá Noel a Teruel con mantequilla"
             }
-          ]
-        }
-      ],
-      "to": "SCENE_RETURN"
-    },
-    {
-      "id": "COCINA_OVEN",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "El horno está a 250 grados.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "Dentro brilla algo: el espíritu navideño.\nRecién horneado.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "Si metes la mano así, a pelo, vas a aprender algo nuevo sobre el dolor.",
-          "delayMs": 0,
-          "when": {
-            "notItems": [
-              "manopla"
-            ],
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "Por suerte llevas una manopla. Mira tú qué casualidad.",
-          "delayMs": 0,
-          "when": {
-            "items": [
-              "manopla"
-            ],
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "El horno sigue a 250 grados.\nY el espíritu navideño sigue dentro, riéndose de ti.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "{teaseQuip}",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        }
-      ],
-      "to": "SCENE_RETURN",
-      "actions": [
-        {
-          "type": "setVar",
-          "key": "teaseQuip",
-          "values": [
-            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
-            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
-            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
-            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
-            "Lo apunto en tu expediente. Sección: «insistencias».",
-            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
-            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
-            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "COCINA_OVEN_TAKE",
-      "type": "sequence",
-      "lines": [],
-      "to": "OVEN_BURN",
-      "branches": [
-        {
-          "when": {
-            "items": [
-              "manopla"
-            ]
-          },
-          "to": "OVEN_OK"
-        }
-      ]
-    },
-    {
-      "id": "OVEN_BURN",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Metes la mano en el horno sin protección.",
-          "delayMs": 300,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "Del horno salen llamaradas: «¡¡250 ºC!!».",
-          "delayMs": 0,
-          "picture": "flames",
-          "effects": [
-            "danger"
           ],
-          "when": {
-            "visits": {
-              "max": 2
-            }
-          }
+          "to": "LOG_SANTA_R"
         },
         {
-          "text": "⚠️ ¡¡AAAAAAAAY!! ⚠️",
-          "delayMs": 0,
-          "effects": [
-            "danger",
-            "shake"
-          ],
-          "when": {
-            "visits": {
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "Eso ha sido valiente.\nY muy tonto. Sobre todo tonto.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "Busca algo para proteger la mano.\nEn esta cocina no hay. Pero en esta casa, quizá sí.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "¿Otra vez la mano en el horno?\nInteresante método de aprendizaje.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "No. Ya no te dejo.\nTe he retirado el permiso de horno.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          },
-          "effects": [
-            "danger"
-          ]
-        },
-        {
-          "text": "Para sacar algo que quema se usa algo que protege.\nPiensa en lo que cuelga en el salón.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        }
-      ],
-      "to": "SCENE_RETURN"
-    },
-    {
-      "id": "OVEN_OK",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Te pones la manopla.",
-          "delayMs": 0
-        },
-        {
-          "text": "La puerta del horno se abre y la manopla saca el espíritu navideño, brillando.",
-          "delayMs": 0,
-          "picture": "oven-open"
-        },
-        {
-          "text": "Sacas el espíritu navideño del horno.\nHuele a canela. Y un poco a cable quemado.",
-          "delayMs": 0,
-          "actions": [
-            {
-              "type": "addItem",
-              "item": "p7"
-            }
-          ]
-        },
-        {
-          "text": "Pieza conseguida. Y sin quemaduras.\nCasi estoy orgulloso.",
-          "delayMs": 0
-        }
-      ],
-      "to": "PIECE_PROGRESS"
-    },
-    {
-      "id": "PAPELERA",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "{roomQuip}",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        }
-      ],
-      "to": "SCENE_PAPELERA",
-      "actions": [
-        {
-          "type": "setVar",
-          "key": "roomQuip",
-          "values": [
-            "¿Otra vez en /PAPELERA? El gato ha empezado a cobrarte entrada.",
-            "/PAPELERA de nuevo. Aquí acaba todo lo que se borra… y tú, por lo visto.",
-            "/PAPELERA otra vez. ¿Vienes a reciclarte?",
-            "De vuelta en la papelera. El gato ha empezado a llevar la cuenta."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CAT_TALK",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "El gato te mira.",
-          "delayMs": 0,
-          "when": {
-            "notItems": [
-              "p2"
-            ],
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "Tú miras al gato.",
-          "delayMs": 0,
-          "when": {
-            "notItems": [
-              "p2"
-            ],
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "El gato bosteza. Ha ganado.",
-          "delayMs": 0,
-          "when": {
-            "notItems": [
-              "p2"
-            ],
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "Traduzco del gatuno:\n«La pieza es mía. Quien la quiera, que pague».",
-          "delayMs": 0,
-          "when": {
-            "notItems": [
-              "p2"
-            ],
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "Acepta pagos en galletas, por lo visto.",
-          "delayMs": 0,
-          "when": {
-            "notItems": [
-              "p2"
-            ],
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "El gato ronronea. Ya sois amigos.\nTe ha perdonado lo de la queja. Más o menos.",
-          "delayMs": 0,
-          "when": {
-            "items": [
-              "p2"
-            ],
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "El gato te ignora con una elegancia que ya quisieras.",
-          "delayMs": 0,
-          "when": {
-            "notItems": [
-              "p2"
-            ],
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "El gato sigue ronroneando. Ya está, no hace falta más.",
-          "delayMs": 0,
-          "when": {
-            "items": [
-              "p2"
-            ],
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "{teaseQuip}",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        }
-      ],
-      "to": "SCENE_RETURN",
-      "actions": [
-        {
-          "type": "setVar",
-          "key": "teaseQuip",
-          "values": [
-            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
-            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
-            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
-            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
-            "Lo apunto en tu expediente. Sección: «insistencias».",
-            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
-            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
-            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CAT_GIVE",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Le ofreces la galleta al gato.",
-          "delayMs": 0,
-          "actions": [
-            {
-              "type": "removeItem",
-              "item": "galleta"
-            }
-          ]
-        },
-        {
-          "text": "La olisquea…",
-          "delayMs": 300
-        },
-        {
-          "text": "…",
-          "delayMs": 0,
-          "speed": "slow"
-        },
-        {
-          "text": "El gato se come la galleta, «¡ÑAM!», y se aparta dejando ver un cascabel dorado.",
-          "delayMs": 0,
-          "picture": "cat-happy"
-        },
-        {
-          "text": "Se la come en 0,3 segundos.",
-          "delayMs": 0
-        },
-        {
-          "text": "Se levanta, se estira y se va a dormir a otro sitio.",
-          "delayMs": 0
-        },
-        {
-          "text": "Debajo había un cascabel dorado.\nCon razón el gato no se quería mover: le encanta el tintineo.",
-          "delayMs": 0,
-          "actions": [
-            {
-              "type": "addItem",
-              "item": "p2"
-            }
-          ]
-        },
-        {
-          "text": "Y la queja formal queda retirada. Bien jugado.",
-          "delayMs": 0
-        }
-      ],
-      "to": "PIECE_PROGRESS"
-    },
-    {
-      "id": "CAT_GRAB",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Alargas la mano hacia la pieza…",
-          "delayMs": 300,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "El gato bufa con el lomo erizado y saca las uñas: «FSSSH!».",
-          "delayMs": 0,
-          "picture": "cat-angry",
-          "effects": [
-            "danger",
-            "shake",
-            "glitch"
-          ],
-          "when": {
-            "visits": {
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "El gato te ha arañado.\nY ha presentado OTRA queja formal. Ya van dos.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "Quizá con educación. O con comida.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "¿Otra vez? El gato ya tiene abogado.\nY el abogado también es un gato.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "El gato ha bloqueado tu número.\nY ha cambiado la cerradura de la papelera.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        },
-        {
-          "text": "Con fuerza no. Con comida.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        }
-      ],
-      "to": "SCENE_RETURN"
-    },
-    {
-      "id": "RESTORE",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Restaurando archivos borrados…",
-          "delayMs": 300,
-          "speed": "fast"
-        },
-        {
-          "text": "- carta_papa_noel_2025.txt (sin respuesta)\n- dieta_enero_v14_FINAL_final_ESTE_SI.doc\n- fotos_cena_empresa (mejor no)\n- Cosas del trabajo (NO ABRIR)",
-          "delayMs": 0,
-          "speed": "fast"
-        },
-        {
-          "text": "Ah. Esa carpeta otra vez.",
-          "delayMs": 0,
+          "id": "push",
+          "label": "🙌 Empujar con delicadeza",
           "actions": [
             {
               "type": "setVar",
-              "key": "restored",
-              "value": "1"
+              "key": "pick",
+              "value": "push"
+            },
+            {
+              "type": "count",
+              "key": "paz"
+            },
+            {
+              "type": "setVar",
+              "key": "recSanta",
+              "value": "desatascaste a Papá Noel con un «plop» muy digno"
             }
-          ]
+          ],
+          "to": "LOG_SANTA_R"
+        },
+        {
+          "id": "leave",
+          "label": "🎍 Dejarlo ahí y decorarlo",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "leave"
+            },
+            {
+              "type": "count",
+              "key": "morro"
+            },
+            {
+              "type": "setVar",
+              "key": "recSanta",
+              "value": "decoraste a Papá Noel en vez de rescatarlo"
+            }
+          ],
+          "to": "LOG_SANTA_R"
         }
-      ],
-      "to": "SCENE_RETURN"
+      ]
     },
     {
-      "id": "FORBIDDEN",
+      "id": "LOG_SANTA_R",
       "type": "sequence",
       "lines": [
         {
-          "text": "Abriendo «Cosas del trabajo (NO ABRIR)»…",
-          "delayMs": 300,
-          "speed": "slow"
+          "text": "Ha salido disparado.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "butter"
+            }
+          }
         },
         {
-          "text": "⚠️ ACCESO DENEGADO ⚠️",
+          "text": "Va por Teruel. Que existe, y ahora lo sabe.",
           "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "butter"
+            }
+          }
+        },
+        {
+          "text": "Empujas. Suena un «plop».",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "push"
+            }
+          }
+        },
+        {
+          "text": "Ha dicho «jo, jo, jo», pero no lo decía de risa.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "push"
+            }
+          }
+        },
+        {
+          "text": "Le has colgado dos bolas y una guirnalda.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "leave"
+            }
+          }
+        },
+        {
+          "text": "Ahora calienta menos la chimenea,\npero el salón ha ganado muchísimo.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "leave"
+            }
+          }
+        }
+      ],
+      "to": "EXP4_END"
+    },
+    {
+      "id": "EXP4_END",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Un sello golpea el impreso: «MILAGRO».",
+          "delayMs": 0,
+          "picture": "stamp:MILAGRO",
           "effects": [
-            "danger",
-            "glitch",
             "shake"
-          ]
+          ],
+          "sound": "beep"
         },
         {
-          "text": "Una calavera con huesos cruzados: «NO ABRIR».",
-          "delayMs": 0,
-          "picture": "skull",
-          "effects": [
-            "danger"
-          ]
+          "text": "Cuatro de cinco.",
+          "delayMs": 0
         },
         {
-          "text": "…NO ABRIR significa NO ABRIR.",
+          "text": "Empiezo a pensar que eres competente.\nHe pedido cita para que me lo miren.",
+          "delayMs": 0
+        }
+      ],
+      "to": "EXP5",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "progress",
+          "value": "80"
+        }
+      ]
+    },
+    {
+      "id": "EXP5",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Cargando EXPEDIENTE 5/5",
           "delayMs": 0,
+          "loading": "EXPEDIENTE 5/5"
+        },
+        {
+          "text": "EXPEDIENTE 5/5\nFirma del desahucio.",
+          "delayMs": 0
+        },
+        {
+          "text": "Tiene que firmar el interesado. En persona.",
+          "delayMs": 0
+        },
+        {
+          "text": "Y el interesado… está detrás de ti.",
+          "delayMs": 1200,
           "speed": "slow",
           "effects": [
-            "blackout",
             "whisper"
           ]
         },
         {
-          "text": "Vale. Este susto te lo has buscado tú.",
-          "delayMs": 0,
-          "actions": [
-            {
-              "type": "setVar",
-              "key": "forbiddenOpened",
-              "value": "1"
-            }
-          ]
-        }
-      ],
-      "to": "SCENE_RETURN"
-    },
-    {
-      "id": "HINT",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Pista de NAVIDAD-OS (la primera es gratis; las demás, también):",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "¿Otra pista? Vale, pero esta te la apunto en la cuenta.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "Tercera pista. Empiezo a sospechar que me usas de chuleta.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3,
-              "max": 3
-            }
-          }
-        },
-        {
-          "text": "Cuarta pista. Esto ya no es ayuda, es una suscripción.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 4,
-              "max": 4
-            }
-          }
-        },
-        {
-          "text": "Te doy otra. Pero que conste que la terminal también tiene sentimientos.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 5
-            }
-          }
-        }
-      ],
-      "to": "HINT_CAT2",
-      "branches": [
-        {
-          "when": {
-            "items": [
-              "p20",
-              "p2",
-              "p7"
-            ]
-          },
-          "to": "HINT_DONE"
-        },
-        {
-          "when": {
-            "notItems": [
-              "tijeras",
-              "p20"
-            ]
-          },
-          "to": "HINT_SCISSORS"
-        },
-        {
-          "when": {
-            "notItems": [
-              "p20"
-            ]
-          },
-          "to": "HINT_CUT"
-        },
-        {
-          "when": {
-            "notItems": [
-              "manopla",
-              "p7"
-            ]
-          },
-          "to": "HINT_MITT"
-        },
-        {
-          "when": {
-            "notItems": [
-              "p7"
-            ]
-          },
-          "to": "HINT_OVEN"
-        },
-        {
-          "when": {
-            "notItems": [
-              "galleta",
-              "p2"
-            ]
-          },
-          "to": "HINT_CAT"
-        }
-      ],
-      "actions": []
-    },
-    {
-      "id": "HINT_DONE",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "¿Una pista? Tienes las tres piezas.\nLa pista es: abre /NAVIDAD. ¿A qué esperas, a Reyes?",
-          "delayMs": 0
-        }
-      ],
-      "to": "SCENE_RETURN"
-    },
-    {
-      "id": "HINT_SCISSORS",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "El regalo de /SALON tiene 47 nudos. Necesitas algo que corte.\n¿Dónde se guardan las cosas que cortan? En un cajón. De una cocina.",
-          "delayMs": 0
-        }
-      ],
-      "to": "SCENE_RETURN"
-    },
-    {
-      "id": "HINT_CUT",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Tienes tijeras. Elígelas en el inventario\ny pulsa el regalo de /SALON.",
-          "delayMs": 0
-        }
-      ],
-      "to": "SCENE_RETURN"
-    },
-    {
-      "id": "HINT_MITT",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "El espíritu navideño del horno quema. Necesitas algo para la mano.\nEse calcetín de la chimenea del salón abulta mucho…",
-          "delayMs": 0
-        }
-      ],
-      "to": "SCENE_RETURN"
-    },
-    {
-      "id": "HINT_OVEN",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Ya tienes la manopla. Elígela en el inventario\ny pulsa el horno de /COCINA.",
-          "delayMs": 0
-        }
-      ],
-      "to": "SCENE_RETURN"
-    },
-    {
-      "id": "HINT_CAT",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "El gato de /PAPELERA no trabaja gratis.\nCobra en galletas. Y hay una cocina llena.",
-          "delayMs": 0
-        }
-      ],
-      "to": "SCENE_RETURN"
-    },
-    {
-      "id": "HINT_CAT2",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Tienes una galleta. Elígela en el inventario\ny pulsa al gato de /PAPELERA. Y no te la comas.",
-          "delayMs": 0
-        }
-      ],
-      "to": "SCENE_RETURN"
-    },
-    {
-      "id": "DOOR",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Intentando abrir /NAVIDAD…",
-          "delayMs": 300
-        }
-      ],
-      "to": "DOOR_LOCKED",
-      "branches": [
-        {
-          "when": {
-            "items": [
-              "p20",
-              "p2",
-              "p7"
-            ]
-          },
-          "to": "DOOR_OPEN"
-        }
-      ]
-    },
-    {
-      "id": "DOOR_LOCKED",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Sigue cerrada. Las puertas no se abren por insistencia.\nBueno, las del metro sí.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 2,
-              "max": 2
-            }
-          }
-        },
-        {
-          "text": "{teaseQuip}",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "min": 3
-            }
-          }
-        },
-        {
-          "text": "Un candado dorado con la etiqueta «NAVIDAD»: acceso denegado.",
-          "delayMs": 0,
-          "picture": "lock",
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        },
-        {
-          "text": "ACCESO DENEGADO.",
-          "delayMs": 0,
-          "effects": [
-            "danger"
-          ]
-        },
-        {
-          "text": "Esta carpeta necesita las tres piezas de la Navidad:",
-          "delayMs": 0
-        },
-        {
-          "text": "[x] ⭐ La estrella",
-          "delayMs": 0,
-          "speed": "fast",
-          "when": {
-            "items": [
-              "p20"
-            ]
-          }
-        },
-        {
-          "text": "[ ] ⭐ La estrella",
-          "delayMs": 0,
-          "speed": "fast",
-          "when": {
-            "notItems": [
-              "p20"
-            ]
-          }
-        },
-        {
-          "text": "[x] 🔔 El cascabel",
-          "delayMs": 0,
-          "speed": "fast",
-          "when": {
-            "items": [
-              "p2"
-            ]
-          }
-        },
-        {
-          "text": "[ ] 🔔 El cascabel",
-          "delayMs": 0,
-          "speed": "fast",
-          "when": {
-            "notItems": [
-              "p2"
-            ]
-          }
-        },
-        {
-          "text": "[x] ✨ El espíritu navideño",
-          "delayMs": 0,
-          "speed": "fast",
-          "when": {
-            "items": [
-              "p7"
-            ]
-          }
-        },
-        {
-          "text": "[ ] ✨ El espíritu navideño",
-          "delayMs": 0,
-          "speed": "fast",
-          "when": {
-            "notItems": [
-              "p7"
-            ]
-          }
-        },
-        {
-          "text": "Vuelve cuando las tengas. Aquí te espero.\nNo es que tenga otra opción.",
-          "delayMs": 0,
-          "when": {
-            "visits": {
-              "max": 1
-            }
-          }
-        }
-      ],
-      "to": "SCENE_RETURN",
-      "actions": [
-        {
-          "type": "setVar",
-          "key": "teaseQuip",
-          "values": [
-            "Esto ya lo has visto. Lo sé. Yo lo sé todo.",
-            "Mismo sitio, misma respuesta.\nEsto no es una tragaperras.",
-            "Si sigues pulsando aquí, voy a empezar a cobrar por clic.",
-            "Hacer lo mismo esperando un resultado distinto tiene un nombre.\nY no es «estrategia».",
-            "Lo apunto en tu expediente. Sección: «insistencias».",
-            "¿Buscas un final secreto? Aquí no hay.\nPero gracias por la fe.",
-            "Mis circuitos se aburren. Y eso que tengo 64 KB de paciencia.",
-            "Otra vez. ¿Sabes que hay más cosas en esta casa, verdad?"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "DOOR_OPEN",
-      "type": "sequence",
-      "lines": [
-        {
-          "text": "Las tres piezas brillan en tu inventario.",
-          "delayMs": 0
-        },
-        {
-          "text": "Colocando la estrella…",
-          "delayMs": 0,
-          "speed": "fast",
-          "actions": [
-            {
-              "type": "removeItem",
-              "item": "p20"
-            }
-          ]
-        },
-        {
-          "text": "Colgando el cascabel…",
-          "delayMs": 0,
-          "speed": "fast",
-          "actions": [
-            {
-              "type": "removeItem",
-              "item": "p2"
-            }
-          ]
-        },
-        {
-          "text": "Soltando el espíritu navideño…",
-          "delayMs": 0,
-          "speed": "fast",
-          "actions": [
-            {
-              "type": "removeItem",
-              "item": "p7"
-            }
-          ]
-        },
-        {
-          "text": "El candado se abre, la puerta se desliza y aparece «ACCESO CONCEDIDO».",
-          "delayMs": 0,
-          "picture": "lock-open"
-        },
-        {
-          "text": "«NAVIDAD» en grande, con fuegos artificiales.",
-          "delayMs": 0,
-          "picture": "navidad",
-          "sound": "tada"
-        },
-        {
-          "text": "La puerta de /NAVIDAD se abre lentamente…",
-          "delayMs": 400,
-          "speed": "slow"
-        },
-        {
-          "text": "Y ahí está.",
+          "text": "Era broma. Está delante.",
           "delayMs": 300
         },
         {
@@ -4572,11 +3978,7 @@
           "delayMs": 0
         },
         {
-          "text": "Noviembre dice:\n«¿De verdad creías que me iba a ir así, sin más?»",
-          "delayMs": 0
-        },
-        {
-          "text": "«He sido un mes… largo. Treinta días que se han hecho sesenta. Me merezco una despedida».",
+          "text": "Noviembre dice:\n«He sido un mes… largo. Treinta días que se han hecho sesenta».",
           "delayMs": 0
         }
       ],
@@ -4590,17 +3992,35 @@
         {
           "id": "you",
           "label": "🥹 Conocerte, Noviembre",
-          "to": "BOSS_FLATTER"
+          "to": "BOSS_FLATTER",
+          "actions": [
+            {
+              "type": "count",
+              "key": "paz"
+            }
+          ]
         },
         {
           "id": "end",
           "label": "🎉 Que se acaba",
-          "to": "BOSS_ROAST"
+          "to": "BOSS_ROAST",
+          "actions": [
+            {
+              "type": "count",
+              "key": "caos"
+            }
+          ]
         },
         {
           "id": "forget",
           "label": "🤷 No me acuerdo",
-          "to": "BOSS_FORGET"
+          "to": "BOSS_FORGET",
+          "actions": [
+            {
+              "type": "count",
+              "key": "morro"
+            }
+          ]
         }
       ]
     },
@@ -4624,7 +4044,7 @@
           "delayMs": 0
         }
       ],
-      "to": "CLOSE_2026"
+      "to": "BOSS_WHY"
     },
     {
       "id": "BOSS_ROAST",
@@ -4646,7 +4066,7 @@
           "delayMs": 0
         }
       ],
-      "to": "CLOSE_2026"
+      "to": "BOSS_WHY"
     },
     {
       "id": "BOSS_FORGET",
@@ -4665,7 +4085,268 @@
           "delayMs": 0
         }
       ],
+      "to": "BOSS_WHY"
+    },
+    {
+      "id": "BOSS_WHY",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Noviembre suspira:\n«¿Sabes lo que es que te pongan los adornos encima\ncuando todavía te quedan tres semanas?»",
+          "delayMs": 0
+        },
+        {
+          "text": "Vaya. Igual tiene un poco de razón.",
+          "delayMs": 0,
+          "effects": [
+            "whisper"
+          ]
+        }
+      ],
+      "to": "BOSS_COMFORT"
+    },
+    {
+      "id": "BOSS_COMFORT",
+      "type": "choice",
+      "prompt": "Noviembre tiene los ojos vidriosos.\n¿Qué le dices?",
+      "choices": [
+        {
+          "id": "bridge",
+          "label": "📅 Tienes un festivo. Febrero no tiene ni eso",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "bridge"
+            },
+            {
+              "type": "count",
+              "key": "paz"
+            }
+          ],
+          "to": "BOSS_COMFORT_R"
+        },
+        {
+          "id": "soup",
+          "label": "🍲 Eres el mes del cocido",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "soup"
+            },
+            {
+              "type": "count",
+              "key": "caos"
+            }
+          ],
+          "to": "BOSS_COMFORT_R"
+        },
+        {
+          "id": "sales",
+          "label": "🏷️ Sin ti no habría Black Friday",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "sales"
+            },
+            {
+              "type": "count",
+              "key": "morro"
+            }
+          ],
+          "to": "BOSS_COMFORT_R"
+        }
+      ]
+    },
+    {
+      "id": "BOSS_COMFORT_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "«…Es verdad. Pobre febrero».",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "bridge"
+            }
+          }
+        },
+        {
+          "text": "Nada une más que un tercero al que le va peor.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "bridge"
+            }
+          }
+        },
+        {
+          "text": "Noviembre levanta la cabeza.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "soup"
+            }
+          }
+        },
+        {
+          "text": "«¿El mes del cocido?»",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "soup"
+            }
+          }
+        },
+        {
+          "text": "Acabas de darle una identidad.\nHa pedido tarjetas de visita.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "soup"
+            }
+          }
+        },
+        {
+          "text": "«O sea, que solo me queréis por el dinero».",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "sales"
+            }
+          }
+        },
+        {
+          "text": "Silencio incómodo.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "sales"
+            }
+          }
+        },
+        {
+          "text": "Sí. Pero dicho así suena feo.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "sales"
+            }
+          }
+        }
+      ],
+      "to": "BOSS_SIGN"
+    },
+    {
+      "id": "BOSS_SIGN",
+      "type": "choice",
+      "prompt": "IMPRESO FINAL · Desahucio amistoso\nFirme aquí, por favor:\n\n  ✍️  ____________________",
+      "choices": [
+        {
+          "id": "sign",
+          "label": "✍️ Firmar con mi nombre",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Firma registrada.\nParece el electrocardiograma de una gallina. Me encanta."
+            }
+          ],
+          "to": "BOSS_SIGN_R"
+        },
+        {
+          "id": "cat",
+          "label": "🖍️ Hacer un garabato",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Aceptado. Es la firma más legal que he visto hoy.\nParece un reno. O una lavadora. Arte moderno."
+            }
+          ],
+          "to": "BOSS_SIGN_R"
+        },
+        {
+          "id": "print",
+          "label": "👆 Huella dactilar (de turrón)",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "fr",
+              "value": "Huella registrada.\nAhora el formulario huele a almendra. Y se ha pegado a la pantalla."
+            }
+          ],
+          "to": "BOSS_SIGN_R"
+        }
+      ]
+    },
+    {
+      "id": "BOSS_SIGN_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "{fr}",
+          "delayMs": 0
+        },
+        {
+          "text": "Noviembre también ha firmado.\nCon una hoja seca. Qué intenso es.",
+          "delayMs": 0
+        }
+      ],
       "to": "CLOSE_2026"
+    },
+    {
+      "id": "CLOSE_2026",
+      "type": "choice",
+      "prompt": "¿Qué haces con Noviembre?",
+      "choices": [
+        {
+          "id": "force",
+          "label": "Forzar el cierre",
+          "to": "CLOSE_FORCE",
+          "actions": [
+            {
+              "type": "count",
+              "key": "caos"
+            }
+          ]
+        },
+        {
+          "id": "please",
+          "label": "Pedírselo por favor",
+          "to": "CLOSE_PLEASE",
+          "actions": [
+            {
+              "type": "count",
+              "key": "paz"
+            }
+          ]
+        },
+        {
+          "id": "stay",
+          "label": "Dejar que se quede",
+          "to": "CLOSE_STAY",
+          "actions": [
+            {
+              "type": "count",
+              "key": "morro"
+            }
+          ]
+        },
+        {
+          "id": "farewell",
+          "label": "🎆 Hacerle una despedida como se merece",
+          "to": "CLOSE_FAREWELL",
+          "actions": [
+            {
+              "type": "count",
+              "key": "paz"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "CLOSE_FAREWELL",
@@ -4693,33 +4374,6 @@
         }
       ],
       "to": "DEPLOY_FINISH"
-    },
-    {
-      "id": "CLOSE_2026",
-      "type": "choice",
-      "prompt": "¿Qué haces con Noviembre?",
-      "choices": [
-        {
-          "id": "force",
-          "label": "Forzar el cierre",
-          "to": "CLOSE_FORCE"
-        },
-        {
-          "id": "please",
-          "label": "Pedírselo por favor",
-          "to": "CLOSE_PLEASE"
-        },
-        {
-          "id": "stay",
-          "label": "Dejar que se quede",
-          "to": "CLOSE_STAY"
-        },
-        {
-          "id": "farewell",
-          "label": "🎆 Hacerle una despedida como se merece",
-          "to": "CLOSE_FAREWELL"
-        }
-      ]
     },
     {
       "id": "CLOSE_FORCE",
@@ -4801,12 +4455,41 @@
           "sound": "tada"
         }
       ],
-      "to": "FINAL"
+      "to": "FINAL",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "progress",
+          "value": "99"
+        }
+      ]
     },
     {
       "id": "FINAL",
       "type": "sequence",
+      "actions": [
+        {
+          "type": "setVar",
+          "key": "progress",
+          "value": "100"
+        },
+        {
+          "type": "top",
+          "key": "profile",
+          "from": [
+            "caos",
+            "paz",
+            "morro"
+          ]
+        }
+      ],
       "lines": [
+        {
+          "text": "«NAVIDAD» en grande, con fuegos artificiales.",
+          "delayMs": 0,
+          "picture": "navidad",
+          "sound": "tada"
+        },
         {
           "text": "🎄 NAVIDAD 2026 INSTALADA CON ÉXITO 🎄\n*Inserte sonido de aplausos*",
           "delayMs": 0,
@@ -4818,16 +4501,107 @@
           "picture": "tree"
         },
         {
-          "text": "Has recorrido un sistema entero, cortado 47 nudos,\nsobornado a un gato y vaciado un horno.",
+          "text": "Queda un trámite. Mientras jugabas, he ido tomando notas.",
+          "delayMs": 0
+        }
+      ],
+      "to": "FINAL_ASK"
+    },
+    {
+      "id": "FINAL_ASK",
+      "type": "choice",
+      "prompt": "Tengo aquí tu expediente completo.\n¿Quieres verlo?",
+      "choices": [
+        {
+          "id": "show",
+          "label": "📂 Enséñamelo",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "show"
+            }
+          ],
+          "to": "FINAL_ASK_R"
+        },
+        {
+          "id": "burn",
+          "label": "🔥 Quémalo",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "burn"
+            }
+          ],
+          "to": "FINAL_ASK_R"
+        },
+        {
+          "id": "deny",
+          "label": "🙄 Seguro que no es para tanto",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "deny"
+            }
+          ],
+          "to": "FINAL_ASK_R"
+        }
+      ]
+    },
+    {
+      "id": "FINAL_ASK_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Valiente. Luego no me vengas llorando.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "show"
+            }
+          }
+        },
+        {
+          "text": "Tengo copia. En la nube. En tres nubes.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "burn"
+            }
+          }
+        },
+        {
+          "text": "Eso mismo pone en la página uno.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "deny"
+            }
+          }
+        }
+      ],
+      "to": "REPORT"
+    },
+    {
+      "id": "REPORT",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Tu expediente, para la posteridad:",
           "delayMs": 0
         },
         {
-          "text": "No has escrito código.\nPero has hecho lo mismo que un programador:\nprobar, fallar, insistir y seguir adelante.",
+          "text": "- Por teléfono, {recCall}.\n- En la cena, {recDinner}.\n- Con los regalos, {recGift}.\n- Y {recSanta}.",
           "delayMs": 0
         },
         {
-          "text": "¡¡Y SIN CAFÉ!!\nA efectos prácticos, eres ingeniero.",
-          "delayMs": 0
+          "text": "Esto se lo enseño yo a tu próxima cita.",
+          "delayMs": 0,
+          "effects": [
+            "whisper"
+          ]
         },
         {
           "text": "{attitudeEnding}",
@@ -4845,12 +4619,160 @@
           ]
         },
         {
-          "text": "(Recoja su diploma falso al final de esta sesión.)",
+          "text": "Y ahora, tu diploma.\nHe analizado todas tus decisiones. Todas.",
+          "delayMs": 0
+        },
+        {
+          "text": "Diploma: Doctorado en Caos Navideño, a nombre de {nick}.",
+          "delayMs": 0,
+          "picture": "diploma:CAOS NAVIDEÑO",
+          "sound": "tada",
+          "when": {
+            "vars": {
+              "profile": "caos"
+            }
+          }
+        },
+        {
+          "text": "Si había una opción peor, la elegías.\nEres el motivo por el que los petardos llevan instrucciones.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "profile": "caos"
+            }
+          }
+        },
+        {
+          "text": "Diploma: Doctorado en Diplomacia de Mesa, a nombre de {nick}.",
+          "delayMs": 0,
+          "picture": "diploma:DIPLOMACIA DE MESA",
+          "sound": "tada",
+          "when": {
+            "vars": {
+              "profile": "paz"
+            }
+          }
+        },
+        {
+          "text": "Has sido amable, paciente y razonable.\nTe van a tocar todos los platos por fregar.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "profile": "paz"
+            }
+          }
+        },
+        {
+          "text": "Diploma: Doctorado en Escaqueo Avanzado, a nombre de {nick}.",
+          "delayMs": 0,
+          "picture": "diploma:ESCAQUEO AVANZADO",
+          "sound": "tada",
+          "when": {
+            "vars": {
+              "profile": "morro"
+            }
+          }
+        },
+        {
+          "text": "Has llegado al final sin hacer casi nada.\nNo es vagancia: es eficiencia energética.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "profile": "morro"
+            }
+          }
+        }
+      ],
+      "to": "DIPLOMA_ASK"
+    },
+    {
+      "id": "DIPLOMA_ASK",
+      "type": "choice",
+      "prompt": "¿Dónde vas a colgar el diploma?",
+      "choices": [
+        {
+          "id": "living",
+          "label": "🖼️ En el salón, bien visible",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "living"
+            }
+          ],
+          "to": "DIPLOMA_ASK_R"
+        },
+        {
+          "id": "bath",
+          "label": "🚽 En el baño",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "bath"
+            }
+          ],
+          "to": "DIPLOMA_ASK_R"
+        },
+        {
+          "id": "cv",
+          "label": "💼 Lo pongo en el currículum",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "cv"
+            }
+          ],
+          "to": "DIPLOMA_ASK_R"
+        }
+      ]
+    },
+    {
+      "id": "DIPLOMA_ASK_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Tu cuñado ya ha dicho que él tiene uno más grande.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "living"
+            }
+          }
+        },
+        {
+          "text": "Es donde más tiempo lo va a leer la gente. Estrategia pura.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "bath"
+            }
+          }
+        },
+        {
+          "text": "Pues mira, he visto másteres con menos fundamento.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "cv"
+            }
+          }
+        },
+        {
+          "text": "(El diploma no tiene validez oficial. Ni extraoficial.)",
           "delayMs": 0,
           "effects": [
             "whisper"
           ]
-        },
+        }
+      ],
+      "to": "GOODBYE"
+    },
+    {
+      "id": "GOODBYE",
+      "type": "sequence",
+      "lines": [
         {
           "text": "¡¡Feliz Navidad!! 🎄\nQue la cena salga rica, que el cuñado hable poco\ny que te toque algo mejor que un pijama de renos.\n\nY recuerda: se aceptan propinas. Y turrones.",
           "delayMs": 0
@@ -5000,462 +4922,423 @@
         }
       ],
       "terminal": true
-    }
-  ],
-  "items": {
-    "galleta": {
-      "name": "Galleta",
-      "icon": "🍪"
     },
-    "tijeras": {
-      "name": "Tijeras",
-      "icon": "✂️"
-    },
-    "manopla": {
-      "name": "Manopla",
-      "icon": "🧤"
-    },
-    "p20": {
-      "name": "La estrella",
-      "icon": "⭐"
-    },
-    "p2": {
-      "name": "El cascabel",
-      "icon": "🔔"
-    },
-    "p7": {
-      "name": "El espíritu navideño",
-      "icon": "✨"
-    }
-  },
-  "scenes": {
-    "HUB": {
-      "title": "C:\\NAVIDAD",
-      "image": "HUB",
-      "hotspots": [
+    {
+      "id": "SCARE_FORMAT_B",
+      "type": "sequence",
+      "lines": [
         {
-          "id": "salon",
-          "label": "/SALON",
-          "x": 10,
-          "y": 24,
-          "w": 56,
-          "h": 114,
-          "actions": [
-            {
-              "label": "🚪 Entrar",
-              "to": "SALON"
-            }
-          ]
-        },
-        {
-          "id": "cocina",
-          "label": "/COCINA",
-          "x": 70,
-          "y": 24,
-          "w": 56,
-          "h": 114,
-          "actions": [
-            {
-              "label": "🚪 Entrar",
-              "to": "COCINA"
-            }
-          ]
-        },
-        {
-          "id": "papelera",
-          "label": "/PAPELERA",
-          "x": 194,
-          "y": 24,
-          "w": 56,
-          "h": 114,
-          "actions": [
-            {
-              "label": "🚪 Entrar",
-              "to": "PAPELERA"
-            }
-          ]
-        },
-        {
-          "id": "door",
-          "label": "/NAVIDAD",
-          "x": 254,
-          "y": 24,
-          "w": 56,
-          "h": 114,
-          "actions": [
-            {
-              "label": "🔍 Mirar",
-              "to": "DOOR_LOOK"
-            },
-            {
-              "label": "🔓 Abrir",
-              "to": "DOOR"
-            }
-          ]
-        },
-        {
-          "id": "terminal",
-          "label": "NAVIDAD-OS",
-          "x": 128,
-          "y": 74,
-          "w": 64,
-          "h": 64,
-          "actions": [
-            {
-              "label": "💡 Pedir una pista",
-              "to": "HINT"
-            },
-            {
-              "label": "💬 Charlar",
-              "to": "CHAT"
-            },
-            {
-              "label": "🔍 Mirar",
-              "to": "TERM_LOOK"
-            }
-          ]
+          "text": "Aunque habría dado un disco duro por ver tu cara.",
+          "delayMs": 0
         }
-      ]
+      ],
+      "to": "FAKE_ERROR"
     },
-    "SALON": {
-      "title": "/SALON",
-      "image": "SALON",
-      "hotspots": [
+    {
+      "id": "SCARE_FORMAT_ASK",
+      "type": "choice",
+      "prompt": "Pregunta con fines científicos.\n¿Cuánto te has asustado?",
+      "choices": [
         {
-          "id": "tree",
-          "label": "ÁRBOL",
-          "x": 18,
-          "y": 22,
-          "w": 78,
-          "h": 120,
+          "id": "none",
+          "label": "😐 Nada. Ni un poquito",
           "actions": [
             {
-              "label": "🔍 Mirar",
-              "to": "SALON_TREE"
-            }
-          ]
-        },
-        {
-          "id": "fire",
-          "label": "CHIMENEA",
-          "x": 110,
-          "y": 44,
-          "w": 96,
-          "h": 96,
-          "actions": [
-            {
-              "label": "🔍 Mirar",
-              "to": "SALON_FIRE"
-            }
-          ]
-        },
-        {
-          "id": "stocking",
-          "label": "CALCETÍN",
-          "x": 202,
-          "y": 64,
-          "w": 28,
-          "h": 46,
-          "when": {
-            "notItems": [
-              "manopla"
-            ]
-          },
-          "actions": [
-            {
-              "label": "✋ Coger lo de dentro",
-              "to": "SALON_STOCKING"
+              "type": "setVar",
+              "key": "pick",
+              "value": "none"
             },
             {
-              "label": "🔍 Mirar",
-              "to": "STOCKING_LOOK"
-            }
-          ]
-        },
-        {
-          "id": "gift",
-          "label": "REGALO",
-          "x": 234,
-          "y": 90,
-          "w": 62,
-          "h": 50,
-          "when": {
-            "notItems": [
-              "p20"
-            ]
-          },
-          "actions": [
-            {
-              "label": "🔍 Mirar",
-              "to": "SALON_GIFT"
-            },
-            {
-              "label": "✋ Abrir",
-              "to": "GIFT_HANDS"
+              "type": "count",
+              "key": "morro"
             }
           ],
-          "uses": [
-            {
-              "item": "tijeras",
-              "to": "SALON_CUT"
-            }
-          ]
+          "to": "SCARE_FORMAT_ASK_R"
         },
         {
-          "id": "giftOpen",
-          "label": "REGALO (abierto)",
-          "x": 234,
-          "y": 100,
-          "w": 86,
-          "h": 42,
-          "when": {
-            "items": [
-              "p20"
-            ]
-          },
+          "id": "bit",
+          "label": "😳 Un poco",
           "actions": [
             {
-              "label": "🔍 Mirar",
-              "to": "GIFT_DONE"
+              "type": "setVar",
+              "key": "pick",
+              "value": "bit"
+            },
+            {
+              "type": "count",
+              "key": "paz"
             }
-          ]
+          ],
+          "to": "SCARE_FORMAT_ASK_R"
         },
         {
-          "id": "exit",
-          "label": "SALIR",
-          "x": 4,
-          "w": 58,
-          "h": 30,
-          "y": 146,
+          "id": "lots",
+          "label": "😱 He visto pasar mi vida",
           "actions": [
             {
-              "label": "🚪 Volver al directorio raíz",
-              "to": "SCENE_HUB"
+              "type": "setVar",
+              "key": "pick",
+              "value": "lots"
+            },
+            {
+              "type": "count",
+              "key": "caos"
             }
-          ]
+          ],
+          "to": "SCARE_FORMAT_ASK_R"
         }
       ]
     },
-    "COCINA": {
-      "title": "/COCINA",
-      "image": "COCINA",
-      "hotspots": [
+    {
+      "id": "SCARE_FORMAT_ASK_R",
+      "type": "sequence",
+      "lines": [
         {
-          "id": "tray",
-          "label": "GALLETAS",
-          "x": 18,
-          "y": 66,
-          "w": 62,
-          "h": 30,
-          "actions": [
-            {
-              "label": "✋ Coger una galleta",
-              "to": "COCINA_COOKIE",
-              "when": {
-                "notItems": [
-                  "galleta"
-                ]
-              }
-            },
-            {
-              "label": "🍪 Comerte la galleta",
-              "to": "COCINA_EAT",
-              "when": {
-                "items": [
-                  "galleta"
-                ]
-              }
-            },
-            {
-              "label": "🔍 Mirar",
-              "to": "TRAY_LOOK"
-            }
-          ]
-        },
-        {
-          "id": "drawer",
-          "label": "CAJÓN",
-          "x": 94,
-          "y": 102,
-          "w": 68,
-          "h": 24,
-          "actions": [
-            {
-              "label": "✋ Abrir",
-              "to": "COCINA_DRAWER"
-            }
-          ]
-        },
-        {
-          "id": "oven",
-          "label": "HORNO",
-          "x": 212,
-          "y": 52,
-          "w": 92,
-          "h": 88,
+          "text": "Ya. Y el grito lo ha dado la impresora.",
+          "delayMs": 0,
           "when": {
-            "notItems": [
-              "p7"
-            ]
-          },
+            "vars": {
+              "pick": "none"
+            }
+          }
+        },
+        {
+          "text": "Gracias por la sinceridad.\nLa guardo para usarla en tu contra.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "bit"
+            }
+          }
+        },
+        {
+          "text": "¿Y qué tal? ¿Había anuncios?",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "lots"
+            }
+          }
+        }
+      ],
+      "to": "SCARE_FORMAT_B"
+    },
+    {
+      "id": "FORM_INTRO_B",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Son solo seis.\nBueno, siete. Depende de cómo te portes.",
+          "delayMs": 0,
+          "sound": "beep"
+        },
+        {
+          "text": "Tranquilidad. Los he hecho cortitos.\nMentira.",
+          "delayMs": 0,
+          "speed": "slow"
+        }
+      ],
+      "to": "FORM_DATA"
+    },
+    {
+      "id": "FORM_INTRO_ASK",
+      "type": "choice",
+      "prompt": "¿Qué tal llevas la burocracia?",
+      "choices": [
+        {
+          "id": "love",
+          "label": "🤓 Me encanta. Tengo carpetas de colores",
           "actions": [
             {
-              "label": "🔍 Mirar",
-              "to": "COCINA_OVEN"
+              "type": "setVar",
+              "key": "pick",
+              "value": "love"
             },
             {
-              "label": "🔥 Sacar el espíritu navideño",
-              "to": "COCINA_OVEN_TAKE"
+              "type": "count",
+              "key": "paz"
             }
           ],
-          "uses": [
-            {
-              "item": "manopla",
-              "to": "OVEN_OK"
-            }
-          ]
+          "to": "FORM_INTRO_ASK_R"
         },
         {
-          "id": "ovenEmpty",
-          "label": "HORNO",
-          "x": 212,
-          "y": 52,
-          "w": 92,
-          "h": 88,
-          "when": {
-            "items": [
-              "p7"
-            ]
-          },
+          "id": "hate",
+          "label": "🤯 Un día lloré en una gestoría",
           "actions": [
             {
-              "label": "🔍 Mirar",
-              "to": "OVEN_EMPTY"
+              "type": "setVar",
+              "key": "pick",
+              "value": "hate"
+            },
+            {
+              "type": "count",
+              "key": "caos"
             }
-          ]
+          ],
+          "to": "FORM_INTRO_ASK_R"
         },
         {
-          "id": "exit",
-          "label": "SALIR",
-          "x": 4,
-          "w": 58,
-          "h": 30,
-          "y": 146,
+          "id": "mom",
+          "label": "👩 Me la hace mi madre",
           "actions": [
             {
-              "label": "🚪 Volver al directorio raíz",
-              "to": "SCENE_HUB"
+              "type": "setVar",
+              "key": "pick",
+              "value": "mom"
+            },
+            {
+              "type": "count",
+              "key": "morro"
             }
-          ]
+          ],
+          "to": "FORM_INTRO_ASK_R"
         }
       ]
     },
-    "PAPELERA": {
-      "title": "/PAPELERA",
-      "image": "PAPELERA",
-      "hotspots": [
+    {
+      "id": "FORM_INTRO_ASK_R",
+      "type": "sequence",
+      "lines": [
         {
-          "id": "cat",
-          "label": "GATO",
-          "x": 22,
-          "y": 20,
-          "w": 76,
-          "h": 120,
+          "text": "Con separadores, imagino.\nMe das un miedo que no te puedo explicar.",
+          "delayMs": 0,
           "when": {
-            "notItems": [
-              "p2"
-            ]
-          },
+            "vars": {
+              "pick": "love"
+            }
+          }
+        },
+        {
+          "text": "Todos hemos llorado en una gestoría.\nEs parte del trámite.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "hate"
+            }
+          }
+        },
+        {
+          "text": "Esa mujer se merece un monumento.\nY que la llames más.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "mom"
+            }
+          }
+        }
+      ],
+      "to": "FORM_INTRO_B"
+    },
+    {
+      "id": "BUILD_B",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Resumen de configuración:\nDecisiones: cuestionables\nErrores: demasiados\nConfianza: nivel taza de Mister Wonderful\nSarcasmo: nivel Dios",
+          "delayMs": 0
+        },
+        {
+          "text": "¿Es perfecto? Obviamente, lo he hecho yo.\n¿Es mejor que nada? Mejor es ganar la lotería, pero compramos pulpo.",
+          "delayMs": 0
+        }
+      ],
+      "to": "TRUST"
+    },
+    {
+      "id": "BUILD_ASK",
+      "type": "choice",
+      "prompt": "¿Cuánta purpurina le pongo a tu Navidad?",
+      "choices": [
+        {
+          "id": "pinch",
+          "label": "🤏 Un pellizco",
           "actions": [
             {
-              "label": "🔍 Mirar",
-              "to": "CAT_LOOK"
+              "type": "setVar",
+              "key": "pick",
+              "value": "pinch"
             },
             {
-              "label": "🐱 Hablar",
-              "to": "CAT_TALK"
-            },
-            {
-              "label": "✋ Coger la pieza",
-              "to": "CAT_GRAB"
+              "type": "count",
+              "key": "paz"
             }
           ],
-          "uses": [
-            {
-              "item": "galleta",
-              "to": "CAT_GIVE"
-            }
-          ]
+          "to": "BUILD_ASK_R"
         },
         {
-          "id": "catSleep",
-          "label": "GATO",
-          "x": 108,
-          "y": 130,
-          "w": 70,
-          "h": 34,
-          "when": {
-            "items": [
-              "p2"
-            ]
-          },
+          "id": "all",
+          "label": "✨ TODA",
           "actions": [
             {
-              "label": "🐱 Hablar",
-              "to": "CAT_TALK"
-            }
-          ]
-        },
-        {
-          "id": "files",
-          "label": "ARCHIVOS BORRADOS",
-          "x": 198,
-          "y": 52,
-          "w": 108,
-          "h": 86,
-          "actions": [
-            {
-              "label": "🗂️ Restaurar",
-              "to": "RESTORE",
-              "when": {
-                "notVars": {
-                  "restored": "1"
-                }
-              }
+              "type": "setVar",
+              "key": "pick",
+              "value": "all"
             },
             {
-              "label": "📁 Abrir «NO ABRIR»",
-              "to": "FORBIDDEN",
-              "when": {
-                "vars": {
-                  "restored": "1"
-                },
-                "notVars": {
-                  "forbiddenOpened": "1"
-                }
-              }
-            },
-            {
-              "label": "🔍 Mirar",
-              "to": "FILES_LOOK"
+              "type": "count",
+              "key": "caos"
             }
-          ]
+          ],
+          "to": "BUILD_ASK_R"
         },
         {
-          "id": "exit",
-          "label": "SALIR",
-          "x": 4,
-          "w": 58,
-          "h": 30,
-          "y": 146,
+          "id": "zero",
+          "label": "🚫 Ninguna, que luego limpio yo",
           "actions": [
             {
-              "label": "🚪 Volver al directorio raíz",
-              "to": "SCENE_HUB"
+              "type": "setVar",
+              "key": "pick",
+              "value": "zero"
+            },
+            {
+              "type": "count",
+              "key": "morro"
             }
-          ]
+          ],
+          "to": "BUILD_ASK_R"
         }
       ]
+    },
+    {
+      "id": "BUILD_ASK_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Un pellizco. Entendido.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "pinch"
+            }
+          }
+        },
+        {
+          "text": "He volcado el bote. Ha sido el pulso.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "pinch"
+            }
+          }
+        },
+        {
+          "text": "Hecho.\nLa vas a encontrar en el sofá hasta 2041.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "all"
+            }
+          }
+        },
+        {
+          "text": "La purpurina no se pone o se quita.\nLa purpurina decide.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "zero"
+            }
+          }
+        }
+      ],
+      "to": "BUILD_B"
+    },
+    {
+      "id": "DEPLOY_ASK",
+      "type": "choice",
+      "prompt": "noviembre.exe no responde.\n¿Qué quieres hacer?",
+      "choices": [
+        {
+          "id": "wait",
+          "label": "⏳ Esperar a que responda",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "wait"
+            },
+            {
+              "type": "count",
+              "key": "paz"
+            }
+          ],
+          "to": "DEPLOY_ASK_R"
+        },
+        {
+          "id": "kill",
+          "label": "🔨 Finalizar tarea",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "kill"
+            },
+            {
+              "type": "count",
+              "key": "caos"
+            }
+          ],
+          "to": "DEPLOY_ASK_R"
+        },
+        {
+          "id": "blow",
+          "label": "🌬️ Soplar el cartucho",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "blow"
+            },
+            {
+              "type": "count",
+              "key": "morro"
+            }
+          ],
+          "to": "DEPLOY_ASK_R"
+        }
+      ]
+    },
+    {
+      "id": "DEPLOY_ASK_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Ha respondido.\nHa dicho que no.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "wait"
+            }
+          }
+        },
+        {
+          "text": "Noviembre ha finalizado tu tarea.\nNo sabía que eso se podía hacer al revés.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "kill"
+            }
+          }
+        },
+        {
+          "text": "Técnica milenaria. Ingeniería pura.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "blow"
+            }
+          }
+        },
+        {
+          "text": "Ha salido polvo de 1991 y un pelo de gato.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "blow"
+            }
+          }
+        }
+      ],
+      "to": "KIDNAP"
     }
-  }
+  ]
 }

@@ -10,8 +10,9 @@ Una terminal interactiva (y bastante sarcástica) con aspecto de monitor CRT de 
 - 🎄 **Ambiente navideño**: guirnalda de bombillas, nieve cayendo y una ramita de acebo
 - 💬 **Ritmo de conversación**: la terminal "piensa", teclea a velocidad humana y te deja leer
 - 🎭 **Historia con decisiones** basada en una máquina de estados; tu actitud cambia el análisis y el final
-- 🗺️ **Aventura gráfica**: cada sala es una escena ilustrada en pixel art con objetos que se pueden pulsar (Mirar, Coger, Hablar…). Para usar algo del inventario, elígelo y pulsa dónde usarlo. Recupera las tres piezas de la Navidad (la estrella, el cascabel y el espíritu navideño) (con pistas si te atascas)
-- 🖼️ **Ilustraciones en pixel art animadas** en los momentos clave (el bug, el regalo, el horno, el gato, el candado…)
+- 📋 **Aventura de opciones**: todo se juega eligiendo respuestas en formularios absurdos. Cinco expedientes (la centralita, la cena de Nochebuena, los regalos, la logística polar y Noviembre en persona) para recuperar la Navidad
+- 🏅 **Final a medida**: el expediente final te recuerda lo que hiciste y te da un diploma según tu forma de decidir
+- 🖼️ **Memes animados en pixel art**, originales y dibujados en SVG (el cuñado, la abuela y sus croquetas, el gato y la bola…)
 - 💥 **Sustos falsos**: alarmas, glitches, temblores, apagones y una explosión a pantalla completa
 - 🔊 **Sonido sintetizado** (Web Audio, sin archivos): teclas, pitidos, explosión y *Jingle Bells*
 - ⌨️ **Teclado**: 1–9 para elegir, Enter/Espacio para saltar, M para silenciar
@@ -49,7 +50,7 @@ npm run build
 2. La historia comenzará automáticamente con efecto de escritura
 3. Haz clic o pulsa **Enter**/**Espacio** para saltar la línea que se está escribiendo
 4. Haz clic en una opción o pulsa su número (**1–9**) para elegir
-5. Tu actitud inicial cambia el final. Algo de consecuencias tenía que tener.
+5. Tus decisiones cambian el final. Algo de consecuencias tenía que tener.
 
 ## 🎨 Personalización
 
@@ -68,8 +69,12 @@ src/
 ├── story/
 │   └── machine.json               # Definición de la historia
 ├── ui/
-│   └── components/
-│       └── TerminalView.vue       # Componente principal de la terminal
+│   ├── components/
+│   │   ├── TerminalView.vue       # Componente principal de la terminal
+│   │   └── LoadingScreen.vue      # Pantalla de carga entre expedientes
+│   └── scenes/
+│       ├── StoryPicture.vue       # Ilustraciones
+│       └── MemePicture.vue        # Memes animados
 ├── App.vue
 └── main.ts
 ```
