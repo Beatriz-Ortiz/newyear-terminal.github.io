@@ -1,6 +1,6 @@
 {
   "id": "navidad-2026-terminal",
-  "version": "11.1.0",
+  "version": "11.2.0",
   "context": {
     "vars": {
       "attitude": "",
@@ -2169,11 +2169,11 @@
           "loading": "EXPEDIENTE 2/5"
         },
         {
-          "text": "EXPEDIENTE 2/5\nPlan de seguridad de la cena de Nochebuena.",
+          "text": "EXPEDIENTE 2/5\nPlan de seguridad de la cena de Nochevieja.",
           "delayMs": 0
         },
         {
-          "text": "Clasificada como «actividad de riesgo».\nEntre el puenting y opinar en el grupo de la familia.",
+          "text": "Clasificada como «actividad de riesgo».\nEntre el puenting y comerse doce uvas en 36 segundos.",
           "delayMs": 0
         }
       ],
@@ -2597,7 +2597,7 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "Balance de la cena:\nHeridos: ninguno\nOfendidos: cuatro\nCroquetas restantes: 212",
+          "text": "Balance de la cena:\nHeridos: ninguno\nOfendidos: cuatro\nUvas a destiempo: once de doce\nCroquetas restantes: 212",
           "delayMs": 0
         },
         {
@@ -3767,7 +3767,7 @@
           "delayMs": 0
         },
         {
-          "text": "Meme: las piernas de Papá Noel patalean asomando de una chimenea. «Entraba. El año pasado».",
+          "text": "Meme: las piernas de Papá Noel patalean asomando de una chimenea. «Solo un momento. Desde el 24».",
           "delayMs": 0,
           "picture": "santa"
         }
@@ -3777,7 +3777,7 @@
     {
       "id": "LOG_SANTA",
       "type": "choice",
-      "prompt": "INCIDENCIA GRAVE\nPapá Noel se ha quedado atascado en la chimenea.\nEs talla XL. La chimenea, no. ¿Protocolo?",
+      "prompt": "INCIDENCIA GRAVE\nPapá Noel lleva atascado en la chimenea desde el 24.\nEso explica lo de tus regalos. ¿Protocolo?",
       "choices": [
         {
           "id": "butter",
@@ -4438,7 +4438,7 @@
           "delayMs": 400
         },
         {
-          "text": "Instalando cuñado.exe para la cena de Nochebuena…",
+          "text": "Instalando cuñado.exe para la cena de Nochevieja…",
           "delayMs": 300,
           "speed": "fast"
         },
