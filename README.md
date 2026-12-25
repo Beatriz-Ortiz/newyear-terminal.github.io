@@ -10,7 +10,7 @@ Una terminal interactiva (y bastante sarcástica) con aspecto de monitor CRT de 
 - 🎄 **Ambiente navideño**: guirnalda de bombillas, nieve cayendo y una ramita de acebo
 - 💬 **Ritmo de conversación**: la terminal "piensa", teclea a velocidad humana y te deja leer
 - 🎭 **Historia con decisiones** basada en una máquina de estados; tu actitud cambia el análisis y el final
-- 📋 **Aventura de opciones**: todo se juega eligiendo respuestas en formularios absurdos. Cinco expedientes (la centralita, la cena de Nochebuena, los regalos, la logística polar y Noviembre en persona) para recuperar la Navidad
+- 📋 **Aventura de opciones**: todo se juega eligiendo respuestas en formularios absurdos. Cinco expedientes (la centralita, la cena de Nochevieja, los regalos, la logística polar y Noviembre en persona) para recuperar la Navidad
 - 🏅 **Final a medida**: el expediente final te recuerda lo que hiciste y te da un diploma según tu forma de decidir
 - 🖼️ **Memes animados en pixel art**, originales y dibujados en SVG (el cuñado, la abuela y sus croquetas, el gato y la bola…)
 - 💥 **Sustos falsos**: alarmas, glitches, temblores, apagones y una explosión a pantalla completa

@@ -22,7 +22,7 @@ const CAPTIONS: Record<string, [string, string]> = {
   courier: ["Hemos pasado", "No había nadie"],
   cat: ["Esta bola", "Sobraba"],
   deal: ["ITV: aprobada", "Con estilo"],
-  santa: ["Entraba", "El año pasado"],
+  santa: ["Solo un momento", "Desde el 24"],
 };
 const caption = computed(() => CAPTIONS[props.name]);
 
