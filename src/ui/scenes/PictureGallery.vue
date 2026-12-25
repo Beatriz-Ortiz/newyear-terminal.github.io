@@ -2,12 +2,14 @@
 <script setup lang="ts">
 import StoryPicture from "./StoryPicture.vue";
 import { PICTURE_NAMES } from "./pictures";
+
+const ARGS: Record<string, string> = { stamp: "APROBADO", diploma: "DIPLOMACIA DE MESA" };
 </script>
 
 <template>
   <div class="gallery">
     <figure v-for="n in PICTURE_NAMES" :key="n">
-      <StoryPicture :name="n" :arg="n === 'folder' ? '/SALON' : ''" />
+      <StoryPicture :name="n" :arg="ARGS[n] ?? ''" />
       <figcaption>{{ n }}</figcaption>
     </figure>
   </div>

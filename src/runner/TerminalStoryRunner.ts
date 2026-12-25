@@ -5,8 +5,8 @@
  * - Per-line print options: { instant?, speed?, effects?, sound? }
  * - sequence lines can include: { text, delayMs, instant?, speed?, effects?,
  *   sound?, when?, actions? }
- * - Aventura: inventario (addItem/removeItem), condiciones (when) en líneas,
- *   opciones y bifurcaciones (branches) de las secuencias
+ * - Aventura de opciones: condiciones (when) en líneas y opciones,
+ *   bifurcaciones (branches) y contadores (count/top) para el final
  * ========================================================================== */
 
 /**
@@ -41,17 +41,10 @@ export type LineSpeed = "normal" | "fast" | "slow";
  */
 export type LineSound = "beep" | "jingle" | "tada" | "boom";
 
-/** Objeto que se puede llevar en el inventario */
-export type ItemDef = { name: string; icon: string };
-
 export type Machine = {
   id: string;
   version: string;
   context: { vars: Record<string, string> };
-  /** Catálogo de objetos de la aventura */
-  items?: Record<string, ItemDef>;
-  /** Escenas de la aventura gráfica */
-  scenes?: Record<string, SceneDef>;
   start: string;
   states: State[];
 };
@@ -59,8 +52,6 @@ export type Machine = {
 /**
  * Condición para mostrar una línea u opción, o para tomar una bifurcación.
  * Todas las partes indicadas deben cumplirse.
- * - items:    se tienen TODOS estos objetos
- * - notItems: no se tiene NINGUNO de estos objetos
  * - vars:     cada variable vale exactamente lo indicado
  * - notVars:  ninguna variable vale lo indicado
  * - visits:   cuántas veces se ha entrado en un estado en esta partida
@@ -68,50 +59,12 @@ export type Machine = {
  *             Sirve para responder distinto cuando alguien repite algo.
  */
 export type Condition = {
-  items?: string[];
-  notItems?: string[];
   vars?: Record<string, string>;
   notVars?: Record<string, string>;
   visits?: { state?: string; min?: number; max?: number };
 };
 
-export type State = SequenceState | InputState | ChoiceState | SceneState;
-
-/**
- * Escena de aventura gráfica: la interfaz muestra el dibujo de la escena con
- * sus objetos pulsables y, cuando la persona elige una acción, llama a
- * runner.interact(estado). Al entrar, la variable «scene» guarda su nombre.
- */
-export type SceneState = { id: string; type: "scene"; scene: string };
-
-/** Acción de un objeto de la escena (Mirar, Coger…) */
-export type SceneAction = { label: string; to: string; when?: Condition };
-/** Usar un objeto del inventario sobre este objeto de la escena */
-export type SceneUse = { item: string; to: string; when?: Condition };
-/**
- * Zona pulsable de la escena, en unidades de la ilustración
- * (lienzo de 320 × 180): esquina x, y; ancho w y alto h.
- */
-export type Hotspot = {
-  id: string;
-  label: string;
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  when?: Condition;
-  actions: SceneAction[];
-  uses?: SceneUse[];
-};
-/**
- * Escena: «image» es el nombre de la ilustración (la interfaz la dibuja y la
- * hace cambiar según el progreso) y «hotspots» sus objetos pulsables.
- */
-export type SceneDef = { title: string; image: string; hotspots: Hotspot[] };
-
-/** Tamaño del lienzo de las ilustraciones de escena */
-export const SCENE_W = 320;
-export const SCENE_H = 180;
+export type State = SequenceState | InputState | ChoiceState;
 
 export type SequenceLine = {
   text: string;
@@ -129,10 +82,15 @@ export type SequenceLine = {
   frameMs?: number;
   /**
    * Ilustración (pixel art animado) que se muestra en la conversación en
-   * lugar de texto, p. ej. "bug-attack" o "folder:/SALON" (nombre:dato).
+   * lugar de texto, p. ej. "phone" o "stamp:APROBADO" (nombre:dato).
    * El texto de la línea es su descripción para lectores de pantalla.
    */
   picture?: string;
+  /**
+   * Pantalla de carga navideña a pantalla completa con este título.
+   * Al terminar desaparece y la conversación sigue.
+   */
+  loading?: string;
   /** La línea solo se muestra si se cumple la condición */
   when?: Condition;
   /** Acciones que se aplican justo después de mostrar la línea */
@@ -198,9 +156,11 @@ export type Action =
       values?: string[];
       valueFrom?: "value";
     }
-  | { type: "addItem"; item: string }
-  | { type: "removeItem"; item: string }
-  /** Vuelve a dejar variables e inventario como al principio */
+  /** Suma 1 a una variable numérica */
+  | { type: "count"; key: string }
+  /** Guarda en «key» el nombre del contador más alto (los empates, al azar) */
+  | { type: "top"; key: string; from: string[] }
+  /** Vuelve a dejar las variables como al principio */
   | { type: "reset" };
 
 export type RunnerMode =
@@ -209,7 +169,6 @@ export type RunnerMode =
   | "waiting_input"
   | "waiting_choice"
   | "waiting_enter"
-  | "exploring"
   | "terminated";
 
 export type PrintOptions = {
@@ -220,6 +179,7 @@ export type PrintOptions = {
   frames?: string[];
   frameMs?: number;
   picture?: string;
+  loading?: string;
 };
 
 export type OutputAdapter = {
@@ -238,14 +198,6 @@ export type OutputAdapter = {
   clearInteractive: () => void;
 
   onStateChange?: (stateId: string, mode: RunnerMode) => void;
-  /** Mostrar / ocultar una escena de la aventura gráfica */
-  showScene?: (sceneId: string) => void;
-  hideScene?: () => void;
-  /** El inventario ha cambiado (added/removed indican qué objeto) */
-  onInventoryChange?: (
-    items: string[],
-    change: { added?: string; removed?: string }
-  ) => void;
   onValidationError?: (message: string) => void;
 };
 
@@ -253,8 +205,7 @@ type Pending =
   | { kind: "none" }
   | { kind: "input"; stateId: string }
   | { kind: "choice"; stateId: string }
-  | { kind: "enter"; stateId: string }
-  | { kind: "scene"; stateId: string };
+  | { kind: "enter"; stateId: string };
 
 export class TerminalStoryRunner {
   private machine: Machine;
@@ -268,7 +219,6 @@ export class TerminalStoryRunner {
   private cancelledToken = 0;
 
   public readonly vars: Record<string, string>;
-  private _inventory: string[] = [];
   /** Veces que se ha entrado en cada estado en esta partida */
   private visitCount = new Map<string, number>();
 
@@ -292,11 +242,7 @@ export class TerminalStoryRunner {
     return this._currentStateId;
   }
 
-  get inventory(): readonly string[] {
-    return this._inventory;
-  }
-
-  /** Empieza la historia desde cero (variables e inventario incluidos) */
+  /** Empieza la historia desde cero (variables incluidas) */
   public start(): void {
     this.cancelledToken++;
     this.pending = { kind: "none" };
@@ -352,19 +298,6 @@ export class TerminalStoryRunner {
     await this.transitionTo(choice.to);
   }
 
-  /**
-   * Desde una escena, abre el estado de la acción elegida. «vars» permite
-   * pasar datos al diálogo (p. ej. qué objeto se intentó usar y dónde).
-   */
-  public async interact(stateId: string, vars?: Record<string, string>): Promise<void> {
-    if (this.pending.kind !== "scene") return;
-    if (!this.stateIndex.has(stateId)) return;
-    if (vars) Object.assign(this.vars, vars);
-    this.pending = { kind: "none" };
-    this.output.hideScene?.();
-    await this.transitionTo(stateId);
-  }
-
   public async enter(): Promise<void> {
     if (this.pending.kind !== "enter") return;
 
@@ -410,14 +343,6 @@ export class TerminalStoryRunner {
         return;
       }
 
-      case "scene":
-        this._mode = "exploring";
-        this.pending = { kind: "scene", stateId: st.id };
-        this.vars.scene = st.scene;
-        this.emitState();
-        this.output.showScene?.(st.scene);
-        return;
-
       default: {
         const _exhaustive: never = st;
         void _exhaustive; // Marca como usado para TypeScript
@@ -448,6 +373,7 @@ export class TerminalStoryRunner {
         frames: line.frames,
         frameMs: line.frameMs,
         picture: line.picture,
+        loading: line.loading ? this.interpolate(line.loading) : undefined,
       });
 
       if (this.cancelledToken !== token) return;
@@ -501,16 +427,13 @@ export class TerminalStoryRunner {
     for (const a of actions) {
       if (a.type === "reset") {
         this.resetGame();
-      } else if (a.type === "addItem") {
-        if (!this._inventory.includes(a.item)) {
-          this._inventory = [...this._inventory, a.item];
-          this.output.onInventoryChange?.(this._inventory, { added: a.item });
-        }
-      } else if (a.type === "removeItem") {
-        if (this._inventory.includes(a.item)) {
-          this._inventory = this._inventory.filter((i) => i !== a.item);
-          this.output.onInventoryChange?.(this._inventory, { removed: a.item });
-        }
+      } else if (a.type === "count") {
+        this.vars[a.key] = String(Number(this.vars[a.key] ?? 0) + 1);
+      } else if (a.type === "top") {
+        const score = (k: string) => Number(this.vars[k] ?? 0);
+        const max = Math.max(...a.from.map(score));
+        const best = a.from.filter((k) => score(k) === max);
+        this.vars[a.key] = best[Math.floor(Math.random() * best.length)] ?? "";
       } else if (a.type === "setVar") {
         let v = "";
         if (a.valueFrom === "value") v = submittedValue ?? "";
@@ -522,21 +445,16 @@ export class TerminalStoryRunner {
     }
   }
 
-  /** Variables e inventario como al principio */
+  /** Variables y visitas como al principio */
   private resetGame(): void {
     for (const k of Object.keys(this.vars)) delete this.vars[k];
     Object.assign(this.vars, this.machine.context?.vars || {});
-    this._inventory = [];
     this.visitCount = new Map();
-    this.output.onInventoryChange?.([], {});
   }
 
   /** ¿Se cumple la condición? (sin condición: sí) */
   public check(c: Condition | undefined): boolean {
     if (!c) return true;
-    const inv = this._inventory;
-    if (c.items && !c.items.every((i) => inv.includes(i))) return false;
-    if (c.notItems && c.notItems.some((i) => inv.includes(i))) return false;
     if (c.vars && !Object.entries(c.vars).every(([k, v]) => this.vars[k] === v))
       return false;
     if (

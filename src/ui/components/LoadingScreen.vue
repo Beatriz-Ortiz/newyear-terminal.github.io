@@ -1,7 +1,7 @@
 <!-- src/ui/components/LoadingScreen.vue -->
 <!--
-  Pantalla de carga navideña al entrar en una sala.
-  No cuenta nada de lo que hay dentro: solo hace esperar con gracia.
+  Pantalla de carga navideña entre expedientes.
+  No cuenta nada de lo que viene: solo hace esperar con gracia.
   Dura «ms» milisegundos; quien la muestra se encarga de quitarla.
 -->
 <script setup lang="ts">
@@ -9,11 +9,11 @@ import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { sfx } from "../../audio/sfx";
 
 const props = defineProps<{
-  title: string; // "/SALON"
+  title: string; // "EXPEDIENTE 1/5"
   ms: number;
 }>();
 
-// Mensajes de carga (sin pistas de lo que hay en las salas)
+// Mensajes de carga (sin pistas de lo que viene)
 const MESSAGES = [
   "Desenredando las luces del año pasado…",
   "Buscando el principio del celo…",

@@ -17,11 +17,8 @@ import {
   type PrintOptions,
   type LineEffect,
   type LineSpeed,
-  type Condition,
-  type SceneDef,
 } from "../../runner/TerminalStoryRunner";
 import { sfx } from "../../audio/sfx";
-import SceneView from "./SceneView.vue";
 import LoadingScreen from "./LoadingScreen.vue";
 import StoryPicture from "../scenes/StoryPicture.vue";
 import { PICTURE_MS, parsePicture } from "../scenes/pictures";
@@ -38,13 +35,6 @@ type LineItem = {
 };
 type CmdItem = { id: number; kind: "cmd"; text: string };
 type BlankItem = { id: number; kind: "blank" };
-// Aviso de inventario: objeto conseguido (+) o entregado/gastado (−)
-type NoticeItem = {
-  id: number;
-  kind: "notice";
-  tone: "add" | "remove";
-  text: string;
-};
 // Ilustración en pixel art (animada) dentro de la conversación
 type PictureItem = {
   id: number;
@@ -54,23 +44,9 @@ type PictureItem = {
   alt: string; // descripción para lectores de pantalla
   effects: LineEffect[];
 };
-type OutputItem = LineItem | CmdItem | BlankItem | NoticeItem | PictureItem;
+type OutputItem = LineItem | CmdItem | BlankItem | PictureItem;
 
 const PROMPT = "tú@navidad:~$"; // prompt de las respuestas del usuario
-
-// Catálogo de objetos de la aventura (nombre e icono)
-const ITEMS = ((machine as unknown as Machine).items ?? {}) as Record<
-  string,
-  { name: string; icon: string }
->;
-// Escenas de la aventura gráfica
-const SCENES = ((machine as unknown as Machine).scenes ?? {}) as Record<string, SceneDef>;
-
-function itemLabel(id: string) {
-  const it = ITEMS[id];
-  return it ? `${it.icon} ${it.name}` : id;
-}
-
 
 // ---------------- Ritmo de la "conversación" ----------------
 // La terminal escribe como si fuera una persona: piensa antes de hablar,
@@ -135,20 +111,13 @@ const ui = reactive({
   flash: false,
   boom: "", // texto de la explosión a pantalla completa
   blackout: false,
-  inventory: [] as string[],
-  newItem: "", // objeto recién conseguido (para resaltarlo un momento)
-  scene: "", // escena de aventura gráfica visible ("" = conversación)
-  selItem: "", // objeto del inventario elegido para «Usar … con…»
-  // Pantalla de carga al entrar en una sala (null = no se muestra)
+  progress: 0, // % de Navidad instalada (barra de estado)
+  // Pantalla de carga entre expedientes (null = no se muestra)
   loading: null as null | { title: string; ms: number; key: number },
 });
 
-// Pantalla de carga: solo al cambiar a una sala distinta del directorio raíz.
-// La primera vez dura más; al volver, menos, para no desesperar.
-const LOAD_FIRST_MS = 3600;
-const LOAD_AGAIN_MS = 2000;
-let lastScene = "";
-const loadedRooms = new Set<string>();
+// Pantalla de carga entre expedientes
+const LOAD_MS = 3600;
 
 // Duración de la lectura de un dibujo ASCII
 const ART_READ_MS = 1600;
@@ -221,6 +190,20 @@ async function typeLine(text: string, opts: PrintOptions = {}) {
     typing.isTyping = false;
     typing.skipRequested = false;
     if (!text) return;
+  }
+
+  // Pantalla de carga: tapa la conversación un momento (se puede saltar)
+  if (opts.loading) {
+    typing.isTyping = true;
+    typing.skipRequested = false;
+    ui.loading = { title: opts.loading, ms: LOAD_MS, key: Date.now() };
+    await waitSkippable(LOAD_MS + 350, mySession); // un respiro en el 100 %
+    if (mySession !== session) return;
+    ui.loading = null;
+    typing.isTyping = false;
+    typing.skipRequested = false;
+    await scrollToBottom();
+    return;
   }
 
   // Ilustración: aparece con su animación y se deja un momento en pantalla
@@ -470,64 +453,7 @@ const adapter: OutputAdapter = {
 
   onStateChange: (_stateId, mode) => {
     ui.terminated = mode === "terminated";
-  },
-
-  // Escenas: se muestran cuando ha terminado de salir el texto pendiente
-  showScene: (sceneId) => {
-    const mySession = session;
-    void printQueue.then(async () => {
-      const def = SCENES[sceneId];
-      if (def && sceneId !== lastScene && sceneId !== "HUB") {
-        const ms = loadedRooms.has(sceneId) ? LOAD_AGAIN_MS : LOAD_FIRST_MS;
-        loadedRooms.add(sceneId);
-        ui.loading = { title: def.title, ms, key: Date.now() };
-        await sleep(ms + 350); // un respiro en el 100 %
-        if (mySession !== session) return;
-        ui.loading = null;
-      } else {
-        await sleep(400);
-        if (mySession !== session) return;
-      }
-      lastScene = sceneId;
-      ui.scene = sceneId;
-      ui.announce = SCENES[sceneId]?.title ?? "";
-    });
-  },
-  hideScene: () => {
-    ui.scene = "";
-    ui.selItem = "";
-    void scrollToBottom();
-  },
-
-  onInventoryChange: (items, change) => {
-    ui.inventory = [...items];
-    const id = change.added ?? change.removed;
-    if (!id) return;
-    const tone = change.added ? "add" : "remove";
-    if (change.added) {
-      ui.newItem = change.added;
-      const mySession = session;
-      setTimeout(() => {
-        if (mySession === session && ui.newItem === id) ui.newItem = "";
-      }, 2200);
-    }
-    // El aviso entra en la cola para salir justo después de la línea actual
-    void enqueuePrint(async () => {
-      outputItems.push({
-        id: ++nextOutputId,
-        kind: "notice",
-        tone,
-        text: tone === "add"
-          ? `Añadido al inventario: ${itemLabel(id)}`
-          : `Ya no tienes: ${itemLabel(id)}`,
-      });
-      if (tone === "add") sfx.pickup();
-      ui.announce = tone === "add"
-        ? `Has conseguido ${itemLabel(id)}`
-        : `Has entregado ${itemLabel(id)}`;
-      await scrollToBottom();
-      await sleep(tone === "add" ? 900 : 500);
-    });
+    ui.progress = Number(runner.vars.progress ?? 0);
   },
 
   onValidationError: (message) => {
@@ -561,8 +487,7 @@ function togglePower() {
     typing.isTyping = false;
     typing.skipRequested = false;
     ui.blackout = false;
-    ui.scene = "";
-    ui.selItem = "";
+    ui.loading = null;
     crtPhase.value = "shutting";
     setTimeout(() => {
       if (!powered.value) crtPhase.value = "off";
@@ -650,19 +575,6 @@ function printUserCommand(cmd: string) {
   void scrollToBottom();
 }
 
-// Desde una escena: abrir el diálogo de la acción elegida
-function onSceneAct(to: string, vars?: Record<string, string>) {
-  void runner.interact(to, vars);
-}
-const checkCondition = (c?: Condition) => runner.check(c);
-
-// Inventario en las escenas: elegir un objeto para «Usar … con…»
-function selectItem(id: string) {
-  if (!ui.scene) return;
-  ui.selItem = ui.selItem === id ? "" : id;
-  sfx.tick();
-}
-
 function choose(id: string) {
   if (ui.terminated || !powered.value) return;
   const c = ui.choices.find((x) => x.id === id);
@@ -686,13 +598,7 @@ function restart() {
   ui.flash = false;
   ui.boom = "";
   ui.blackout = false;
-  ui.inventory = [];
-  ui.newItem = "";
-  ui.scene = "";
-  ui.selItem = "";
   ui.loading = null;
-  lastScene = "";
-  loadedRooms.clear();
 
   typing.isTyping = false;
   typing.skipRequested = false;
@@ -713,7 +619,6 @@ function onKeydown(e: KeyboardEvent) {
   }
 
   if (!powered.value) return;
-  if (ui.scene) return; // en las escenas manda SceneView
 
   if (/^[1-9]$/.test(e.key) && hasChoices.value) {
     const c = ui.choices[Number(e.key) - 1];
@@ -835,33 +740,25 @@ onBeforeUnmount(() => {
             <!-- Barra de estado en vídeo inverso -->
             <div class="status" aria-hidden="true">
               <span>NAVIDAD-OS v20.26</span>
-              <span class="status__mid">TTY1 · 9600 BAUDIOS</span>
+              <span class="status__mid">
+                NAVIDAD
+                <span class="status__bar"><i :style="{ width: ui.progress + '%' }"></i></span>
+                {{ ui.progress }} %
+              </span>
               <span>❄ {{ clock }}</span>
             </div>
 
             <!-- Salida: solo esta zona hace scroll -->
-            <!-- Aventura gráfica: escena con objetos pulsables -->
-            <SceneView
-              v-if="ui.scene && SCENES[ui.scene]"
-              class="crt__scene"
-              :scene="SCENES[ui.scene]!"
-              :check="checkCondition"
-              :selected-item="ui.selItem"
-              :item-label="itemLabel"
-              @act="onSceneAct"
-              @cancel-item="ui.selItem = ''"
-            />
-
-            <!-- Pantalla de carga navideña al entrar en una sala -->
+            <!-- Pantalla de carga navideña entre expedientes -->
             <LoadingScreen
               v-if="ui.loading"
               :key="ui.loading.key"
-              class="crt__scene"
+              class="crt__loading"
               :title="ui.loading.title"
               :ms="ui.loading.ms"
             />
 
-            <main v-show="!ui.scene && !ui.loading" ref="scrollRef" class="terminal__output">
+            <main v-show="!ui.loading" ref="scrollRef" class="terminal__output">
               <transition-group name="line" tag="div">
                 <div v-for="(item, idx) in outputItems" :key="item.id">
                   <!-- Etiqueta al empezar cada turno de la terminal -->
@@ -909,15 +806,6 @@ onBeforeUnmount(() => {
                   >
                     <StoryPicture :name="item.name" :arg="item.arg" />
                   </div>
-                  <div
-                    v-else-if="item.kind === 'notice'"
-                    :class="['terminal__notice', `terminal__notice--${item.tone}`]"
-                  >
-                    <span aria-hidden="true">{{
-                      item.tone === "add" ? "[+]" : "[-]"
-                    }}</span>
-                    {{ item.text }}
-                  </div>
                   <div v-else class="terminal__line" aria-hidden="true">
                     &nbsp;
                   </div>
@@ -927,29 +815,6 @@ onBeforeUnmount(() => {
 
             <!-- Turno del usuario -->
             <footer class="terminal__bottom">
-              <div
-                v-if="ui.inventory.length"
-                class="inventory"
-                aria-label="Inventario"
-              >
-                <span class="inventory__label">Inventario:</span>
-                <component
-                  :is="ui.scene ? 'button' : 'span'"
-                  v-for="id in ui.inventory"
-                  :key="id"
-                  :class="[
-                    'inventory__item',
-                    {
-                      'inventory__item--new': ui.newItem === id,
-                      'inventory__item--btn': ui.scene,
-                      'inventory__item--sel': ui.selItem === id,
-                    },
-                  ]"
-                  :aria-pressed="ui.scene ? ui.selItem === id : undefined"
-                  @click.stop="selectItem(id)"
-                  >{{ itemLabel(id) }}</component
-                >
-              </div>
               <div
                 v-if="hasChoices && ui.choicesPrompt"
                 class="terminal__choicesPrompt"
@@ -988,12 +853,6 @@ onBeforeUnmount(() => {
               <div class="terminal__footerline">
                 <template v-if="hasChoices">
                   Pulsa un número o haz clic en una opción
-                </template>
-                <template v-else-if="ui.scene && ui.selItem">
-                  Ahora pulsa dónde quieres usarlo (Esc para cancelar)
-                </template>
-                <template v-else-if="ui.scene">
-                  Pulsa los objetos de la escena · Para usar algo, elígelo en el inventario
                 </template>
                 <template v-else-if="ui.terminated">
                   Fin. Pulsa RESET si quieres volver a sufrir
@@ -1433,13 +1292,27 @@ onBeforeUnmount(() => {
   overflow: hidden;
 }
 .status__mid {
-  opacity: 0.75;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.status__bar {
+  width: 110px;
+  height: 10px;
+  border: 1px solid currentColor;
+  padding: 1px;
+}
+.status__bar i {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  transition: width 0.8s steps(8);
 }
 
 /* ---------------- Salida ---------------- */
-/* La conversación y el mundo 3D ocupan la misma fila (se alternan) */
+/* La conversación y la pantalla de carga ocupan la misma fila (se alternan) */
 .terminal__output,
-.crt__scene {
+.crt__loading {
   grid-row: 2;
   grid-column: 1;
 }
@@ -2000,85 +1873,6 @@ onBeforeUnmount(() => {
 }
 
 /* Avisos de inventario */
-.terminal__notice {
-  margin: 6px 0;
-  padding: 0 10px;
-  border-left: 2px solid var(--amber);
-  color: var(--amber);
-  font-size: 18px;
-  line-height: var(--line-h);
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  text-shadow: 0 0 1px currentColor, 0 0 8px rgba(255, 180, 58, 0.5);
-}
-.terminal__notice--add {
-  background: linear-gradient(90deg, rgba(255, 180, 58, 0.18), transparent 70%);
-  animation: fx-notice 0.9s ease-out;
-}
-.terminal__notice--remove {
-  opacity: 0.7;
-  border-left-style: dashed;
-}
-@keyframes fx-notice {
-  0% {
-    filter: brightness(2.5);
-    transform: translateX(-6px);
-  }
-  100% {
-    filter: none;
-    transform: none;
-  }
-}
-
-/* Barra de inventario */
-.inventory {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 14px;
-  margin-bottom: 8px;
-  font-size: 18px;
-  line-height: 22px;
-}
-.inventory__label {
-  color: var(--phosphor-dim);
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  font-size: 16px;
-}
-.inventory__item {
-  color: var(--amber);
-  text-shadow: 0 0 8px rgba(255, 180, 58, 0.45);
-  white-space: nowrap;
-}
-.inventory__item--btn {
-  all: unset;
-  cursor: pointer;
-  padding: 0 4px;
-  color: var(--amber);
-  white-space: nowrap;
-  outline: 1px dotted rgba(255, 180, 58, 0.35);
-}
-.inventory__item--btn:hover,
-.inventory__item--btn:focus-visible {
-  outline: 1px dashed var(--amber);
-}
-.inventory__item--sel {
-  background: var(--amber);
-  color: var(--glass);
-  text-shadow: none;
-}
-.inventory__item--new {
-  animation: fx-item-new 0.5s steps(1, end) 4;
-}
-@keyframes fx-item-new {
-  50% {
-    background: var(--amber);
-    color: var(--glass);
-    text-shadow: none;
-  }
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
