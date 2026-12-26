@@ -32,6 +32,7 @@ type LineItem = {
   text: string;
   active: boolean;
   effects: LineEffect[];
+  voice?: string; // quién habla, si no es la terminal
 };
 type CmdItem = { id: number; kind: "cmd"; text: string };
 type BlankItem = { id: number; kind: "blank" };
@@ -47,6 +48,16 @@ type PictureItem = {
 type OutputItem = LineItem | CmdItem | BlankItem | PictureItem;
 
 const PROMPT = "tú@2027:~$"; // prompt de las respuestas del usuario
+
+// Quién habla en cada elemento (los dibujos y huecos son de la terminal)
+function voiceOf(item: OutputItem | undefined): string {
+  return item?.kind === "line" && item.voice ? item.voice : "terminal";
+}
+// Color de la voz: el tuyo (ámbar) o el de los demás personajes (azul)
+function voiceClass(voice: string | undefined): string {
+  if (!voice || voice === "terminal") return "";
+  return voice === "tú" ? "voice--you" : "voice--other";
+}
 
 // ---------------- Ritmo de la "conversación" ----------------
 // La terminal escribe como si fuera una persona: piensa antes de hablar,
@@ -102,6 +113,7 @@ const commandsRef = ref<HTMLElement | null>(null);
 
 const ui = reactive({
   choicesPrompt: "",
+  choicesVoice: "", // quién hace la pregunta ("" = la terminal)
   choices: [] as ChoiceState["choices"],
   terminated: false,
   announce: "", // texto para lectores de pantalla (línea completa)
@@ -322,6 +334,7 @@ async function typeLine(text: string, opts: PrintOptions = {}) {
     text: "",
     active: true,
     effects,
+    voice: opts.voice,
   });
   // Recuperamos el proxy reactivo para que los cambios se pinten
   const item = outputItems[outputItems.length - 1] as LineItem;
@@ -394,7 +407,7 @@ async function typeLine(text: string, opts: PrintOptions = {}) {
   // 3) Línea terminada: se deja un momento para leerla
   item.text = text;
   item.active = false;
-  ui.announce = text;
+  ui.announce = opts.voice ? `${opts.voice}: ${text}` : text;
   await scrollToBottom();
 
   await waitSkippable(
@@ -427,7 +440,7 @@ const adapter: OutputAdapter = {
   // La historia actual no usa estados de tipo "input"
   showInput: () => {},
 
-  showChoices: async (prompt, choices) => {
+  showChoices: async (prompt, choices, voice) => {
     const mySession = session;
     await printQueue;
     // Deja terminar la animación de entrada de la última línea
@@ -435,7 +448,11 @@ const adapter: OutputAdapter = {
     if (mySession !== session) return;
 
     ui.choicesPrompt = prompt ?? "";
-    ui.choices = choices ?? [];
+    ui.choicesVoice = voice ?? "";
+    // «Otra aplicación» solo donde el navegador sabe compartir (sobre todo móviles)
+    ui.choices = (choices ?? []).filter(
+      (c) => c.share !== "native" || typeof navigator.share === "function"
+    );
     if (prompt) ui.announce = prompt;
 
     await scrollToBottom();
@@ -575,6 +592,42 @@ function printUserCommand(cmd: string) {
   void scrollToBottom();
 }
 
+// Compartir la web. Devuelve si ha salido bien (o si no se ha cancelado)
+const SHARE = (machine as unknown as Machine).share;
+async function share(how: "copy" | "whatsapp" | "native"): Promise<boolean> {
+  if (!SHARE) return false;
+  try {
+    if (how === "whatsapp") {
+      const msg = encodeURIComponent(`${SHARE.text} ${SHARE.url}`);
+      window.open(`https://wa.me/?text=${msg}`, "_blank", "noopener");
+      return true;
+    }
+    if (how === "native") {
+      await navigator.share({ title: SHARE.title, text: SHARE.text, url: SHARE.url });
+      return true;
+    }
+    await navigator.clipboard.writeText(SHARE.url);
+    return true;
+  } catch {
+    return how === "copy" && copyFallback(SHARE.url);
+  }
+}
+// Navegadores sin permiso para el portapapeles: selección y copia clásicas
+function copyFallback(text: string): boolean {
+  const el = document.createElement("textarea");
+  el.value = text;
+  el.style.cssText = "position:fixed;opacity:0";
+  document.body.append(el);
+  el.select();
+  try {
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
+    el.remove();
+  }
+}
+
 function choose(id: string) {
   if (ui.terminated || !powered.value) return;
   const c = ui.choices.find((x) => x.id === id);
@@ -583,6 +636,16 @@ function choose(id: string) {
   skipTyping();
   sfx.enter();
   printUserCommand(c.label);
+  if (c.share) {
+    const mySession = session;
+    ui.choices = []; // evita un segundo clic mientras se comparte
+    void share(c.share).then((ok) => {
+      if (mySession !== session) return;
+      runner.vars.shareOk = ok ? "yes" : "no";
+      void runner.choose(id);
+    });
+    return;
+  }
   void runner.choose(id);
 }
 
@@ -765,12 +828,15 @@ onBeforeUnmount(() => {
                   <div
                     v-if="
                       item.kind !== 'cmd' &&
-                      (idx === 0 || outputItems[idx - 1]?.kind === 'cmd')
+                      item.kind !== 'blank' &&
+                      (idx === 0 ||
+                        outputItems[idx - 1]?.kind === 'cmd' ||
+                        voiceOf(outputItems[idx - 1]) !== voiceOf(item))
                     "
-                    class="terminal__speaker"
+                    :class="['terminal__speaker', voiceClass(voiceOf(item))]"
                     aria-hidden="true"
                   >
-                    ▸ terminal
+                    <span>▸ {{ voiceOf(item) }}</span>
                   </div>
                   <div
                     v-if="item.kind === 'cmd'"
@@ -783,6 +849,7 @@ onBeforeUnmount(() => {
                     v-else-if="item.kind === 'line'"
                     :class="[
                       'terminal__line',
+                      voiceClass(item.voice),
                       item.effects.map((e) => `terminal__line--${e}`),
                     ]"
                   >
@@ -817,9 +884,12 @@ onBeforeUnmount(() => {
             <footer class="terminal__bottom">
               <div
                 v-if="hasChoices && ui.choicesPrompt"
-                class="terminal__choicesPrompt"
+                :class="['terminal__choicesPrompt', voiceClass(ui.choicesVoice)]"
               >
-                {{ ui.choicesPrompt }}
+                <div v-if="ui.choicesVoice" class="terminal__promptVoice">
+                  <span>▸ {{ ui.choicesVoice }}</span>
+                </div>
+                <div>{{ ui.choicesPrompt }}</div>
               </div>
 
               <div v-if="hasChoices" ref="commandsRef">
@@ -937,6 +1007,7 @@ onBeforeUnmount(() => {
   --phosphor-faint: rgba(61, 255, 127, 0.18);
   --amber: #ffb43a;
   --amber-dim: rgba(255, 180, 58, 0.6);
+  --other: #7cc4ff; /* los demás personajes */
   --alarm: #ff4b55;
   --glass: #020d06;
 
@@ -1873,6 +1944,28 @@ onBeforeUnmount(() => {
 }
 
 /* Avisos de inventario */
+/* ---------------- Colores de cada voz ----------------
+   Terminal: verde · tú: ámbar · los demás personajes: azul */
+.voice--other,
+.voice--other .terminal__outputText {
+  color: var(--other);
+  border-left-color: rgba(124, 196, 255, 0.55);
+  text-shadow: 0 0 1px currentColor, 0 0 6px rgba(124, 196, 255, 0.45);
+}
+.voice--you,
+.voice--you .terminal__outputText {
+  color: var(--amber);
+  border-left-color: var(--amber);
+  text-shadow: 0 0 1px currentColor, 0 0 6px rgba(255, 180, 58, 0.45);
+}
+.terminal__promptVoice {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

@@ -46,6 +46,8 @@ export type Machine = {
   version: string;
   context: { vars: Record<string, string> };
   start: string;
+  /** Enlace y texto que se comparten desde las opciones con «share» */
+  share?: { url: string; title: string; text: string };
   states: State[];
 };
 
@@ -91,6 +93,11 @@ export type SequenceLine = {
    * Al terminar desaparece y la conversación sigue.
    */
   loading?: string;
+  /**
+   * Quién habla, si no es la terminal (p. ej. "abuela"). «tú» usa el color
+   * del usuario; cualquier otro nombre, el de los demás personajes.
+   */
+  voice?: string;
   /** La línea solo se muestra si se cumple la condición */
   when?: Condition;
   /** Acciones que se aplican justo después de mostrar la línea */
@@ -128,9 +135,13 @@ export type ChoiceState = {
   id: string;
   type: "choice";
   prompt: string;
+  /** Quién hace la pregunta, si no es la terminal */
+  voice?: string;
   choices: Array<{
     id: string;
     label: string;
+    /** Además de avanzar, comparte el enlace (la interfaz deja «shareOk» en yes/no) */
+    share?: "copy" | "whatsapp" | "native";
     actions?: Action[];
     /** La opción solo aparece si se cumple la condición */
     when?: Condition;
@@ -180,6 +191,7 @@ export type PrintOptions = {
   frameMs?: number;
   picture?: string;
   loading?: string;
+  voice?: string;
 };
 
 export type OutputAdapter = {
@@ -193,7 +205,8 @@ export type OutputAdapter = {
   showInput: (spec: InputState["input"]) => void | Promise<void>;
   showChoices: (
     prompt: string,
-    choices: ChoiceState["choices"]
+    choices: ChoiceState["choices"],
+    voice?: string
   ) => void | Promise<void>;
   clearInteractive: () => void;
 
@@ -339,7 +352,7 @@ export class TerminalStoryRunner {
 
         const prompt = st.prompt ? this.interpolate(st.prompt) : "";
         const available = st.choices.filter((c) => this.check(c.when));
-        await this.output.showChoices(prompt, available);
+        await this.output.showChoices(prompt, available, st.voice);
         return;
       }
 
@@ -374,6 +387,7 @@ export class TerminalStoryRunner {
         frameMs: line.frameMs,
         picture: line.picture,
         loading: line.loading ? this.interpolate(line.loading) : undefined,
+        voice: line.voice,
       });
 
       if (this.cancelledToken !== token) return;

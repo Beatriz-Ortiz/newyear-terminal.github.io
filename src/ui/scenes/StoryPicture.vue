@@ -93,6 +93,9 @@ const SPARKS = Array.from({ length: 10 }, (_, i) => ({
   display: block;
   width: min(100%, 440px);
   height: auto;
+  /* La terminal separa las letras y eso, ampliado, cortaba los textos */
+  letter-spacing: 0;
+  text-shadow: none;
   border: 2px solid rgba(61, 255, 127, 0.35);
   box-shadow: 0 0 16px rgba(61, 255, 127, 0.15);
 }
