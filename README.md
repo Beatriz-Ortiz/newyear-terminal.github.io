@@ -1,6 +1,6 @@
-# 🎄 Terminal Navideña 2026 ✨
+# 🎆 Terminal de Año Nuevo 2027 ✨
 
-Una terminal interactiva (y bastante sarcástica) con aspecto de monitor CRT de los 80 en Nochebuena, que te guía por una historia llena de bromas y sustos falsos para instalar la Navidad 2026 (Noviembre no se quiere ir y la ha secuestrado).
+Una terminal interactiva (y bastante sarcástica) con aspecto de monitor CRT de los 80 en Nochevieja, que te guía por una historia llena de bromas y sustos falsos para instalar el año 2027 (el 2026 no se quiere ir y lo ha secuestrado).
 
 **▶️ Demo:** https://beatriz-ortiz.github.io/newyear-terminal.github.io/
 
@@ -10,7 +10,7 @@ Una terminal interactiva (y bastante sarcástica) con aspecto de monitor CRT de 
 - 🎄 **Ambiente navideño**: guirnalda de bombillas, nieve cayendo y una ramita de acebo
 - 💬 **Ritmo de conversación**: la terminal "piensa", teclea a velocidad humana y te deja leer
 - 🎭 **Historia con decisiones** basada en una máquina de estados; tu actitud cambia el análisis y el final
-- 📋 **Aventura de opciones**: todo se juega eligiendo respuestas en formularios absurdos. Cinco expedientes (la centralita, la cena de Nochevieja, los regalos, la logística polar y Noviembre en persona) para recuperar la Navidad
+- 📋 **Aventura de opciones**: todo se juega eligiendo respuestas en formularios absurdos. Cinco expedientes (la centralita, la cena de Nochevieja, los regalos, la logística polar y el 2026 en persona) para recuperar el año nuevo
 - 🏅 **Final a medida**: el expediente final te recuerda lo que hiciste y te da un diploma según tu forma de decidir
 - 🖼️ **Memes animados en pixel art**, originales y dibujados en SVG (el cuñado, la abuela y sus croquetas, el gato y la bola…)
 - 💥 **Sustos falsos**: alarmas, glitches, temblores, apagones y una explosión a pantalla completa
@@ -111,4 +111,4 @@ Este proyecto es de código abierto y está disponible bajo la [licencia MIT](LI
 
 ---
 
-_¡Feliz Navidad! 🎄_
+_¡Feliz Año Nuevo! 🎉_

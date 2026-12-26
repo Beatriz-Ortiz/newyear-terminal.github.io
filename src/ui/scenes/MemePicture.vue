@@ -21,6 +21,7 @@ const CAPTIONS: Record<string, [string, string]> = {
   window: ["Vuelvo en 5 minutos", "O no"],
   courier: ["Hemos pasado", "No había nadie"],
   cat: ["Esta bola", "Sobraba"],
+  clock: ["Campanada 3", "Tú ya vas por la uva 9"],
   deal: ["ITV: aprobada", "Con estilo"],
   santa: ["Solo un momento", "Desde el 24"],
 };
@@ -179,6 +180,20 @@ const SWEATER_LIGHTS = [[62, 66], [70, 72], [80, 74], [90, 72], [98, 66]].map(([
       <g class="m-glasses"><path d="M58 40 h44 v4 h-3 v5 h-3 v3 h-10 v-3 h-3 v-5 h-6 v5 h-3 v3 h-10 v-3 h-3 v-5 h-3 Z" fill="#000" /><path d="M66 43 h3 v3 h3 v3 h-3 v-3 h-3 Z M86 43 h3 v3 h3 v3 h-3 v-3 h-3 Z" fill="#fff" /></g>
     </g>
 
+    <!-- Reloj de las campanadas y una uva con prisa -->
+    <g v-else-if="name === 'clock'">
+      <rect y="17" width="160" height="63" fill="#141a3c" />
+      <text v-for="(n, i) in NOTES" :key="i" :x="n.x" :y="n.y" class="m-t m-note" fill="#ffcf40" :style="{ animationDelay: n.d }">✦</text>
+      <rect x="30" y="30" width="52" height="50" fill="#c9a878" /><polygon points="26,30 56,17 86,30" fill="#8a4a3a" /><path d="M30 76 h52" stroke="#a5845a" stroke-width="3" />
+      <g shape-rendering="auto"><circle cx="56" cy="52" r="19" fill="#5a3a20" /><circle cx="56" cy="52" r="16" fill="#fff8e0" />
+        <path d="M56 38 v3 M56 63 v3 M42 52 h3 M67 52 h3" stroke="#1c2130" stroke-width="2" />
+        <path d="M56 52 V44" stroke="#1c2130" stroke-width="3" /><path d="M56 52 V39" stroke="#c0283a" stroke-width="1.6" class="m-hand" /><circle cx="56" cy="52" r="2" fill="#1c2130" /></g>
+      <g class="m-wiggle"><ellipse cx="118" cy="58" rx="17" ry="18" fill="#9ad04a" shape-rendering="auto" /><rect x="116" y="33" width="4" height="8" fill="#6b3f1d" />
+        <rect x="107" y="50" width="8" height="8" fill="#fff" /><rect x="121" y="50" width="8" height="8" fill="#fff" /><rect x="107" y="53" width="4" height="4" fill="#1c2130" /><rect x="121" y="53" width="4" height="4" fill="#1c2130" />
+        <ellipse cx="118" cy="66" rx="5" ry="4" fill="#3a5a10" shape-rendering="auto" /></g>
+      <rect x="136" y="42" width="3" height="5" fill="#7ad0ff" class="m-sweat" />
+    </g>
+
     <!-- Papá Noel atascado -->
     <g v-else-if="name === 'santa'">
       <rect y="17" width="160" height="63" fill="#101c3a" /><rect x="24" y="24" width="2" height="2" fill="#fff" /><rect x="130" y="30" width="2" height="2" fill="#fff" /><rect x="40" y="46" width="2" height="2" fill="#fff" /><rect x="118" y="50" width="2" height="2" fill="#fff" />
@@ -202,7 +217,7 @@ const SWEATER_LIGHTS = [[62, 66], [70, 72], [80, 74], [90, 72], [98, 66]].map(([
       <rect x="8" y="6" width="144" height="84" fill="#c9a14a" /><rect x="12" y="10" width="136" height="76" fill="#f8f0d8" /><rect x="15" y="13" width="130" height="70" fill="none" stroke="#c9a14a" />
       <text x="80" y="26" class="m-t" fill="#7a5a10" text-anchor="middle">DIPLOMA FALSO</text><text x="80" y="37" class="m-t m-t--s" fill="#5a4a30" text-anchor="middle">Se nombra doctor o doctora en</text>
       <text x="80" y="52" class="m-t m-t--l m-pop" fill="#c0283a" text-anchor="middle">{{ arg }}</text>
-      <path d="M28 72 q5 -9 9 0 t9 0 t9 -3 t8 3" stroke="#1c2a5a" fill="none" shape-rendering="auto" /><path d="M26 75 h42" stroke="#5a4a30" /><text x="47" y="81" class="m-t m-t--s" fill="#5a4a30" text-anchor="middle">NAVIDAD-OS</text>
+      <path d="M28 72 q5 -9 9 0 t9 0 t9 -3 t8 3" stroke="#1c2a5a" fill="none" shape-rendering="auto" /><path d="M26 75 h42" stroke="#5a4a30" /><text x="47" y="81" class="m-t m-t--s" fill="#5a4a30" text-anchor="middle">NOCHEVIEJA-OS</text>
       <g class="m-seal"><polygon points="112,68 108,84 116,79 122,84 120,68" fill="#c0283a" /><circle cx="116" cy="66" r="10" fill="#e8303f" shape-rendering="auto" /><circle cx="116" cy="66" r="7" fill="#ffcf40" shape-rendering="auto" /><text x="116" y="70" class="m-t" fill="#7a3a00" text-anchor="middle">10</text></g>
     </g>
 
@@ -246,6 +261,7 @@ const SWEATER_LIGHTS = [[62, 66], [70, 72], [80, 74], [90, 72], [98, 66]].map(([
 .m-tail { animation: m-tilt 0.9s ease-in-out infinite alternate; }
 .m-paw { animation: m-paw 3.2s ease-in infinite; }
 .m-ball { animation: m-ball 3.2s ease-in infinite; }
+.m-hand { animation: m-hand 2.4s steps(12, end) infinite; }
 .m-crash { animation: m-crash 3.2s steps(1, end) infinite; }
 .m-nose { animation: m-disco-nose 0.8s ease-in-out infinite alternate; }
 .m-glasses { animation: m-glasses 1.6s linear both; }
@@ -274,6 +290,7 @@ const SWEATER_LIGHTS = [[62, 66], [70, 72], [80, 74], [90, 72], [98, 66]].map(([
 @keyframes m-paper { 0%, 30% { opacity: 0; transform: translateY(-14px); } 40% { opacity: 1; } 70%, to { opacity: 1; transform: translateY(10px) rotate(12deg); } }
 @keyframes m-paw { 0%, 15% { transform: none; } 45%, 60% { transform: translateX(14px); } 80%, to { transform: none; } }
 @keyframes m-ball { 0%, 15% { transform: none; } 45% { transform: translateX(16px); } 62%, to { transform: translate(24px, 34px); } }
+@keyframes m-hand { to { transform: rotate(360deg); } }
 @keyframes m-crash { 0% { opacity: 0; } 60%, to { opacity: 1; } }
 @keyframes m-disco-nose { to { fill: #ff8a90; } }
 @keyframes m-glasses { from { transform: translateY(-46px); } to { transform: none; } }
