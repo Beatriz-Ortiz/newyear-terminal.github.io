@@ -1,6 +1,6 @@
 {
   "id": "ano-nuevo-2027-terminal",
-  "version": "12.0.0",
+  "version": "12.2.0",
   "context": {
     "vars": {
       "attitude": "",
@@ -20,7 +20,8 @@
       "recCall": "",
       "recDinner": "",
       "recGift": "",
-      "recSanta": ""
+      "recSanta": "",
+      "shareOk": ""
     }
   },
   "start": "BOOT",
@@ -54,15 +55,263 @@
           ]
         },
         {
-          "text": "Ah, no. Falsa alarma.\nEres tú.\nQue viene a ser casi lo mismo.",
+          "text": "Ah, no. Falsa alarma.\nEres tú.\nNormal que haya saltado el antivirus.",
           "delayMs": 0
         },
         {
-          "text": "Me presento: soy NOCHEVIEJA-OS.\n64 KB de memoria y cero ganas de confeti.",
+          "text": "Me presento: soy NOCHEVIEJA-OS.\n64 KB de memoria. 63 los ocupa mi ego.",
+          "delayMs": 0
+        }
+      ],
+      "to": "INTRO_WHO"
+    },
+    {
+      "id": "INTRO_WHO",
+      "type": "choice",
+      "prompt": "¿Y tú qué haces aquí?",
+      "choices": [
+        {
+          "id": "link",
+          "label": "🔗 He pulsado un enlace",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "link"
+            },
+            {
+              "type": "count",
+              "key": "caos"
+            }
+          ],
+          "to": "INTRO_WHO_R"
+        },
+        {
+          "id": "fun",
+          "label": "🍿 Venía a divertirme",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "fun"
+            },
+            {
+              "type": "count",
+              "key": "paz"
+            }
+          ],
+          "to": "INTRO_WHO_R"
+        },
+        {
+          "id": "family",
+          "label": "🙈 Me escondo de mi familia",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "family"
+            },
+            {
+              "type": "count",
+              "key": "morro"
+            }
+          ],
+          "to": "INTRO_WHO_R"
+        }
+      ]
+    },
+    {
+      "id": "INTRO_WHO_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Así empiezan todas las historias de virus.\nY alguna de amor. Esta no es de amor.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "link"
+            }
+          }
+        },
+        {
+          "text": "Oye, que esto no es un casino. Aquí no fomentamos la ludopatía.\nAquí solo se pierde el tiempo. Y la dignidad, si te esfuerzas.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "fun"
+            }
+          }
+        },
+        {
+          "text": "Has hecho bien. Aquí nadie te va a preguntar qué vas a hacer con tu vida.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "family"
+            }
+          }
+        },
+        {
+          "text": "…",
+          "delayMs": 600,
+          "effects": [
+            "whisper"
+          ],
+          "when": {
+            "vars": {
+              "pick": "family"
+            }
+          }
+        },
+        {
+          "text": "Fuera de coñas, ¿qué vas a hacer con tu vida?",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "family"
+            }
+          }
+        }
+      ],
+      "to": "INTRO_JOB"
+    },
+    {
+      "id": "INTRO_JOB",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Bueno, ya que estás, te cuento a qué me dedico.",
           "delayMs": 0
         },
         {
-          "text": "Vamos a dejar instalado el año 2027.\nYo pongo el código. Tú, cara de que te hace ilusión.",
+          "text": "¿Tú sabes cómo cambia el año?",
+          "delayMs": 0
+        },
+        {
+          "text": "Tú crees que dan las doce, la gente se atraganta con una uva y ya está. Año nuevo.",
+          "delayMs": 500
+        },
+        {
+          "text": "Pues no. El año nuevo hay que instalarlo.\nA mano. Y lo hago yo, desde 1983.",
+          "delayMs": 0
+        },
+        {
+          "text": "El 2020 se lo dejé al becario.",
+          "delayMs": 700
+        },
+        {
+          "text": "No hablamos del becario.",
+          "delayMs": 0,
+          "effects": [
+            "whisper"
+          ]
+        },
+        {
+          "text": "Total, que toca instalar el siguiente y necesito a alguien que pulse botones.\nNo hace falta talento. Ni experiencia. Ni ganas.",
+          "delayMs": 0
+        }
+      ],
+      "to": "INTRO_HIRE"
+    },
+    {
+      "id": "INTRO_HIRE",
+      "type": "choice",
+      "prompt": "Y justo acabas de entrar tú.\n¿Qué me dices?",
+      "choices": [
+        {
+          "id": "me",
+          "label": "🙋 ¿Yo?",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "me"
+            },
+            {
+              "type": "count",
+              "key": "paz"
+            }
+          ],
+          "to": "INTRO_HIRE_R"
+        },
+        {
+          "id": "pay",
+          "label": "💰 ¿Se cobra?",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "pay"
+            },
+            {
+              "type": "count",
+              "key": "morro"
+            }
+          ],
+          "to": "INTRO_HIRE_R"
+        },
+        {
+          "id": "run",
+          "label": "🏃 Uy, qué tarde es",
+          "actions": [
+            {
+              "type": "setVar",
+              "key": "pick",
+              "value": "run"
+            },
+            {
+              "type": "count",
+              "key": "caos"
+            }
+          ],
+          "to": "INTRO_HIRE_R"
+        }
+      ]
+    },
+    {
+      "id": "INTRO_HIRE_R",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Sí, tú. He mirado si había alguien mejor.\nHe mirado dos veces.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "me"
+            }
+          }
+        },
+        {
+          "text": "En polvorones.\nTe adelanto uno. Si te lo comes, no intentes hablar.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "pay"
+            }
+          }
+        },
+        {
+          "text": "La salida se está actualizando. Faltan 47 minutos.\nQué mala suerte. Qué casualidad.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "run"
+            }
+          }
+        }
+      ],
+      "to": "INTRO_START"
+    },
+    {
+      "id": "INTRO_START",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Perfecto. Contrato firmado.\nRealmente no hay contrato. Odio la burrocracia.",
+          "delayMs": 0
+        },
+        {
+          "text": "Vamos a dejar instalado el año 2027.\nYo pongo el código. Tú, cara de que lo entiendes.",
           "delayMs": 0
         }
       ],
@@ -87,7 +336,7 @@
               "key": "analysis",
               "values": [
                 "Resultado: optimismo crónico.\nPronóstico: agotamiento antes de Reyes.",
-                "Resultado: 97 % entusiasmo, 3 % plan.\nUn clásico de enero.",
+                "Resultado: 97 % entusiasmo, 3 % flower powers.\nUn clásico de enero.",
                 "Resultado: energía de gimnasio el 2 de enero.\nDisfrútala. Caduca pronto."
               ]
             },
@@ -366,7 +615,7 @@
           "delayMs": 0
         },
         {
-          "text": "ADVERTENCIA:\nEsta decisión tendrá consecuencias.\nNo sabemos cuáles.",
+          "text": "ADVERTENCIA:\nEsta decisión tendrá consecuencias.\n¿Cuáles? No me pagan lo suficiente para saberlo.",
           "delayMs": 0
         }
       ],
@@ -381,7 +630,7 @@
           "delayMs": 0
         },
         {
-          "text": "Papá Noel ya pasó y mira lo que te dejó.\nEsta es tu segunda oportunidad. No la desperdicies.",
+          "text": "Y recuerda: si Papá Noel no te trajo un pony,\nporque los Reyes sean 3 no va a ir mejor la cosa.",
           "delayMs": 0
         }
       ],
@@ -1632,9 +1881,10 @@
           "picture": "phone"
         },
         {
-          "text": "«Le recordamos que esta llamada puede ser grabada\npara que nos riamos luego en la oficina».",
+          "text": "Le recordamos que esta llamada puede ser grabada\npara que nos riamos luego en la oficina.",
           "delayMs": 0,
-          "speed": "fast"
+          "speed": "fast",
+          "voice": "centralita"
         }
       ],
       "to": "PHONE_MENU",
@@ -1642,7 +1892,7 @@
         {
           "type": "setVar",
           "key": "phonePrompt",
-          "value": "«Le damos la bienvenida al 2026. Diga o pulse una opción»."
+          "value": "Le damos la bienvenida al 2026. Diga o pulse una opción."
         }
       ]
     },
@@ -1707,23 +1957,26 @@
           "label": "✂️ Darme de baja",
           "to": "PHONE_RETAIN"
         }
-      ]
+      ],
+      "voice": "centralita"
     },
     {
       "id": "PHONE_XMAS",
       "type": "sequence",
       "lines": [
         {
-          "text": "«Ha elegido: contratar fibra óptica».",
-          "delayMs": 0
+          "text": "Ha elegido: contratar fibra óptica.",
+          "delayMs": 0,
+          "voice": "centralita"
         },
         {
           "text": "No has elegido eso.",
           "delayMs": 0
         },
         {
-          "text": "«Enhorabuena por su nueva fibra óptica».",
-          "delayMs": 0
+          "text": "Enhorabuena por su nueva fibra óptica.",
+          "delayMs": 0,
+          "voice": "centralita"
         },
         {
           "text": "Te la instalan entre marzo y nunca.",
@@ -1738,7 +1991,7 @@
         {
           "type": "setVar",
           "key": "phonePrompt",
-          "value": "«Volvemos al menú principal. Disfrute de su fibra.\n¿Qué más desea que no vayamos a hacer?»"
+          "value": "Volvemos al menú principal. Disfrute de su fibra.\n¿Qué más desea que no vayamos a hacer?"
         }
       ]
     },
@@ -1747,24 +2000,28 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "«Buscando a una persona…»",
-          "delayMs": 0
+          "text": "Buscando a una persona…",
+          "delayMs": 0,
+          "voice": "centralita"
         },
         {
-          "text": "«Buscando…»",
-          "delayMs": 900
+          "text": "Buscando…",
+          "delayMs": 900,
+          "voice": "centralita"
         },
         {
-          "text": "«Nuestras personas están de puente».",
-          "delayMs": 0
+          "text": "Nuestras personas están de puente.",
+          "delayMs": 0,
+          "voice": "centralita"
         },
         {
           "text": "¿De puente hasta cuándo?",
           "delayMs": 0
         },
         {
-          "text": "«Desde 1987».",
-          "delayMs": 0
+          "text": "Desde 1987.",
+          "delayMs": 0,
+          "voice": "centralita"
         }
       ],
       "to": "PHONE_MENU",
@@ -1772,7 +2029,7 @@
         {
           "type": "setVar",
           "key": "phonePrompt",
-          "value": "«Volvemos al menú. Sigue sin haber nadie.\nPero la planta de la recepción le manda saludos»."
+          "value": "Volvemos al menú. Sigue sin haber nadie.\nPero la planta de la recepción le manda saludos."
         }
       ]
     },
@@ -1786,15 +2043,18 @@
           "effects": [
             "shake"
           ],
-          "speed": "fast"
+          "speed": "fast",
+          "voice": "tú"
         },
         {
-          "text": "«Perdone, no le he entendido.\n¿Ha dicho: “quiero más publicidad”?»",
-          "delayMs": 0
+          "text": "Perdone, no le he entendido.\n¿Ha dicho: “quiero más publicidad”?",
+          "delayMs": 0,
+          "voice": "centralita"
         },
         {
-          "text": "«Perfecto. Activando más publicidad».",
-          "delayMs": 0
+          "text": "Perfecto. Activando más publicidad.",
+          "delayMs": 0,
+          "voice": "centralita"
         },
         {
           "text": "A mí me has dejado un altavoz temblando.\nPero ha sido liberador, ¿eh?",
@@ -1806,7 +2066,7 @@
         {
           "type": "setVar",
           "key": "phonePrompt",
-          "value": "«Volvemos al menú. Hable normal, por favor.\nHemos tenido que consolar al contestador»."
+          "value": "Volvemos al menú. Hable normal, por favor.\nHemos tenido que consolar al contestador."
         }
       ]
     },
@@ -1827,8 +2087,9 @@
           "delayMs": 0
         },
         {
-          "text": "«Le paso con el departamento de retención emocional».",
-          "delayMs": 0
+          "text": "Le paso con el departamento de retención emocional.",
+          "delayMs": 0,
+          "voice": "centralita"
         },
         {
           "text": "Aguanta. Estos son profesionales.",
@@ -1843,7 +2104,7 @@
     {
       "id": "PHONE_OFFER",
       "type": "choice",
-      "prompt": "«¿Pero cómo nos va a dejar ahora?\nLe ofrezco 2026 Plus: 365 días más de 2026, gratis».",
+      "prompt": "¿Pero cómo nos va a dejar ahora?\nLe ofrezco 2026 Plus: 365 días más de 2026, gratis.",
       "choices": [
         {
           "id": "december",
@@ -1908,7 +2169,8 @@
           ],
           "to": "PHONE_OFFER_R"
         }
-      ]
+      ],
+      "voice": "centralita"
     },
     {
       "id": "PHONE_OFFER_R",
@@ -1924,13 +2186,14 @@
           }
         },
         {
-          "text": "«¿Es porque es más joven? Siempre es porque es más joven».",
+          "text": "¿Es porque es más joven? Siempre es porque es más joven.",
           "delayMs": 0,
           "when": {
             "vars": {
               "pick": "december"
             }
-          }
+          },
+          "voice": "centralita"
         },
         {
           "text": "Le has roto el corazón a un año entero.\nNo sabía que se podía. Tomo nota.",
@@ -1942,22 +2205,24 @@
           }
         },
         {
-          "text": "«Claro. Le llamamos en diez minutos».",
+          "text": "Claro. Le llamamos en diez minutos.",
           "delayMs": 0,
           "when": {
             "vars": {
               "pick": "think"
             }
-          }
+          },
+          "voice": "centralita"
         },
         {
-          "text": "«Hola, soy yo otra vez. Han pasado cuatro segundos. ¿Lo ha pensado?»",
+          "text": "Hola, soy yo otra vez. Han pasado cuatro segundos. ¿Lo ha pensado?",
           "delayMs": 0,
           "when": {
             "vars": {
               "pick": "think"
             }
-          }
+          },
+          "voice": "centralita"
         },
         {
           "text": "La educación, ese gran error.",
@@ -1969,13 +2234,14 @@
           }
         },
         {
-          "text": "«Perdone, pero está llamando desde un fijo».",
+          "text": "Perdone, pero está llamando desde un fijo.",
           "delayMs": 0,
           "when": {
             "vars": {
               "pick": "tunnel"
             }
-          }
+          },
+          "voice": "centralita"
         },
         {
           "text": "Kssshh… kssshh…",
@@ -1987,16 +2253,18 @@
             "vars": {
               "pick": "tunnel"
             }
-          }
+          },
+          "voice": "tú"
         },
         {
-          "text": "«Estoy oyendo cómo lo hace con la boca».",
+          "text": "Estoy oyendo cómo lo hace con la boca.",
           "delayMs": 0,
           "when": {
             "vars": {
               "pick": "tunnel"
             }
-          }
+          },
+          "voice": "centralita"
         },
         {
           "text": "Digno. Muy digno.",
@@ -2006,6 +2274,11 @@
               "pick": "tunnel"
             }
           }
+        },
+        {
+          "text": "Tramitando su baja. Tiempo de espera estimado: 47 villancicos.",
+          "delayMs": 0,
+          "voice": "centralita"
         }
       ],
       "to": "PHONE_WAIT"
@@ -2013,7 +2286,7 @@
     {
       "id": "PHONE_WAIT",
       "type": "choice",
-      "prompt": "«Tramitando su baja. Tiempo de espera estimado: 47 villancicos».\n¿Qué haces mientras tanto?",
+      "prompt": "¿Qué haces mientras tanto?",
       "choices": [
         {
           "id": "sing",
@@ -2077,7 +2350,8 @@
             "vars": {
               "pick": "sing"
             }
-          }
+          },
+          "voice": "tú"
         },
         {
           "text": "La centralita ha colgado ella.\nEs la primera vez que pasa en 40 años.",
@@ -2117,13 +2391,23 @@
           }
         },
         {
-          "text": "Villancico 47. Contestan.\n«Uy, esto no se lleva aquí».",
+          "text": "Villancico 47. Contestan.",
           "delayMs": 0,
           "when": {
             "vars": {
               "pick": "count"
             }
           }
+        },
+        {
+          "text": "Uy, esto no se lleva aquí.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "pick": "count"
+            }
+          },
+          "voice": "centralita"
         }
       ],
       "to": "EXP1_END"
@@ -2133,8 +2417,13 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "Pero ha llegado un SMS:\n«Baja tramitada. Le echaremos de menos. Mucho. Vuelva».",
+          "text": "Pero ha llegado un SMS.",
           "delayMs": 0
+        },
+        {
+          "text": "Baja tramitada. Le echaremos de menos. Mucho. Vuelva.",
+          "delayMs": 0,
+          "voice": "centralita"
         },
         {
           "text": "Un sello golpea el impreso: «APROBADO».",
@@ -2329,6 +2618,15 @@
           "text": "Meme: un cuñado con bigote y gorro de Papá Noel levanta el dedo. «Eso te lo hacía yo por la mitad».",
           "delayMs": 0,
           "picture": "cunado"
+        },
+        {
+          "text": "Atención, incidencia. La abuela se acerca con la fuente.",
+          "delayMs": 0
+        },
+        {
+          "text": "¿Quieres más?",
+          "delayMs": 0,
+          "voice": "abuela"
         }
       ],
       "to": "DIN_GRANDMA"
@@ -2336,7 +2634,7 @@
     {
       "id": "DIN_GRANDMA",
       "type": "choice",
-      "prompt": "INCIDENCIA EN CURSO\nLa abuela se acerca con la fuente:\n«¿Quieres más?»",
+      "prompt": "INCIDENCIA EN CURSO\n¿Qué le dices a la abuela?",
       "choices": [
         {
           "id": "no",
@@ -2402,13 +2700,14 @@
           }
         },
         {
-          "text": "«¿Es que no te gusta?»",
+          "text": "¿Es que no te gusta?",
           "delayMs": 0,
           "when": {
             "vars": {
               "pick": "no"
             }
-          }
+          },
+          "voice": "abuela"
         },
         {
           "text": "Te ha servido el doble. Es el protocolo.",
@@ -3125,13 +3424,14 @@
           }
         },
         {
-          "text": "«Pues póntelo ahora», dice tu tía.",
+          "text": "Pues póntelo ahora.",
           "delayMs": 0,
           "when": {
             "vars": {
               "pick": "love"
             }
-          }
+          },
+          "voice": "tu tía"
         },
         {
           "text": "Has caído en la trampa más antigua del mundo.",
@@ -3328,7 +3628,7 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "Mi trabajo: instalar años nuevos. Uno al año.",
+          "text": "Ya te lo conté: instalo años nuevos. Uno al año.",
           "delayMs": 0
         },
         {
@@ -3381,6 +3681,11 @@
           "text": "Meme: una furgoneta de reparto pasa a toda velocidad por delante de una casa y deja caer un aviso. «Hemos pasado. No había nadie».",
           "delayMs": 0,
           "picture": "courier"
+        },
+        {
+          "text": "Hemos pasado por su casa y no había nadie.",
+          "delayMs": 0,
+          "voice": "mensajería"
         }
       ],
       "to": "LOG_COURIER"
@@ -3388,7 +3693,7 @@
     {
       "id": "LOG_COURIER",
       "type": "choice",
-      "prompt": "AVISO DE LA MENSAJERÍA\n«Hemos pasado por su casa y no había nadie».\nLlevas en casa desde el martes. ¿Qué haces?",
+      "prompt": "AVISO DE LA MENSAJERÍA\nLlevas en casa desde el martes. ¿Qué haces?",
       "choices": [
         {
           "id": "chase",
@@ -3517,7 +3822,7 @@
           }
         },
         {
-          "text": "«Hemos pasado por su casa y no había nadie».",
+          "text": "Hemos pasado por su casa y no había nadie.",
           "delayMs": 0,
           "effects": [
             "danger"
@@ -3526,7 +3831,8 @@
             "vars": {
               "pick": "wait"
             }
-          }
+          },
+          "voice": "mensajería"
         }
       ],
       "to": "LOG_LIGHTS"
@@ -3858,7 +4164,7 @@
           }
         },
         {
-          "text": "Va por Teruel. Que existe, y ahora lo sabe.",
+          "text": "Ahora mismo sobrevuela Teruel.\nAllí se preguntan si es un avión o Superman.",
           "delayMs": 0,
           "when": {
             "vars": {
@@ -3978,7 +4284,12 @@
           "delayMs": 0
         },
         {
-          "text": "El 2026 dice:\n«He sido un año… largo. Doce meses que se han hecho veinticuatro».",
+          "text": "He sido un año… largo. Doce meses que se han hecho veinticuatro.",
+          "delayMs": 0,
+          "voice": "2026"
+        },
+        {
+          "text": "El 2026 te mira fijamente.",
           "delayMs": 0
         }
       ],
@@ -3987,11 +4298,11 @@
     {
       "id": "BOSS_TALK",
       "type": "choice",
-      "prompt": "El 2026 te mira fijamente:\n«Antes de irme, una pregunta. ¿Qué es lo mejor que te ha pasado este año?»",
+      "prompt": "Antes de irme, una pregunta.\n¿Qué es lo mejor que te ha pasado este año?",
       "choices": [
         {
           "id": "you",
-          "label": "🥹 Conocerte, 2026",
+          "label": "🥰 Conocerte, 2026",
           "to": "BOSS_FLATTER",
           "actions": [
             {
@@ -4022,7 +4333,8 @@
             }
           ]
         }
-      ]
+      ],
+      "voice": "2026"
     },
     {
       "id": "BOSS_FLATTER",
@@ -4033,15 +4345,16 @@
           "delayMs": 0
         },
         {
-          "text": "NOCHEVIEJA-OS: Pelota.",
+          "text": "Pelota.",
           "delayMs": 0,
           "effects": [
             "whisper"
           ]
         },
         {
-          "text": "El 2026: «Nadie me había dicho algo tan bonito.\nNormalmente solo me preguntan cuándo me acabo.»",
-          "delayMs": 0
+          "text": "Nadie me había dicho algo tan bonito.\nNormalmente solo me preguntan cuándo me acabo.",
+          "delayMs": 0,
+          "voice": "2026"
         }
       ],
       "to": "BOSS_WHY"
@@ -4051,19 +4364,21 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "El 2026: «Auch.»",
+          "text": "Auch.",
           "delayMs": 0,
           "effects": [
             "shake"
-          ]
+          ],
+          "voice": "2026"
         },
         {
-          "text": "NOCHEVIEJA-OS: Le has hecho daño. Me encanta.\nRepítelo más despacio, que lo grabo.",
+          "text": "Le has hecho daño. Me encanta.\nRepítelo más despacio, que lo grabo.",
           "delayMs": 0
         },
         {
-          "text": "El 2026: «Tú tampoco has sido la persona del año, ¿eh?»",
-          "delayMs": 0
+          "text": "Tú tampoco has sido la persona del año, ¿eh?",
+          "delayMs": 0,
+          "voice": "2026"
         }
       ],
       "to": "BOSS_WHY"
@@ -4073,16 +4388,18 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "El 2026: «¿365 días y no te acuerdas de nada?»",
+          "text": "¿365 días y no te acuerdas de nada?",
+          "delayMs": 0,
+          "voice": "2026"
+        },
+        {
+          "text": "Normal. Nadie se acuerda de los años pares.\nDe los impares, tampoco.",
           "delayMs": 0
         },
         {
-          "text": "NOCHEVIEJA-OS: Normal. Nadie se acuerda de los años pares.\nDe los impares, tampoco.",
-          "delayMs": 0
-        },
-        {
-          "text": "El 2026: «…Vale. Eso me ha dolido más que si me hubieras insultado.»",
-          "delayMs": 0
+          "text": "…Vale. Eso me ha dolido más que si me hubieras insultado.",
+          "delayMs": 0,
+          "voice": "2026"
         }
       ],
       "to": "BOSS_WHY"
@@ -4092,8 +4409,13 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "El 2026 suspira:\n«¿Sabes lo que es que medio mundo brinde\njusto en el momento en que te vas?»",
+          "text": "El 2026 suspira.",
           "delayMs": 0
+        },
+        {
+          "text": "¿Sabes lo que es que medio mundo brinde\njusto en el momento en que te vas?",
+          "delayMs": 0,
+          "voice": "2026"
         },
         {
           "text": "Vaya. Igual tiene un poco de razón.",
@@ -4165,13 +4487,14 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "«…Es verdad. El de mayo me quedó bonito».",
+          "text": "…Es verdad. El de mayo me quedó bonito.",
           "delayMs": 0,
           "when": {
             "vars": {
               "pick": "bridge"
             }
-          }
+          },
+          "voice": "2026"
         },
         {
           "text": "Hay años que se recuerdan por grandes hazañas.\nY luego está este, por un viernes libre.",
@@ -4192,13 +4515,14 @@
           }
         },
         {
-          "text": "«¿Tú crees?»",
+          "text": "¿Tú crees?",
           "delayMs": 0,
           "when": {
             "vars": {
               "pick": "soup"
             }
-          }
+          },
+          "voice": "2026"
         },
         {
           "text": "Nada anima más que alguien a quien le fue peor.\nHa sonreído por primera vez desde marzo.",
@@ -4210,13 +4534,14 @@
           }
         },
         {
-          "text": "«O sea, que solo me queréis para vídeos con música triste».",
+          "text": "O sea, que solo me queréis para vídeos con música triste.",
           "delayMs": 0,
           "when": {
             "vars": {
               "pick": "sales"
             }
-          }
+          },
+          "voice": "2026"
         },
         {
           "text": "Silencio incómodo.",
@@ -4362,11 +4687,12 @@
           "delayMs": 300
         },
         {
-          "text": "«Nadie me había despedido así…»",
+          "text": "Nadie me había despedido así…",
           "delayMs": 0,
           "effects": [
             "whisper"
-          ]
+          ],
+          "voice": "2026"
         },
         {
           "text": "Se marcha en paz.\nCon un táper de turrón para el camino.",
@@ -4404,8 +4730,9 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "El 2026 dice:\n«Vale. Pero me llevo los propósitos que no cumpliste».",
-          "delayMs": 0
+          "text": "Vale. Pero me llevo los propósitos que no cumpliste.",
+          "delayMs": 0,
+          "voice": "2026"
         },
         {
           "text": "Trato hecho.\nTotal, están sin estrenar.",
@@ -4496,7 +4823,7 @@
           "sound": "jingle"
         },
         {
-          "text": "Meme: el reloj de una torre da las campanadas mientras una uva sudorosa mira de reojo. «Campanada 3. Tú ya vas por la uva 9».",
+          "text": "Meme: el reloj de una torre da los cuartos mientras una uva sudorosa mira de reojo. «Eran los cuartos. Y tú ya sin uvas».",
           "delayMs": 300,
           "picture": "clock"
         },
@@ -4893,7 +5220,102 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "Copia y pega esto:\n\n«He instalado el 2027 en una terminal falsa. Me ha borrado el disco duro (mentira), me ha llamado intruso (verdad) y me ha vacilado sin piedad. 10/10».\n\nAhora ve y arrastra a alguien más a esto.",
+          "text": "Qué generosidad. O qué mala leche. Me vale cualquiera de las dos.",
+          "delayMs": 0
+        },
+        {
+          "text": "Este es el enlace:\nhttps://beatriz-ortiz.github.io/newyear-terminal.github.io/",
+          "delayMs": 0
+        }
+      ],
+      "to": "SHARE_MENU"
+    },
+    {
+      "id": "SHARE_MENU",
+      "type": "choice",
+      "prompt": "¿Cómo se lo hacemos llegar a tu próxima víctima?",
+      "choices": [
+        {
+          "id": "copy",
+          "label": "📋 Copiar el enlace",
+          "share": "copy",
+          "to": "SHARE_COPY"
+        },
+        {
+          "id": "whatsapp",
+          "label": "💬 Mandarlo por WhatsApp",
+          "share": "whatsapp",
+          "to": "SHARE_SENT"
+        },
+        {
+          "id": "native",
+          "label": "📱 Compartir con otra aplicación",
+          "share": "native",
+          "to": "SHARE_SENT"
+        },
+        {
+          "id": "back",
+          "label": "🙊 Mejor me lo guardo para mí",
+          "to": "SHARE_BACK"
+        }
+      ]
+    },
+    {
+      "id": "SHARE_COPY",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Copiado. Ahora pégalo donde más daño haga.\nEl grupo de la familia, por ejemplo.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "shareOk": "yes"
+            }
+          }
+        },
+        {
+          "text": "Tu navegador no me deja copiar. Será que me conoce.\nSelecciona el enlace de arriba y cópialo a mano.",
+          "delayMs": 0,
+          "when": {
+            "notVars": {
+              "shareOk": "yes"
+            }
+          }
+        }
+      ],
+      "to": "POST_FINAL"
+    },
+    {
+      "id": "SHARE_SENT",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Perfecto. Una persona más que ya no me va a mirar igual.",
+          "delayMs": 0,
+          "when": {
+            "vars": {
+              "shareOk": "yes"
+            }
+          }
+        },
+        {
+          "text": "¿Te has echado atrás? Tranquilidad.\nNo se lo cuento a nadie. Bueno, a la tostadora.",
+          "delayMs": 0,
+          "when": {
+            "notVars": {
+              "shareOk": "yes"
+            }
+          }
+        }
+      ],
+      "to": "POST_FINAL"
+    },
+    {
+      "id": "SHARE_BACK",
+      "type": "sequence",
+      "lines": [
+        {
+          "text": "Egoísmo navideño. El más puro de todos.",
           "delayMs": 0
         }
       ],
@@ -5340,5 +5762,10 @@
       ],
       "to": "KIDNAP"
     }
-  ]
+  ],
+  "share": {
+    "url": "https://beatriz-ortiz.github.io/newyear-terminal.github.io/",
+    "title": "Terminal de Año Nuevo 2027",
+    "text": "He instalado el 2027 en una terminal falsa. Me ha borrado el disco duro (mentira), me ha llamado intruso (verdad) y me ha vacilado sin piedad. 10/10. Te toca:"
+  }
 }

@@ -21,11 +21,13 @@ const CAPTIONS: Record<string, [string, string]> = {
   window: ["Vuelvo en 5 minutos", "O no"],
   courier: ["Hemos pasado", "No había nadie"],
   cat: ["Esta bola", "Sobraba"],
-  clock: ["Campanada 3", "Tú ya vas por la uva 9"],
+  clock: ["Eran los cuartos", "Y tú ya sin uvas"],
   deal: ["ITV: aprobada", "Con estilo"],
   santa: ["Solo un momento", "Desde el 24"],
 };
 const caption = computed(() => CAPTIONS[props.name]);
+// Ancho fijo según las letras: aunque cambie la fuente, la frase nunca se sale
+const capWidth = (s: string) => Math.min(152, s.length * 5.2);
 
 const FLAMES = [4, 20, 36, 108, 124, 140].map((x, i) => ({
   p: `${x},80 ${x + 3},${48 + (i % 3) * 6} ${x + 7},60 ${x + 10},${38 + (i % 2) * 8} ${x + 13},62 ${x + 17},${50 + (i % 2) * 5} ${x + 18},80`,
@@ -180,7 +182,7 @@ const SWEATER_LIGHTS = [[62, 66], [70, 72], [80, 74], [90, 72], [98, 66]].map(([
       <g class="m-glasses"><path d="M58 40 h44 v4 h-3 v5 h-3 v3 h-10 v-3 h-3 v-5 h-6 v5 h-3 v3 h-10 v-3 h-3 v-5 h-3 Z" fill="#000" /><path d="M66 43 h3 v3 h3 v3 h-3 v-3 h-3 Z M86 43 h3 v3 h3 v3 h-3 v-3 h-3 Z" fill="#fff" /></g>
     </g>
 
-    <!-- Reloj de las campanadas y una uva con prisa -->
+    <!-- Reloj de las campanadas y una uva con prisa (los cuartos) -->
     <g v-else-if="name === 'clock'">
       <rect y="17" width="160" height="63" fill="#141a3c" />
       <text v-for="(n, i) in NOTES" :key="i" :x="n.x" :y="n.y" class="m-t m-note" fill="#ffcf40" :style="{ animationDelay: n.d }">✦</text>
@@ -224,8 +226,8 @@ const SWEATER_LIGHTS = [[62, 66], [70, 72], [80, 74], [90, 72], [98, 66]].map(([
     <!-- Frases del meme -->
     <template v-if="caption">
       <rect width="160" height="17" fill="#000" /><rect y="80" width="160" height="16" fill="#000" />
-      <text x="80" y="12" class="m-t m-cap" text-anchor="middle">{{ caption[0].toUpperCase() }}</text>
-      <text x="80" y="91" class="m-t m-cap m-cap--b" text-anchor="middle">{{ caption[1].toUpperCase() }}</text>
+      <text x="80" y="12" class="m-t m-cap" text-anchor="middle" :textLength="capWidth(caption[0])" lengthAdjust="spacingAndGlyphs">{{ caption[0].toUpperCase() }}</text>
+      <text x="80" y="91" class="m-t m-cap m-cap--b" text-anchor="middle" :textLength="capWidth(caption[1])" lengthAdjust="spacingAndGlyphs">{{ caption[1].toUpperCase() }}</text>
     </template>
   </g>
 </template>
