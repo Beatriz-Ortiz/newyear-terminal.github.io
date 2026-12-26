@@ -1,6 +1,6 @@
 {
-  "id": "navidad-2026-terminal",
-  "version": "11.2.0",
+  "id": "ano-nuevo-2027-terminal",
+  "version": "12.0.0",
   "context": {
     "vars": {
       "attitude": "",
@@ -58,11 +58,11 @@
           "delayMs": 0
         },
         {
-          "text": "Me presento: soy NAVIDAD-OS.\n64 KB de memoria y cero ganas de villancicos.",
+          "text": "Me presento: soy NOCHEVIEJA-OS.\n64 KB de memoria y cero ganas de confeti.",
           "delayMs": 0
         },
         {
-          "text": "Esta noche instalamos la Navidad 2026.\nYo pongo el código. Tú, cara de que te hace ilusión.",
+          "text": "Vamos a dejar instalado el año 2027.\nYo pongo el código. Tú, cara de que te hace ilusión.",
           "delayMs": 0
         }
       ],
@@ -531,7 +531,7 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "Compilando la Navidad 2026…",
+          "text": "Compilando el año 2027…",
           "delayMs": 900
         },
         {
@@ -834,7 +834,7 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "Vale. Antes de instalar la Navidad hay que rellenar unos formularios.",
+          "text": "Vale. Antes de instalar el año nuevo hay que rellenar unos formularios.",
           "delayMs": 0
         },
         {
@@ -938,7 +938,7 @@
             {
               "type": "setVar",
               "key": "fr",
-              "value": "Las necesarias son todas.\nEsto es Navidad, no un régimen."
+              "value": "Las necesarias son todas.\nEl régimen empieza el 2 de enero."
             }
           ],
           "to": "FORM_COOKIES_R"
@@ -1025,7 +1025,7 @@
     {
       "id": "FORM_TERMS",
       "type": "choice",
-      "prompt": "FORMULARIO 4/6 · Términos y condiciones de la Navidad 2026\n(312 páginas. Letra pequeña. Disponible solo en sánscrito.)",
+      "prompt": "FORMULARIO 4/6 · Términos y condiciones del año 2027\n(312 páginas. Letra pequeña. Disponible solo en sánscrito.)",
       "choices": [
         {
           "id": "read",
@@ -1058,7 +1058,7 @@
             {
               "type": "setVar",
               "key": "fr",
-              "value": "Entonces la Navidad no se instala y te quedas en noviembre para siempre.\nEn bucle. Con anuncios del Black Friday de fondo.\n…Lo marco como «aceptado», ¿vale? Vale."
+              "value": "Entonces el 2027 no se instala y te quedas en 2026 para siempre.\nEn bucle. Repitiendo los mismos lunes.\n…Lo marco como «aceptado», ¿vale? Vale."
             }
           ],
           "to": "FORM_TERMS_R"
@@ -1079,7 +1079,7 @@
     {
       "id": "FORM_PASSWORD",
       "type": "choice",
-      "prompt": "FORMULARIO 5/6 · Seguridad\nElige una contraseña nueva para estas fiestas:",
+      "prompt": "FORMULARIO 5/6 · Seguridad\nElige una contraseña nueva para el año nuevo:",
       "choices": [
         {
           "id": "1234",
@@ -1107,7 +1107,7 @@
         },
         {
           "id": "pet",
-          "label": "🐶 El nombre de mi mascota + Navidad",
+          "label": "🐶 El nombre de mi mascota + 2027",
           "actions": [
             {
               "type": "setVar",
@@ -1342,7 +1342,7 @@
           "delayMs": 0
         },
         {
-          "text": "Bueno, es Navidad. Te lo perdono. Esta vez.",
+          "text": "Bueno, son fiestas. Te lo perdono. Esta vez.",
           "delayMs": 0
         }
       ],
@@ -1394,7 +1394,7 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "Iniciando instalación de la Navidad 2026…",
+          "text": "Iniciando instalación del año 2027…",
           "delayMs": 400
         },
         {
@@ -1424,7 +1424,7 @@
           ]
         },
         {
-          "text": "Noviembre se niega a cerrarse.",
+          "text": "El 2026 se niega a cerrarse.",
           "delayMs": 0,
           "effects": [
             "danger",
@@ -1432,7 +1432,7 @@
           ]
         },
         {
-          "text": "Proceso «noviembre.exe» no responde.\nPara ser justos, lleva sin responder desde el Black Friday.",
+          "text": "Proceso «2026.exe» no responde.\nPara ser justos, lleva sin responder desde febrero.",
           "delayMs": 0
         }
       ],
@@ -1447,11 +1447,11 @@
           "delayMs": 400
         },
         {
-          "text": "Noviembre no solo se niega a irse.",
+          "text": "El 2026 no solo se niega a irse.",
           "delayMs": 0
         },
         {
-          "text": "Ha secuestrado el paquete de la Navidad.",
+          "text": "Ha secuestrado el año nuevo.",
           "delayMs": 0,
           "effects": [
             "danger",
@@ -1463,12 +1463,12 @@
           "delayMs": 0
         },
         {
-          "text": "Nota de Noviembre con letras recortadas: «Si quieres Navidad, rellena 5 impresos. Por triplicado, claro. Con drama, que es gratis».",
+          "text": "Nota del 2026 con letras recortadas: «Si quieres 2027, rellena 5 impresos. Por triplicado, claro. Con drama, que es gratis».",
           "delayMs": 0,
           "picture": "note"
         },
         {
-          "text": "Un mes con complejo de villano. Lo que nos faltaba.\nTodo porque le quitaron los turrones del súper en octubre.",
+          "text": "Un año con complejo de villano. Lo que nos faltaba.\nTodo porque te vio comprar el calendario del siguiente.",
           "delayMs": 0
         },
         {
@@ -1488,11 +1488,11 @@
     {
       "id": "KID_REACT",
       "type": "choice",
-      "prompt": "Noviembre exige cinco expedientes para soltar la Navidad.\n¿Cómo lo ves?",
+      "prompt": "El 2026 exige cinco expedientes para soltar el 2027.\n¿Cómo lo ves?",
       "choices": [
         {
           "id": "fight",
-          "label": "💪 Los hago. Por la Navidad",
+          "label": "💪 Los hago. Por el año nuevo",
           "actions": [
             {
               "type": "setVar",
@@ -1619,7 +1619,7 @@
           "loading": "EXPEDIENTE 1/5"
         },
         {
-          "text": "EXPEDIENTE 1/5\nDar de baja a Noviembre por teléfono.",
+          "text": "EXPEDIENTE 1/5\nDar de baja al 2026 por teléfono.",
           "delayMs": 0
         },
         {
@@ -1642,7 +1642,7 @@
         {
           "type": "setVar",
           "key": "phonePrompt",
-          "value": "«Le damos la bienvenida a Noviembre. Diga o pulse una opción»."
+          "value": "«Le damos la bienvenida al 2026. Diga o pulse una opción»."
         }
       ]
     },
@@ -1653,7 +1653,7 @@
       "choices": [
         {
           "id": "xmas",
-          "label": "🎄 Recuperar la Navidad",
+          "label": "🎆 Recuperar el 2027",
           "when": {
             "visits": {
               "state": "PHONE_XMAS",
@@ -1781,7 +1781,7 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "¡¡¡QUIERO MI NAVIDAAAAAD!!!",
+          "text": "¡¡¡QUIERO MI AÑO NUEVOOOOO!!!",
           "delayMs": 0,
           "effects": [
             "shake"
@@ -1843,11 +1843,11 @@
     {
       "id": "PHONE_OFFER",
       "type": "choice",
-      "prompt": "«¿Pero cómo nos va a dejar ahora?\nLe ofrezco Noviembre Plus: treinta días más de noviembre, gratis».",
+      "prompt": "«¿Pero cómo nos va a dejar ahora?\nLe ofrezco 2026 Plus: 365 días más de 2026, gratis».",
       "choices": [
         {
           "id": "december",
-          "label": "💃 Me voy con Diciembre, que tiene más festivos",
+          "label": "💃 Me voy con 2027, que está sin estrenar",
           "actions": [
             {
               "type": "setVar",
@@ -1861,7 +1861,7 @@
             {
               "type": "setVar",
               "key": "recCall",
-              "value": "dejaste a un mes del año por otro más joven"
+              "value": "dejaste a un año entero por otro más joven"
             }
           ],
           "to": "PHONE_OFFER_R"
@@ -1924,7 +1924,7 @@
           }
         },
         {
-          "text": "«¿Es por las luces? Siempre es por las luces».",
+          "text": "«¿Es porque es más joven? Siempre es porque es más joven».",
           "delayMs": 0,
           "when": {
             "vars": {
@@ -1933,7 +1933,7 @@
           }
         },
         {
-          "text": "Le has roto el corazón a un mes del año.\nNo sabía que se podía. Tomo nota.",
+          "text": "Le has roto el corazón a un año entero.\nNo sabía que se podía. Tomo nota.",
           "delayMs": 0,
           "when": {
             "vars": {
@@ -2562,7 +2562,7 @@
             {
               "type": "setVar",
               "key": "fr",
-              "value": "Su llamada es muy importante para nosotros.\nLe atenderemos en un plazo de cuatro a seis Navidades."
+              "value": "Su llamada es muy importante para nosotros.\nLe atenderemos en un plazo de cuatro a seis Nocheviejas."
             }
           ],
           "to": "DIN_EMERGENCY_R"
@@ -3272,7 +3272,7 @@
           "delayMs": 0
         },
         {
-          "text": "En Navidad nos juntamos todos en la misma regleta.\nEs precioso. Hasta que alguien enchufa el microondas.",
+          "text": "En Nochevieja nos juntamos todos en la misma regleta.\nEs precioso. Hasta que alguien enchufa el microondas.",
           "delayMs": 0
         }
       ],
@@ -3328,7 +3328,7 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "Mi trabajo: instalar navidades. Una al año.",
+          "text": "Mi trabajo: instalar años nuevos. Uno al año.",
           "delayMs": 0
         },
         {
@@ -3336,7 +3336,7 @@
           "delayMs": 0
         },
         {
-          "text": "Y el único día que trabajo, me secuestran la Navidad\ny me mandan a alguien que pregunta si me gusta mi trabajo.",
+          "text": "Y la única vez que trabajo, me secuestran el 2027\ny me mandan a alguien que pregunta si me gusta mi trabajo.",
           "delayMs": 0
         },
         {
@@ -3374,7 +3374,7 @@
           "delayMs": 0
         },
         {
-          "text": "El paquete de la Navidad está en reparto.\nRepito: en reparto. Ya puedes empezar a sufrir.",
+          "text": "El 2027 está en reparto.\nRepito: en reparto. Ya puedes empezar a sufrir.",
           "delayMs": 0
         },
         {
@@ -3966,7 +3966,7 @@
           "delayMs": 300
         },
         {
-          "text": "El fantasma de Noviembre se materializa poco a poco.",
+          "text": "El fantasma del 2026 se materializa poco a poco.",
           "delayMs": 0,
           "picture": "ghost",
           "effects": [
@@ -3974,11 +3974,11 @@
           ]
         },
         {
-          "text": "Noviembre. En persona. Bueno, en proceso.",
+          "text": "El 2026. En persona. Bueno, en proceso.",
           "delayMs": 0
         },
         {
-          "text": "Noviembre dice:\n«He sido un mes… largo. Treinta días que se han hecho sesenta».",
+          "text": "El 2026 dice:\n«He sido un año… largo. Doce meses que se han hecho veinticuatro».",
           "delayMs": 0
         }
       ],
@@ -3987,11 +3987,11 @@
     {
       "id": "BOSS_TALK",
       "type": "choice",
-      "prompt": "Noviembre te mira fijamente:\n«Antes de irme, una pregunta. ¿Qué es lo mejor que te ha pasado este mes?»",
+      "prompt": "El 2026 te mira fijamente:\n«Antes de irme, una pregunta. ¿Qué es lo mejor que te ha pasado este año?»",
       "choices": [
         {
           "id": "you",
-          "label": "🥹 Conocerte, Noviembre",
+          "label": "🥹 Conocerte, 2026",
           "to": "BOSS_FLATTER",
           "actions": [
             {
@@ -4029,18 +4029,18 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "Noviembre se sonroja. Los meses no se sonrojan. Este sí.",
+          "text": "El 2026 se sonroja. Los años no se sonrojan. Este sí.",
           "delayMs": 0
         },
         {
-          "text": "NAVIDAD-OS: Pelota.",
+          "text": "NOCHEVIEJA-OS: Pelota.",
           "delayMs": 0,
           "effects": [
             "whisper"
           ]
         },
         {
-          "text": "Noviembre: «Nadie me había dicho algo tan bonito.\nNormalmente solo me quieren por el Black Friday.»",
+          "text": "El 2026: «Nadie me había dicho algo tan bonito.\nNormalmente solo me preguntan cuándo me acabo.»",
           "delayMs": 0
         }
       ],
@@ -4051,18 +4051,18 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "Noviembre: «Auch.»",
+          "text": "El 2026: «Auch.»",
           "delayMs": 0,
           "effects": [
             "shake"
           ]
         },
         {
-          "text": "NAVIDAD-OS: Le has hecho daño. Me encanta.\nRepítelo más despacio, que lo grabo.",
+          "text": "NOCHEVIEJA-OS: Le has hecho daño. Me encanta.\nRepítelo más despacio, que lo grabo.",
           "delayMs": 0
         },
         {
-          "text": "Noviembre: «Tú tampoco has sido el mejor usuario del mes, ¿eh?»",
+          "text": "El 2026: «Tú tampoco has sido la persona del año, ¿eh?»",
           "delayMs": 0
         }
       ],
@@ -4073,15 +4073,15 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "Noviembre: «¿Treinta días y no te acuerdas de nada?»",
+          "text": "El 2026: «¿365 días y no te acuerdas de nada?»",
           "delayMs": 0
         },
         {
-          "text": "NAVIDAD-OS: Normal. Noviembre es un mes de relleno.\nLo dice todo el mundo. Hasta el calendario.",
+          "text": "NOCHEVIEJA-OS: Normal. Nadie se acuerda de los años pares.\nDe los impares, tampoco.",
           "delayMs": 0
         },
         {
-          "text": "Noviembre: «…Vale. Eso me ha dolido más que si me hubieras insultado.»",
+          "text": "El 2026: «…Vale. Eso me ha dolido más que si me hubieras insultado.»",
           "delayMs": 0
         }
       ],
@@ -4092,7 +4092,7 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "Noviembre suspira:\n«¿Sabes lo que es que te pongan los adornos encima\ncuando todavía te quedan tres semanas?»",
+          "text": "El 2026 suspira:\n«¿Sabes lo que es que medio mundo brinde\njusto en el momento en que te vas?»",
           "delayMs": 0
         },
         {
@@ -4108,11 +4108,11 @@
     {
       "id": "BOSS_COMFORT",
       "type": "choice",
-      "prompt": "Noviembre tiene los ojos vidriosos.\n¿Qué le dices?",
+      "prompt": "El 2026 tiene los ojos vidriosos.\n¿Qué le dices?",
       "choices": [
         {
           "id": "bridge",
-          "label": "📅 Tienes un festivo. Febrero no tiene ni eso",
+          "label": "📅 Has tenido buenos puentes",
           "actions": [
             {
               "type": "setVar",
@@ -4128,7 +4128,7 @@
         },
         {
           "id": "soup",
-          "label": "🍲 Eres el mes del cocido",
+          "label": "😷 Peor fue 2020",
           "actions": [
             {
               "type": "setVar",
@@ -4144,7 +4144,7 @@
         },
         {
           "id": "sales",
-          "label": "🏷️ Sin ti no habría Black Friday",
+          "label": "🎬 Vas a salir en todos los resúmenes del año",
           "actions": [
             {
               "type": "setVar",
@@ -4165,7 +4165,7 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "«…Es verdad. Pobre febrero».",
+          "text": "«…Es verdad. El de mayo me quedó bonito».",
           "delayMs": 0,
           "when": {
             "vars": {
@@ -4174,7 +4174,7 @@
           }
         },
         {
-          "text": "Nada une más que un tercero al que le va peor.",
+          "text": "Hay años que se recuerdan por grandes hazañas.\nY luego está este, por un viernes libre.",
           "delayMs": 0,
           "when": {
             "vars": {
@@ -4183,7 +4183,7 @@
           }
         },
         {
-          "text": "Noviembre levanta la cabeza.",
+          "text": "El 2026 levanta la cabeza.",
           "delayMs": 0,
           "when": {
             "vars": {
@@ -4192,7 +4192,7 @@
           }
         },
         {
-          "text": "«¿El mes del cocido?»",
+          "text": "«¿Tú crees?»",
           "delayMs": 0,
           "when": {
             "vars": {
@@ -4201,7 +4201,7 @@
           }
         },
         {
-          "text": "Acabas de darle una identidad.\nHa pedido tarjetas de visita.",
+          "text": "Nada anima más que alguien a quien le fue peor.\nHa sonreído por primera vez desde marzo.",
           "delayMs": 0,
           "when": {
             "vars": {
@@ -4210,7 +4210,7 @@
           }
         },
         {
-          "text": "«O sea, que solo me queréis por el dinero».",
+          "text": "«O sea, que solo me queréis para vídeos con música triste».",
           "delayMs": 0,
           "when": {
             "vars": {
@@ -4291,7 +4291,7 @@
           "delayMs": 0
         },
         {
-          "text": "Noviembre también ha firmado.\nCon una hoja seca. Qué intenso es.",
+          "text": "El 2026 también ha firmado.\nEn la última hoja del calendario. Qué intenso es.",
           "delayMs": 0
         }
       ],
@@ -4300,7 +4300,7 @@
     {
       "id": "CLOSE_2026",
       "type": "choice",
-      "prompt": "¿Qué haces con Noviembre?",
+      "prompt": "¿Qué haces con el 2026?",
       "choices": [
         {
           "id": "force",
@@ -4358,7 +4358,7 @@
           "sound": "jingle"
         },
         {
-          "text": "Noviembre se emociona.",
+          "text": "El 2026 se emociona.",
           "delayMs": 300
         },
         {
@@ -4380,12 +4380,12 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "Ejecutando: kill -9 noviembre",
+          "text": "Ejecutando: kill -9 2026",
           "delayMs": 0,
           "speed": "fast"
         },
         {
-          "text": "Noviembre se resiste…",
+          "text": "El 2026 se resiste…",
           "delayMs": 0,
           "effects": [
             "glitch",
@@ -4404,11 +4404,11 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "Noviembre dice:\n«Vale. Pero me llevo las ofertas que no llegaste a comprar».",
+          "text": "El 2026 dice:\n«Vale. Pero me llevo los propósitos que no cumpliste».",
           "delayMs": 0
         },
         {
-          "text": "Trato hecho.\nTotal, tampoco las ibas a comprar.",
+          "text": "Trato hecho.\nTotal, están sin estrenar.",
           "delayMs": 0
         }
       ],
@@ -4419,7 +4419,7 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "¿Dejarlo? Vale.\nNoviembre se queda en segundo plano, como esa app que nunca usas pero no te atreves a borrar.",
+          "text": "¿Dejarlo? Vale.\nEl 2026 se queda en segundo plano, como esa app que nunca usas pero no te atreves a borrar.",
           "delayMs": 0
         },
         {
@@ -4485,20 +4485,20 @@
       ],
       "lines": [
         {
-          "text": "«NAVIDAD» en grande, con fuegos artificiales.",
+          "text": "«2027» en grande, con fuegos artificiales.",
           "delayMs": 0,
-          "picture": "navidad",
+          "picture": "year",
           "sound": "tada"
         },
         {
-          "text": "🎄 NAVIDAD 2026 INSTALADA CON ÉXITO 🎄\n*Inserte sonido de aplausos*",
+          "text": "🎆 AÑO 2027 INSTALADO CON ÉXITO 🎆\nSe activa solo el 31 a medianoche. No lo abras antes, que nos conocemos.",
           "delayMs": 0,
           "sound": "jingle"
         },
         {
-          "text": "Un árbol de Navidad con bolas de colores que parpadean y una estrella dorada.",
+          "text": "Meme: el reloj de una torre da las campanadas mientras una uva sudorosa mira de reojo. «Campanada 3. Tú ya vas por la uva 9».",
           "delayMs": 300,
-          "picture": "tree"
+          "picture": "clock"
         },
         {
           "text": "Queda un trámite. Mientras jugabas, he ido tomando notas.",
@@ -4623,9 +4623,9 @@
           "delayMs": 0
         },
         {
-          "text": "Diploma: Doctorado en Caos Navideño, a nombre de {nick}.",
+          "text": "Diploma: Doctorado en Caos Festivo, a nombre de {nick}.",
           "delayMs": 0,
-          "picture": "diploma:CAOS NAVIDEÑO",
+          "picture": "diploma:CAOS FESTIVO",
           "sound": "tada",
           "when": {
             "vars": {
@@ -4774,7 +4774,7 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "¡¡Feliz Navidad!! 🎄\nQue la cena salga rica, que el cuñado hable poco\ny que te toque algo mejor que un pijama de renos.\n\nY recuerda: se aceptan propinas. Y turrones.",
+          "text": "¡¡Feliz Año Nuevo!! 🎉\nQue las uvas te entren a la primera, que el cuñado hable poco\ny que tus propósitos lleguen vivos a febrero.\n\nY recuerda: se aceptan propinas. Y turrones.",
           "delayMs": 0
         }
       ],
@@ -4893,7 +4893,7 @@
       "type": "sequence",
       "lines": [
         {
-          "text": "Copia y pega esto:\n\n«He instalado la Navidad en una terminal falsa. Me ha borrado el disco duro (mentira), me ha llamado intruso (verdad) y me ha vacilado sin piedad. 10/10».\n\nAhora ve y arrastra a alguien más a esto.",
+          "text": "Copia y pega esto:\n\n«He instalado el 2027 en una terminal falsa. Me ha borrado el disco duro (mentira), me ha llamado intruso (verdad) y me ha vacilado sin piedad. 10/10».\n\nAhora ve y arrastra a alguien más a esto.",
           "delayMs": 0
         }
       ],
@@ -5147,7 +5147,7 @@
     {
       "id": "BUILD_ASK",
       "type": "choice",
-      "prompt": "¿Cuánta purpurina le pongo a tu Navidad?",
+      "prompt": "¿Cuánta purpurina le pongo a tu 2027?",
       "choices": [
         {
           "id": "pinch",
@@ -5245,7 +5245,7 @@
     {
       "id": "DEPLOY_ASK",
       "type": "choice",
-      "prompt": "noviembre.exe no responde.\n¿Qué quieres hacer?",
+      "prompt": "2026.exe no responde.\n¿Qué quieres hacer?",
       "choices": [
         {
           "id": "wait",
@@ -5311,7 +5311,7 @@
           }
         },
         {
-          "text": "Noviembre ha finalizado tu tarea.\nNo sabía que eso se podía hacer al revés.",
+          "text": "El 2026 ha finalizado tu tarea.\nNo sabía que eso se podía hacer al revés.",
           "delayMs": 0,
           "when": {
             "vars": {

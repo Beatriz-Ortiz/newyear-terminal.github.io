@@ -46,7 +46,7 @@ type PictureItem = {
 };
 type OutputItem = LineItem | CmdItem | BlankItem | PictureItem;
 
-const PROMPT = "tú@navidad:~$"; // prompt de las respuestas del usuario
+const PROMPT = "tú@2027:~$"; // prompt de las respuestas del usuario
 
 // ---------------- Ritmo de la "conversación" ----------------
 // La terminal escribe como si fuera una persona: piensa antes de hablar,
@@ -111,7 +111,7 @@ const ui = reactive({
   flash: false,
   boom: "", // texto de la explosión a pantalla completa
   blackout: false,
-  progress: 0, // % de Navidad instalada (barra de estado)
+  progress: 0, // % del 2027 instalado (barra de estado)
   // Pantalla de carga entre expedientes (null = no se muestra)
   loading: null as null | { title: string; ms: number; key: number },
 });
@@ -663,7 +663,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="room">
-    <h1 class="sr-only">Terminal navideña 2026</h1>
+    <h1 class="sr-only">Terminal de Año Nuevo 2027</h1>
 
     <!-- Nieve cayendo en la habitación, detrás del monitor -->
     <div class="snow" aria-hidden="true">
@@ -739,9 +739,9 @@ onBeforeUnmount(() => {
           <div class="crt__content">
             <!-- Barra de estado en vídeo inverso -->
             <div class="status" aria-hidden="true">
-              <span>NAVIDAD-OS v20.26</span>
+              <span>NOCHEVIEJA-OS v20.27</span>
               <span class="status__mid">
-                NAVIDAD
+                2027
                 <span class="status__bar"><i :style="{ width: ui.progress + '%' }"></i></span>
                 {{ ui.progress }} %
               </span>
@@ -881,8 +881,8 @@ onBeforeUnmount(() => {
         <!-- Panel frontal de la carcasa -->
         <div class="panel">
           <div class="panel__badge">
-            <span class="panel__brand">NOCHEBUENA</span>
-            <span class="panel__model">Terminal navideña · Mod. 2026</span>
+            <span class="panel__brand">NOCHEVIEJA</span>
+            <span class="panel__model">Terminal de Año Nuevo · Mod. 2027</span>
           </div>
 
           <div class="panel__controls">
@@ -927,7 +927,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 /* =====================================================================
-   Monitor CRT de fósforo (1983) encendido en Nochebuena.
+   Monitor CRT de fósforo (1983) encendido en Nochevieja.
    - Fósforo verde: la terminal · Fósforo ámbar: el usuario
    - Carcasa beige envejecida, guirnalda de bombillas, nieve y acebo
    ===================================================================== */

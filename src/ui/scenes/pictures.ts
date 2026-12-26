@@ -4,8 +4,8 @@
 /** Cuánto tiempo se deja cada ilustración en pantalla antes de seguir (ms) */
 export const PICTURE_MS: Record<string, number> = {
   note: 4200,
-  tree: 2600,
-  navidad: 2600,
+  clock: 3400,
+  year: 2600,
   ghost: 2600,
   fine: 3200,
   phone: 3200,
